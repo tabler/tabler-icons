@@ -132,7 +132,11 @@ test('the off mask is the band 0 < x - y < 4 along the slash', () => {
       [4.1, false],
     ]) {
       const point = new paper.Point(x + dx, x);
-      assert.equal(mask.contains(point), inside, `off: ${point} should be ${inside ? 'inside' : 'outside'}`);
+      assert.equal(
+        mask.contains(point),
+        inside,
+        `off: ${point} should be ${inside ? 'inside' : 'outside'}`,
+      );
     }
   }
 
