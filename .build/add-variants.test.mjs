@@ -97,6 +97,8 @@ test('every mask encloses its own badge with room for the stroke and a gap', () 
   paper.setup(new paper.Size(1, 1));
 
   for (const [name, addon] of Object.entries(addons)) {
+    // the slash is not a badge: it runs along the edge of its mask (see below)
+    if (name === 'off') continue;
     const mask = new paper.CompoundPath(svgpath(addon.mask).abs().toString());
     /** @type {paper.Path[]} */ (mask.children.length ? mask.children : [mask]).forEach((c) => {
       c.closed = true;
@@ -116,4 +118,39 @@ test('every mask encloses its own badge with room for the stroke and a gap', () 
     mask.remove();
     badge.remove();
   }
+});
+
+test('the off mask is the band 0 < x - y < 4 along the slash', () => {
+  paper.setup(new paper.Size(1, 1));
+  const mask = new paper.Path(svgpath(addons.off.mask).abs().toString());
+
+  for (let x = -2; x <= 26; x += 0.5) {
+    for (const { dx, inside } of [
+      { dx: -0.1, inside: false },
+      { dx: 0.1, inside: true },
+      { dx: 3.9, inside: true },
+      { dx: 4.1, inside: false },
+    ]) {
+      const point = new paper.Point(x + dx, x);
+      assert.equal(
+        mask.contains(point),
+        inside,
+        `off: ${point} should be ${inside ? 'inside' : 'outside'}`,
+      );
+    }
+  }
+
+  mask.remove();
+});
+
+test('off cuts strokes the way the hand-drawn off icons do', () => {
+  const svg = buildVariant(
+    '<!--\ntags: [frame]\n-->\n<svg>\n  <path d="M4 7h16" />\n  <path d="M10 8v.01" />\n  <path d="M14 8v.01" />\n</svg>\n',
+    addons.off,
+  );
+  assert.ok(svg.includes('<path d="M4 7h3" />'), svg);
+  assert.ok(svg.includes('<path d="M11 7h9" />'), svg);
+  assert.ok(!svg.includes('M10 8v.01'), 'a dot under the slash is dropped');
+  assert.ok(svg.includes('M14 8v.01'), svg);
+  assert.ok(svg.trim().split('\n').at(-2).includes('d="M3 3l18 18"'), 'the slash is drawn last');
 });

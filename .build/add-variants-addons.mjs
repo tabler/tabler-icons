@@ -114,6 +114,13 @@ export const addons = {
     path: 'M14 21v-3a4 4 0 0 1 8 0v3M20 21a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M14 21a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
     tags: ['audio', 'music', 'sound', 'song', 'track', 'media'],
   },
+  off: {
+    // the band 0 < x - y < 4 along the slash: strokes meet the slash on its
+    // lower-left side and stop 2px short of it on the upper-right side
+    mask: 'M-10 -10L30 30L34 30L-6 -10Z',
+    path: 'M3 3l18 18',
+    tags: ['disabled', 'off'],
+  },
   pause: {
     mask: 'M21 13c2.142 0 3.891 1.684 3.995 3.8l0.005 0.2l0 5c0 2.209 -1.791 4 -4 4c-0.729 0 -1.412 -0.195 -2 -0.535c-0.587 0.34 -1.271 0.535 -2 0.535c-2.142 0 -3.891 -1.684 -3.995 -3.8l-0.005 -0.2l0 -5c0 -2.209 1.791 -4 4 -4c0.729 0 1.412 0.195 2 0.535c0.587 -0.34 1.271 -0.535 2 -0.535z',
     path: 'M17 17v5M21 17v5',
