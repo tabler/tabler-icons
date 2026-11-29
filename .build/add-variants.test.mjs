@@ -125,11 +125,11 @@ test('the off mask is the band 0 < x - y < 4 along the slash', () => {
   const mask = new paper.Path(svgpath(addons.off.mask).abs().toString());
 
   for (let x = -2; x <= 26; x += 0.5) {
-    for (const [dx, inside] of [
-      [-0.1, false],
-      [0.1, true],
-      [3.9, true],
-      [4.1, false],
+    for (const { dx, inside } of [
+      { dx: -0.1, inside: false },
+      { dx: 0.1, inside: true },
+      { dx: 3.9, inside: true },
+      { dx: 4.1, inside: false },
     ]) {
       const point = new paper.Point(x + dx, x);
       assert.equal(
