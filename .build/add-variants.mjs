@@ -51,6 +51,29 @@ const MIN_FRAGMENT_PATH_LENGTH = 0.05;
 const toPaperPathData = (d) => svgpath(d).abs().toString();
 
 /**
+ * Below this a line's offset on one axis is rounding noise (path data is
+ * rounded to 3 decimals by `optimizePath`).
+ */
+const AXIS_EPSILON = 0.0005;
+
+/**
+ * Paper.js writes an axis-aligned line as `h`/`v` only when the other
+ * coordinate is exactly equal, so float noise from the cut decides between
+ * `v.536` and `l0 .536` (and differs between Paper.js versions). Rewrite such
+ * lines as `h`/`v` so the output does not depend on it.
+ */
+const axisAlignLines = (d) =>
+  svgpath(d)
+    .rel()
+    .iterate((segment) => {
+      if (segment[0] !== 'l') return;
+      const [, dx, dy] = segment;
+      if (Math.abs(dy) < AXIS_EPSILON) return [['h', dx]];
+      if (Math.abs(dx) < AXIS_EPSILON) return [['v', dy]];
+    })
+    .toString();
+
+/**
  * Closed subpaths no larger than this (the 2×2 dots) are never cut: a
  * three-quarter dot looks broken, so a dot is either kept whole or dropped
  * when its centre is under the badge.
@@ -224,7 +247,7 @@ function pathDataFromCurveRun(curves, runIndices, backShift) {
     return '';
   }
   openPath.translate(backShift);
-  const d = openPath.pathData;
+  const d = axisAlignLines(openPath.pathData);
   openPath.remove();
   return d;
 }
