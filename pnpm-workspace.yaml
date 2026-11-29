@@ -28,3 +28,10 @@ catalog:
 
 # Refuse versions published less than 7 days ago (value in minutes)
 minimumReleaseAge: 10080
+
+packageExtensions:
+  # ng-packagr 22 reads `@angular/compiler/package.json` (for the tslib range
+  # it writes into the built package.json) without declaring the dependency
+  'ng-packagr@22':
+    peerDependencies:
+      '@angular/compiler': '*'
