@@ -1,5 +1,30 @@
 # @tabler/icons
 
+## 3.54.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/brain-ai`
+  - `outline/brain-circuit`
+  - `outline/chart-gantt`
+  - `outline/columns-balanced`
+  - `outline/columns-unbalanced`
+  - `outline/drawbar-trailer`
+  - `outline/folder-arrow-right`
+  - `outline/photo-compare`
+  - `outline/semi-trailer`
+  - `outline/snowflake-sun`
+  - `outline/sort-ascending-off`
+  - `outline/sort-descending-off`
+  - `outline/sort-off`
+  - `outline/text-height`
+  - `outline/text-width`
+  - `outline/utility-trailer`
+  - `filled/parking`
+  - `filled/photo-compare`
+
 ## 3.53.0
 
 ### Minor Changes

@@ -1,5 +1,13 @@
 # @tabler/icons-sprite
 
+## 3.54.0
+
+### Patch Changes
+
+- [#1780](https://github.com/tabler/tabler-icons/pull/1780) [`a981e85`](https://github.com/tabler/tabler-icons/commit/a981e85129f5a9966ef7bb2c25774434b945bf56) - Fixed `icons` icon drawing nothing from `tabler-sprite.svg` and `tabler-sprite-nostroke.svg`.
+- Updated dependencies []:
+  - @tabler/icons@3.54.0
+
 ## 3.53.0
 
 ### Patch Changes

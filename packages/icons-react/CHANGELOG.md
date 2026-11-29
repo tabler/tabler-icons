@@ -1,5 +1,12 @@
 # @tabler/icons-react
 
+## 3.54.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.54.0
+
 ## 3.53.0
 
 ### Patch Changes
