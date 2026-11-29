@@ -190,14 +190,15 @@ function collectKeptRunsLinear(keep) {
 
 /**
  * A curve is "under the badge" when most of its samples fall inside the
- * exclusion zone — more than half, not all three.
+ * exclusion zone — more than half, not all three. Samples are curve-time
+ * fractions, so even the 0.01-long dots (`M10 8v.01`) are tested.
  * @param {paper.CompoundPath} inner
  * @param {paper.Curve} curve
  */
 function curveMostlyInside(inner, curve, samples = [0.2, 0.5, 0.8]) {
   let inside = 0;
   for (const t of samples) {
-    if (inner.contains(curve.getPointAt(t))) inside++;
+    if (inner.contains(curve.getPointAtTime(t))) inside++;
   }
   return inside > samples.length / 2;
 }
