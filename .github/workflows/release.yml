@@ -153,3 +153,13 @@ jobs:
           # SVG, PNG, PDF, EPS and webfont files built for the published packages
           pnpm run zip
           gh release create "v${VERSION}" "packages-zip/tabler-icons-${VERSION}.zip" --target "$GITHUB_SHA" --title "Release ${VERSION}" --notes-file notes.md
+
+      # npm serves a published version only several minutes after accepting it.
+      # A run that starts in that window finds the packages missing, publishes
+      # them again and fails with "Cannot publish over previously staged
+      # version". Runs of this workflow are queued (see `concurrency`), so the
+      # next one starts only after every package can be read from the registry.
+      # Last step on purpose: the GitHub release does not wait for it.
+      - name: Wait for the packages on npm
+        if: ${{ !cancelled() && steps.changesets.outputs.has-changesets == 'false' }}
+        run: node ./.build/release-wait.mjs
