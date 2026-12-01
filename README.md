@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A set of <!--icons-count-->6581<!--/icons-count--> free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+  A set of <!--icons-count-->6898<!--/icons-count--> free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
   </picture>
 </p>
 
-### Filled version (<!--icons-count-filled-->1056<!--/icons-count-filled--> icons)
+### Filled version (<!--icons-count-filled-->1373<!--/icons-count-filled--> icons)
 
 <p align="center">
   <picture>

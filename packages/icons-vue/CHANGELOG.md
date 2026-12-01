@@ -1,5 +1,13 @@
 # @tabler/icons-vue
 
+## 3.55.0
+
+### Patch Changes
+
+- [#1804](https://github.com/tabler/tabler-icons/pull/1804) [`d9ba2c9`](https://github.com/tabler/tabler-icons/commit/d9ba2c90f361c9eeb7ae761db0b738678e8acad8) - Fixed icon aliases not resolving in `icons/*` imports of `@tabler/icons-react`, `icons-preact`, `icons-vue`, `icons-astro` and `icons-angular`.
+- Updated dependencies [[`a4b20d8`](https://github.com/tabler/tabler-icons/commit/a4b20d8a8238bf9a8695159eae02e1724e1a1f7a), [`273b383`](https://github.com/tabler/tabler-icons/commit/273b383392db26a84eca0046df405c438fae47fa), [`d000a7c`](https://github.com/tabler/tabler-icons/commit/d000a7c4df32b0da38454ffa597d992699ae59de)]:
+  - @tabler/icons@3.55.0
+
 ## 3.54.0
 
 ### Patch Changes
