@@ -349,7 +349,7 @@ The following packages are maintained by the community and are not part of this 
 
 ## Contributing
 
-Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Every release is listed in the [changelog](https://tabler.io/icons/changelog).
+Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). To add an icon or change a package, read the [contributing guide](https://github.com/tabler/tabler-icons/blob/main/CONTRIBUTING.md). Every release is listed in the [changelog](https://tabler.io/icons/changelog).
 
 ## License
 
