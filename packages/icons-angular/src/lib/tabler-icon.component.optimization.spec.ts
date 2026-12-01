@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TablerIcon, TablerIcons } from '../types';
 import { TablerIconComponent } from './tabler-icon.component';
@@ -297,6 +297,9 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
   @Component({
     selector: 'tabler-test',
     imports: [TablerIconComponent],
+    // the tests change plain fields and call `detectChanges()`; since Angular 22
+    // components are OnPush by default and would not be re-checked
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
       <tabler-icon
         [icon]="iconObject || iconName"

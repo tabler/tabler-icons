@@ -20,3 +20,11 @@ for (const file of fs.readdirSync(dir)) {
     fs.writeFileSync(filePath, code.replace(/\n\/\/# sourceMappingURL=.*\n?$/, '\n'));
   }
 }
+
+// ng-packagr up to 21 wrote this file itself; 22 no longer does. The nested
+// manifest (`"type": "module"`, its own `exports`) is only for development and
+// must stay out of the published package, as before.
+fs.writeFileSync(
+  'dist/.npmignore',
+  "# Nested package.json's are only needed for development.\n**/package.json",
+);
