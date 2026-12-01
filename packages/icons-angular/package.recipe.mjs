@@ -22,4 +22,10 @@ export default {
   name: 'icons-angular',
   layout: 'angular',
   componentTemplate,
+  iconDts: `\
+import type { TablerIcon } from '../types/tabler-icons-angular.js';
+
+declare const Icon: TablerIcon;
+export default Icon;
+`,
 };

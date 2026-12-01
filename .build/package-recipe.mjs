@@ -22,9 +22,9 @@
  *   icon nodes
  * @property {Array<string | RegExp>} [external] layouts bundled by
  *   `rollupConfig`: imports left to the consumer, e.g. the framework itself
- * @property {string} [iconDts] default layout: declarations of a single icon
- *   module, behind `icons/*`; `./<entry>.js` stands for the main declaration
- *   bundle
+ * @property {string} [iconDts] default and angular layouts: declarations of
+ *   a single icon module, behind `icons/*`, written next to the subpath
+ *   entries
  */
 import fs from 'fs';
 import path from 'path';
@@ -42,8 +42,8 @@ const both = (types, js) => ({ types, default: js });
 /**
  * Package layouts: the published shapes framework packages come in. Each
  * gives the `buildJsIcons` options it fixes, the `exports` map it declares
- * (for an entry name like `tabler-icons-react`) and, unless its framework
- * bundles it with its own tooling, its rollup configuration.
+ * (for an entry name like `tabler-icons-react`) and its rollup configuration,
+ * for what its framework's own tooling does not bundle.
  */
 const LAYOUTS = {
   /**
@@ -150,6 +150,7 @@ const LAYOUTS = {
    */
   angular: {
     sources: { pascalCase: true },
+    bundle: bundleAngular,
     exports: (entry) => ({
       '.': both(`./dist/types/${entry}.d.ts`, `./dist/fesm2022/${entry}.mjs`),
       './icons/*': both('./dist/esm/icon.d.mts', './dist/esm/icons/*.mjs'),
@@ -202,9 +203,10 @@ export const generateSources = (descriptor) => {
 export const expectedExports = (descriptor) => layoutOf(descriptor).exports(entryName(descriptor));
 
 /**
- * Rollup configuration of the package, for the layouts the recipe bundles
- * (`default` and `react-native`). Solid, Svelte and Angular are bundled by
- * their framework's own tooling.
+ * Rollup configuration of the package, for the layouts the recipe bundles:
+ * `default` and `react-native` as a whole, `angular` for its subpath entries
+ * (`ng build` bundles its root). Solid and Svelte are bundled by their
+ * framework's own tooling.
  *
  * @param {PackageDescriptor} descriptor
  */
@@ -220,6 +222,28 @@ export const rollupConfig = (descriptor) => {
   );
   return bundle(descriptor, pkg, entryName(descriptor));
 };
+
+/**
+ * Declarations of the `dynamic-imports` entry. Every icon module has the same
+ * shape, so they all share the one `icon.d.mts` next to it.
+ */
+const dynamicImportsDts = `\
+/** Lazy loaders of the icon modules, keyed by icon name (see \`icons-list\`). */
+declare const dynamicImports: Record<string, () => Promise<typeof import('./icon.mjs')>>;
+export default dynamicImports;
+`;
+
+/** The dynamic imports, built against the icon modules of another bundle. */
+const dynamicImportsBundle = (external = []) => ({
+  format: 'esm',
+  extension: 'mjs',
+  preserveModules: true,
+  inputs: ['./src/dynamic-imports.ts'],
+  external: [...external, /src\/icons/],
+  // The icon modules are built by another bundle; point the imports at its
+  // output instead of the `.ts` sources.
+  paths: (id) => id.replace(/^.*\/src\/icons\/(.+)\.ts$/, './icons/$1.mjs'),
+});
 
 /**
  * Declarations of the subpath entries and deprecation messages of the
@@ -239,11 +263,7 @@ const defaultSubpaths = ({ name, moduleNaming = 'pascal', iconDts }) => {
     files: {
       'icon.d.mts': iconDts,
       'icons-list.d.mts': iconsListDts,
-      'dynamic-imports.d.mts': `\
-/** Lazy loaders of the icon modules, keyed by icon name (see \`icons-list\`). */
-declare const dynamicImports: Record<string, () => Promise<typeof import('./icon.mjs')>>;
-export default dynamicImports;
-`,
+      'dynamic-imports.d.mts': dynamicImportsDts,
     },
   });
 };
@@ -263,16 +283,7 @@ function bundleDefault(descriptor, pkg, entry) {
   const bundles = [
     { format: 'cjs', extension: 'cjs', inputs, external },
     { format: 'esm', extension: 'mjs', preserveModules: true, inputs, external },
-    {
-      format: 'esm',
-      extension: 'mjs',
-      preserveModules: true,
-      inputs: ['./src/dynamic-imports.ts'],
-      external: [...external, /src\/icons/],
-      // The icon modules are built by the bundle above; point the imports at
-      // its output instead of the `.ts` sources.
-      paths: (id) => id.replace(/^.*\/src\/icons\/(.+)\.ts$/, './icons/$1.mjs'),
-    },
+    dynamicImportsBundle(external),
   ];
 
   return [
@@ -288,6 +299,43 @@ function bundleDefault(descriptor, pkg, entry) {
     },
     ...getRollupConfig(pkg, entry, bundles, {}),
   ];
+}
+
+/**
+ * Angular layout: the subpath entries only. `ng build` bundles the root into
+ * a single FESM file and empties `dist`, so this runs after it. Icons are
+ * plain data and need no Angular compilation: one ES module per icon, the
+ * icons list and the dynamic imports, with their declarations.
+ *
+ * @param {PackageDescriptor} descriptor
+ * @param {object} pkg the package's `package.json`
+ * @param {string} entry
+ */
+function bundleAngular(descriptor, pkg, entry) {
+  const [icons, ...rest] = getRollupConfig(
+    pkg,
+    entry,
+    [
+      {
+        format: 'esm',
+        extension: 'mjs',
+        preserveModules: true,
+        inputs: ['./src/icons/index.ts', './src/icons-list.ts'],
+      },
+      dynamicImportsBundle(),
+    ],
+    {},
+  );
+
+  const subpaths = subpathsDts({
+    files: {
+      'icon.d.mts': descriptor.iconDts,
+      'icons-list.d.mts': iconsListDts,
+      'dynamic-imports.d.mts': dynamicImportsDts,
+    },
+  });
+
+  return [{ ...icons, plugins: [...icons.plugins, subpaths] }, ...rest];
 }
 
 /**

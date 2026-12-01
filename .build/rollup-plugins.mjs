@@ -44,14 +44,17 @@ export default iconsList;
  * files of the subpath entries next to it.
  *
  * @param {object} options
- * @param {Record<string, string>} options.deprecatedNamespaces deprecation
+ * @param {Record<string, string>} [options.deprecatedNamespaces] deprecation
  *   message by namespace name; a namespace missing from the bundle is an error
  * @param {Record<string, string>} [options.files] source by file name,
  *   relative to the output directory
  */
-export const subpathsDts = ({ deprecatedNamespaces, files = {} }) => ({
+export const subpathsDts = ({ deprecatedNamespaces = {}, files = {} }) => ({
   name: 'subpaths-dts',
   renderChunk(code) {
+    if (Object.keys(deprecatedNamespaces).length === 0) {
+      return null;
+    }
     for (const [namespace, message] of Object.entries(deprecatedNamespaces)) {
       const declaration = `declare namespace ${namespace} {`;
       if (!code.includes(declaration)) {

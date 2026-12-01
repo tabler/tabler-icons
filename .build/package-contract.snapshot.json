@@ -3,6 +3,30 @@
     "main": "./dist/fesm2022/tabler-icons-angular.mjs",
     "module": "./dist/fesm2022/tabler-icons-angular.mjs",
     "types": "./dist/types/tabler-icons-angular.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/types/tabler-icons-angular.d.ts",
+        "default": "./dist/fesm2022/tabler-icons-angular.mjs"
+      },
+      "./icons/*": {
+        "types": "./dist/esm/icon.d.mts",
+        "default": "./dist/esm/icons/*.mjs"
+      },
+      "./icons-list": {
+        "types": "./dist/esm/icons-list.d.mts",
+        "default": "./dist/esm/icons-list.mjs"
+      },
+      "./dynamic-imports": {
+        "types": "./dist/esm/dynamic-imports.d.mts",
+        "default": "./dist/esm/dynamic-imports.mjs"
+      },
+      "./dist/*": {
+        "default": "./dist/*"
+      },
+      "./package.json": {
+        "default": "./package.json"
+      }
+    },
     "resolved": {
       ".": {
         "require": "./dist/fesm2022/tabler-icons-angular.mjs",
