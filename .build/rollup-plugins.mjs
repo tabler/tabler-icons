@@ -3,6 +3,7 @@ import license from 'rollup-plugin-license';
 import esbuild from 'rollup-plugin-esbuild';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import path from 'path';
+import { getAliases, toPascalCase } from './helpers.mjs';
 
 /**
  * For the declaration bundle only: resolve the icons index and the aliases to
@@ -71,7 +72,45 @@ export const subpathsDts = ({ deprecatedNamespaces = {}, files = {} }) => ({
   },
 });
 
-const getRollupPlugins = (pkg, minify) => {
+/**
+ * Emits a module per alias next to the icon modules, so the `icons/*` subpath
+ * of the `exports` map resolves for alias names too. The main entry re-exports
+ * aliases straight from the canonical icon module, so with `preserveModules`
+ * they get no file of their own.
+ *
+ * @param {object} [options]
+ * @param {'pascal' | 'kebab'} [options.moduleNaming] file names of the icon
+ *   modules (same as `moduleNaming` of `buildJsIcons`)
+ * @param {string} [options.extension] extension of the emitted icon modules
+ */
+export const aliasModules = ({ moduleNaming = 'pascal', extension = 'mjs' } = {}) => {
+  const moduleName = (name) => (moduleNaming === 'pascal' ? `Icon${toPascalCase(name)}` : name);
+
+  return {
+    name: 'alias-modules',
+    generateBundle(_options, bundle) {
+      for (const [from, to] of Object.entries(getAliases())) {
+        const target = `${moduleName(to)}.${extension}`;
+        const fileName = `icons/${moduleName(from)}.${extension}`;
+
+        if (!bundle[`icons/${target}`]) {
+          this.error(`Alias "${from}" points to "${to}", which has no icon module in the bundle`);
+        }
+        if (bundle[fileName]) {
+          this.error(`Alias "${from}" would overwrite the icon module "${fileName}"`);
+        }
+
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: `export * from './${target}';\nexport { default } from './${target}';\n`,
+        });
+      }
+    },
+  };
+};
+
+const getRollupPlugins = (pkg, minify, plugins = []) => {
   return [
     esbuild({
       minify,
@@ -90,6 +129,7 @@ See the LICENSE file in the root directory of this source tree.`,
       sourcemap: false,
       filename: `stats/${pkg.name}${minify ? '-min' : ''}.html`,
     }),
+    ...plugins,
   ].filter(Boolean);
 };
 
@@ -107,10 +147,11 @@ export const getRollupConfig = (pkg, outputFileName, bundles, globals) => {
         outputFile,
         external = [],
         paths,
+        plugins,
       }) => {
         return inputs.map((input) => ({
           input,
-          plugins: getRollupPlugins(pkg, minify),
+          plugins: getRollupPlugins(pkg, minify, plugins),
           external: [...Object.keys(globals), ...external],
           output: {
             name: pkg.name,

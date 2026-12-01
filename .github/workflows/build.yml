@@ -97,6 +97,14 @@ jobs:
           --filter=test-react-rsc
           --filter=test-react-types
 
+      # Loads the packed packages from an install layout: every icon and every
+      # alias has to resolve through the `exports` map, which the unit tests do
+      # not cover.
+      - name: Smoke test packed packages
+        env:
+          ICONS_LIMIT: 100
+        run: pnpm exec turbo run smoke-test --filter='./packages/*'
+
       # The cache is saved after the job; drop entries created more than a week
       # ago so it does not grow with every change. Restored files keep their
       # original modification time.
