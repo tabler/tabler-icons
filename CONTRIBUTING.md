@@ -139,7 +139,7 @@ pnpm --filter @tabler/icons-react build
 pnpm --filter @tabler/icons-react test
 ```
 
-Generating components for all icons is slow. Set `ICONS_LIMIT` to build a subset while you iterate:
+Generating components for all icons is slow. Set `ICONS_LIMIT` to build a subset while you iterate (the first icons of each style, plus the icons that aliases point to):
 
 ```bash
 ICONS_LIMIT=100 pnpm --filter @tabler/icons-react build

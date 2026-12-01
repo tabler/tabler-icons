@@ -30,7 +30,13 @@ import fs from 'fs';
 import path from 'path';
 import dts from 'rollup-plugin-dts';
 import { buildJsIcons } from './build-icons.mjs';
-import { getRollupConfig, iconsDts, iconsListDts, subpathsDts } from './rollup-plugins.mjs';
+import {
+  aliasModules,
+  getRollupConfig,
+  iconsDts,
+  iconsListDts,
+  subpathsDts,
+} from './rollup-plugins.mjs';
 
 const PACKAGES_DIR = path.resolve(import.meta.dirname, '../packages');
 
@@ -277,12 +283,19 @@ const defaultSubpaths = ({ name, moduleNaming = 'pascal', iconDts }) => {
  * @param {string} entry
  */
 function bundleDefault(descriptor, pkg, entry) {
-  const { external = [] } = descriptor;
+  const { external = [], moduleNaming } = descriptor;
   const inputs = [`./src/${entry}.ts`];
 
   const bundles = [
     { format: 'cjs', extension: 'cjs', inputs, external },
-    { format: 'esm', extension: 'mjs', preserveModules: true, inputs, external },
+    {
+      format: 'esm',
+      extension: 'mjs',
+      preserveModules: true,
+      inputs,
+      external,
+      plugins: [aliasModules({ moduleNaming })],
+    },
     dynamicImportsBundle(external),
   ];
 
@@ -335,7 +348,10 @@ function bundleAngular(descriptor, pkg, entry) {
     },
   });
 
-  return [{ ...icons, plugins: [...icons.plugins, subpaths] }, ...rest];
+  // Both belong to the build of the icon modules, the first of the inputs.
+  const aliases = aliasModules({ moduleNaming: descriptor.moduleNaming });
+
+  return [{ ...icons, plugins: [...icons.plugins, aliases, subpaths] }, ...rest];
 }
 
 /**

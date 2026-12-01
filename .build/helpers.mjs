@@ -129,13 +129,21 @@ let iconFilesCache;
 const getIconFiles = () => {
   if (!iconFilesCache) {
     const limit = process.env['ICONS_LIMIT'] ? parseInt(process.env['ICONS_LIMIT'], 10) : Infinity;
+    // A limited build keeps the icons the aliases point to as well, so that
+    // it still has aliases to build and test.
+    const aliases = Number.isFinite(limit)
+      ? JSON.parse(readFileSync(resolve(HOME_DIR, 'aliases.json'), 'utf-8'))
+      : {};
 
     iconFilesCache = Object.fromEntries(
       types.map((type) => [
         type,
         globSync(slash(path.join(ICONS_SRC_DIR, `${type}/*.svg`)))
           .sort((a, b) => a.localeCompare(b))
-          .slice(0, limit)
+          .filter(
+            (file, i) =>
+              i < limit || Object.values(aliases[type] ?? {}).includes(basename(file, '.svg')),
+          )
           .map((file) => ({ file, name: basename(file, '.svg'), ...parseMatter(file) })),
       ]),
     );

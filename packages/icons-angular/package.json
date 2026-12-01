@@ -43,7 +43,8 @@
     "clean": "rm -rf dist && find src/icons -mindepth 1 ! -name '.gitkeep' -delete",
     "typecheck": "tsc",
     "test": "ng test --no-watch --no-progress --browsers=ChromeHeadlessTest",
-    "test:watch": "ng test"
+    "test:watch": "ng test",
+    "smoke-test": "node ../../.build/smoke-test-package.mjs"
   },
   "main": "./dist/fesm2022/tabler-icons-angular.mjs",
   "module": "./dist/fesm2022/tabler-icons-angular.mjs",

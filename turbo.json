@@ -44,6 +44,9 @@
     },
     "imports-check": {
       "dependsOn": ["build", "^build"]
+    },
+    "smoke-test": {
+      "dependsOn": ["build", "^build"]
     }
   }
 }
