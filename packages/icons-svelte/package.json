@@ -50,9 +50,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "pnpm run clean && pnpm run copy:license && pnpm run build:icons && pnpm run build:package",
-    "build:icons": "node build.mjs",
-    "build:package": "svelte-package --input ./src",
+    "build": "node init && pnpm run clean && pnpm run copy:license && pnpm run build:icons && pnpm run build:package",
+    "build:icons": "node init && node build.mjs",
+    "build:package": "node init && svelte-package --input ./src",
     "copy:license": "cp ../../LICENSE ./LICENSE",
     "clean": "find dist -mindepth 1 -delete 2>/dev/null; rm -rf dist && find . ! -name '.gitkeep' -path '*/src/icons/*' -exec rm -rf {} +",
     "test": "vitest run",

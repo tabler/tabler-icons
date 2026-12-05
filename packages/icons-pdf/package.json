@@ -19,8 +19,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm run clean && pnpm run copy:license && pnpm run build:icons",
-    "build:icons": "node build.mjs",
+    "build": "node init && pnpm run clean && pnpm run copy:license && pnpm run build:icons",
+    "build:icons": "node init && node build.mjs",
     "check": "node ../../.build/check-image-package.mjs pdf",
     "prepublishOnly": "pnpm run check",
     "clean": "find dist -mindepth 1 -delete 2>/dev/null; rm -rf dist && find . ! -name '.gitkeep' -path '*/icons/*' -exec rm -rf {} +",
