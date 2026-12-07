@@ -1,5 +1,30 @@
 # @tabler/icons
 
+## 3.56.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/braces-if`
+  - `outline/brand-anthropic`
+  - `outline/brand-claude`
+  - `outline/brand-cohere`
+  - `outline/brand-deepseek`
+  - `outline/brand-google-gemini`
+  - `outline/brand-grok`
+  - `outline/brand-hugging-face`
+  - `outline/brand-midjourney`
+  - `outline/brand-qwen`
+  - `outline/brand-stability-ai`
+  - `outline/circles-dots`
+  - `outline/circuit-resistor-iec`
+  - `outline/gift-open`
+  - `outline/number-100-dots`
+  - `outline/rotate-key`
+  - `outline/sun-arrow-up`
+  - `outline/video-conference`
+
 ## 3.55.0
 
 ### Minor Changes
