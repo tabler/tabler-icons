@@ -1,5 +1,12 @@
 # @tabler/icons-png
 
+## 3.56.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.56.0
+
 ## 3.55.0
 
 ### Patch Changes
