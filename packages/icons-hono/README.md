@@ -1,6 +1,10 @@
 # Tabler Icons for Hono
 
 <p align="center">
+  <a href="https://tabler.io/icons?ref=tabler-icons-readme"><img src="https://raw.githubusercontent.com/tabler/tabler-icons/main/.github/packages/og-package-hono.png" alt="Tabler Icons" width="838"></a>
+</p>
+
+<p align="center">
   Implementation of the Tabler Icons library for <a href="https://hono.dev">Hono</a> JSX, on the server and in the browser.
 </p>
 
