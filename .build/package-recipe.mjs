@@ -22,7 +22,7 @@
  *   icon nodes
  * @property {Array<string | RegExp>} [external] layouts bundled by
  *   `rollupConfig`: imports left to the consumer, e.g. the framework itself
- * @property {string} [iconDts] default and angular layouts: declarations of
+ * @property {string} [iconDts] default, hono and angular layouts: declarations of
  *   a single icon module, behind `icons/*`, written next to the subpath
  *   entries
  */
@@ -46,6 +46,23 @@ const entryName = ({ name }) => `tabler-${name}`;
 const both = (types, js) => ({ types, default: js });
 
 /**
+ * The `exports` map of the default layout, for the given conditions of the
+ * root entry: the subpaths are the same whatever the root resolves to.
+ */
+const defaultExports = (root) => {
+  const icon = both('./dist/icon.d.mts', './dist/esm/icons/*.mjs');
+  return {
+    '.': root,
+    './icons/*': icon,
+    './icons-list': both('./dist/icons-list.d.mts', './dist/esm/icons-list.mjs'),
+    './dynamic-imports': both('./dist/dynamic-imports.d.mts', './dist/esm/dynamic-imports.mjs'),
+    './dist/esm/icons/*.mjs': icon,
+    './dist/*': './dist/*',
+    './package.json': './package.json',
+  };
+};
+
+/**
  * Package layouts: the published shapes framework packages come in. Each
  * gives the `buildJsIcons` options it fixes, the `exports` map it declares
  * (for an entry name like `tabler-icons-react`) and its rollup configuration,
@@ -53,31 +70,39 @@ const both = (types, js) => ({ types, default: js });
  */
 const LAYOUTS = {
   /**
-   * React, Preact, Hono, Vue, Astro: one CommonJS bundle, per-module ES build, one
+   * React, Preact, Vue, Astro: one CommonJS bundle, per-module ES build, one
    * shared declaration for the `icons/*` subpaths. The root keeps resolving
    * to CommonJS in Node (see adr/0001-package-root-resolves-to-cjs-in-node.md).
    */
   default: {
     sources: { dtsEntry: true },
     bundle: bundleDefault,
-    exports: (entry) => {
-      const icon = both('./dist/icon.d.mts', './dist/esm/icons/*.mjs');
-      return {
-        '.': {
-          types: `./dist/${entry}.d.ts`,
-          module: `./dist/esm/${entry}.mjs`,
-          node: `./dist/cjs/${entry}.cjs`,
-          import: `./dist/esm/${entry}.mjs`,
-          default: `./dist/cjs/${entry}.cjs`,
-        },
-        './icons/*': icon,
-        './icons-list': both('./dist/icons-list.d.mts', './dist/esm/icons-list.mjs'),
-        './dynamic-imports': both('./dist/dynamic-imports.d.mts', './dist/esm/dynamic-imports.mjs'),
-        './dist/esm/icons/*.mjs': icon,
-        './dist/*': './dist/*',
-        './package.json': './package.json',
-      };
-    },
+    exports: (entry) =>
+      defaultExports({
+        types: `./dist/${entry}.d.ts`,
+        module: `./dist/esm/${entry}.mjs`,
+        node: `./dist/cjs/${entry}.cjs`,
+        import: `./dist/esm/${entry}.mjs`,
+        default: `./dist/cjs/${entry}.cjs`,
+      }),
+  },
+
+  /**
+   * Hono: the files and subpaths of the default layout, but the root resolves
+   * to the ES modules under `import` in Node too, so the icons share the
+   * application's copy of `hono/jsx`
+   * (see adr/0003-hono-root-resolves-to-es-modules-under-import.md).
+   */
+  hono: {
+    sources: { dtsEntry: true },
+    bundle: bundleDefault,
+    exports: (entry) =>
+      defaultExports({
+        types: `./dist/${entry}.d.ts`,
+        import: `./dist/esm/${entry}.mjs`,
+        require: `./dist/cjs/${entry}.cjs`,
+        default: `./dist/cjs/${entry}.cjs`,
+      }),
   },
 
   /** Svelte 4 and Svelte 5: `.svelte` components shipped as source. */
@@ -210,7 +235,7 @@ export const expectedExports = (descriptor) => layoutOf(descriptor).exports(entr
 
 /**
  * Rollup configuration of the package, for the layouts the recipe bundles:
- * `default` and `react-native` as a whole, `angular` for its subpath entries
+ * `default`, `hono` and `react-native` as a whole, `angular` for its subpath entries
  * (`ng build` bundles its root). Solid and Svelte are bundled by their
  * framework's own tooling.
  *
@@ -275,7 +300,7 @@ const defaultSubpaths = ({ name, moduleNaming = 'pascal', iconDts }) => {
 };
 
 /**
- * Default layout: the declaration bundle with the subpath declarations, the
+ * Default and Hono layouts: the declaration bundle with the subpath declarations, the
  * CommonJS bundle, the per-module ES build and the dynamic imports.
  *
  * @param {PackageDescriptor} descriptor

@@ -1,6 +1,7 @@
 /** @jsxImportSource hono/jsx */
 import { describe, it, expect } from 'vitest';
 import { Hono } from 'hono';
+import { css, Style } from 'hono/css';
 import type { Child } from 'hono/jsx';
 import { IconAccessible, IconAccessibleFilled } from './src/tabler-icons-hono';
 
@@ -45,6 +46,42 @@ describe('Hono Icon component, rendered to a string', () => {
     expect(container.firstChild).toHaveClass('from-class-name');
     expect(container.firstChild).toHaveClass('tabler-icon');
     expect(container.firstChild).toHaveClass('tabler-icon-accessible');
+  });
+
+  it('should accept a class made with hono/css', async () => {
+    const red = css`
+      color: red;
+    `;
+    const app = new Hono();
+    app.get('/', (c) =>
+      c.html(
+        <div>
+          <Style />
+          <IconAccessible class={red} className="plain" />
+        </div>,
+      ),
+    );
+
+    const html = await (await app.request('/')).text();
+    const [, classNames = ''] = html.match(/<svg[^>]* class="([^"]*)"/) ?? [];
+    const cssClass = classNames.split(' ').find((name) => /^css-\d+$/.test(name));
+
+    expect(classNames.split(' ')).toEqual(
+      expect.arrayContaining(['tabler-icon', 'tabler-icon-accessible', 'plain']),
+    );
+    // the generated class is on the icon and its rule is in the page
+    expect(cssClass).toBeDefined();
+    expect(html).toContain(`.${cssClass}{color:red}`);
+  });
+
+  it('should escape plain classes merged with a hono/css class', async () => {
+    const red = css`
+      color: red;
+    `;
+    const html = String(await (<IconAccessible class={red} className={'a"><b x="'} />).toString());
+
+    expect(html).not.toContain('<b ');
+    expect(html).toContain('a&quot;&gt;&lt;b x=&quot;');
   });
 
   it('should add a style attribute to the element', () => {

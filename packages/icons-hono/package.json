@@ -26,9 +26,8 @@
   "exports": {
     ".": {
       "types": "./dist/tabler-icons-hono.d.ts",
-      "module": "./dist/esm/tabler-icons-hono.mjs",
-      "node": "./dist/cjs/tabler-icons-hono.cjs",
       "import": "./dist/esm/tabler-icons-hono.mjs",
+      "require": "./dist/cjs/tabler-icons-hono.cjs",
       "default": "./dist/cjs/tabler-icons-hono.cjs"
     },
     "./icons/*": {

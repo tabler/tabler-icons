@@ -94,13 +94,13 @@ Pass props to adjust the icon:
 <IconArrowDown color="red" size={48} stroke={1.5} />
 ```
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | _number | string_ | 24 | Width and height of the icon |
-| `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
-| `stroke` | _number | string_ | 2 | Stroke width, outline icons only |
-| `title` | _string_ | – | Adds a `<title>` element for accessibility |
-| `class` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well |
+| Name     | Type     | Default      | Description                                                                                                                                                                       |
+| -------- | -------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`   | _number  | string_      | 24                                                                                                                                                                                | Width and height of the icon     |
+| `color`  | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons                                                                                                                       |
+| `stroke` | _number  | string_      | 2                                                                                                                                                                                 | Stroke width, outline icons only |
+| `title`  | _string_ | –            | Adds a `<title>` element for accessibility                                                                                                                                        |
+| `class`  | _string_ | –            | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well. Classes made with `css` from [`hono/css`](https://hono.dev/docs/helpers/css) work too |
 
 Any other attribute is forwarded to the rendered `<svg>` element. SVG attributes can be written the way they appear in markup, for example `stroke-linejoin`. The package ships with TypeScript declarations.
 

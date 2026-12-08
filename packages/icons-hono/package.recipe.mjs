@@ -10,7 +10,7 @@ export default /* @__PURE__ */ createHonoComponent('${type}', '${name}', '${name
 /** @type {import('../../.build/package-recipe.mjs').PackageDescriptor} */
 export default {
   name: 'icons-hono',
-  layout: 'default',
+  layout: 'hono',
   componentTemplate,
   external: [/^hono(\/|$)/],
   iconDts: `\

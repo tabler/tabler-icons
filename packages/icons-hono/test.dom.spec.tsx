@@ -1,6 +1,7 @@
 /** @jsxImportSource hono/jsx/dom */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render as renderDom, useState } from 'hono/jsx/dom';
+import { css, Style } from 'hono/css';
 import type { Child } from 'hono/jsx';
 import { IconAccessible, IconAccessibleFilled } from './src/tabler-icons-hono';
 
@@ -59,6 +60,28 @@ describe('Hono Icon component, rendered with hono/jsx/dom', () => {
     expect(svg).toHaveClass('tabler-icon', 'tabler-icon-accessible', 'test-class');
     expect(svg).toHaveStyle('color: rgb(255, 0, 0)');
     expect(svg.firstElementChild).toHaveTextContent('Accessible Icon');
+  });
+
+  it('should accept a class made with hono/css', async () => {
+    const red = css`
+      color: red;
+    `;
+    const { container } = await render(
+      <div>
+        <Style />
+        <IconAccessible class={red} />
+      </div>,
+    );
+    const svg = container.getElementsByTagName('svg')[0];
+    const [cssClass = ''] = svg.getAttribute('class')?.match(/css-\d+/) ?? [];
+    const { sheet } = container.getElementsByTagName('style')[0];
+
+    expect(svg).toHaveClass('tabler-icon', 'tabler-icon-accessible');
+    // the generated class is on the icon and its rule is in the style sheet
+    expect(cssClass).not.toBe('');
+    expect([...(sheet?.cssRules ?? [])].map((rule) => rule.cssText).join('')).toContain(
+      `.${cssClass}`,
+    );
   });
 
   it('should update when state changes', async () => {

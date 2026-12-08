@@ -7,8 +7,9 @@ export interface IconProps {
   size?: string | number;
   stroke?: string | number;
   title?: string;
-  class?: string;
-  className?: string;
+  /** A class name, or one made with `css` from `hono/css`. */
+  class?: string | Promise<string>;
+  className?: string | Promise<string>;
   style?: string | Record<string, unknown>;
   children?: Child;
   /**
