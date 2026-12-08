@@ -1,0 +1,79 @@
+{
+  "name": "@tabler/icons-hono",
+  "version": "3.56.0",
+  "license": "MIT",
+  "author": "codecalm",
+  "description": "A set of free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+  "homepage": "https://tabler.io/icons",
+  "bugs": {
+    "url": "https://github.com/tabler/tabler-icons/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codecalm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tabler/tabler-icons.git",
+    "directory": "packages/icons-hono"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/cjs/tabler-icons-hono.cjs",
+  "types": "./dist/tabler-icons-hono.d.ts",
+  "module": "./dist/esm/tabler-icons-hono.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/tabler-icons-hono.d.ts",
+      "module": "./dist/esm/tabler-icons-hono.mjs",
+      "node": "./dist/cjs/tabler-icons-hono.cjs",
+      "import": "./dist/esm/tabler-icons-hono.mjs",
+      "default": "./dist/cjs/tabler-icons-hono.cjs"
+    },
+    "./icons/*": {
+      "types": "./dist/icon.d.mts",
+      "default": "./dist/esm/icons/*.mjs"
+    },
+    "./icons-list": {
+      "types": "./dist/icons-list.d.mts",
+      "default": "./dist/esm/icons-list.mjs"
+    },
+    "./dynamic-imports": {
+      "types": "./dist/dynamic-imports.d.mts",
+      "default": "./dist/esm/dynamic-imports.mjs"
+    },
+    "./dist/esm/icons/*.mjs": {
+      "types": "./dist/icon.d.mts",
+      "default": "./dist/esm/icons/*.mjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "amdName": "TablerIconsHono",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && pnpm run copy:license && pnpm run build:icons && pnpm typecheck && pnpm run build:bundles",
+    "build:icons": "node build.mjs",
+    "build:bundles": "rollup -c ./rollup.config.mjs",
+    "copy:license": "cp ../../LICENSE ./LICENSE",
+    "clean": "find dist -mindepth 1 -delete 2>/dev/null; rm -rf dist && find . ! -name '.gitkeep' -path '*/src/icons/*' -exec rm -rf {} +",
+    "test": "vitest run --typecheck",
+    "typecheck": "tsc",
+    "imports-check": "attw $(npm pack)",
+    "smoke-test": "node ../../.build/smoke-test-package.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons": "workspace:"
+  },
+  "peerDependencies": {
+    "hono": "^4.0.0 || ^5.0.0"
+  },
+  "devDependencies": {
+    "hono": "^4.13.23"
+  },
+  "optionalDependencies": {}
+}

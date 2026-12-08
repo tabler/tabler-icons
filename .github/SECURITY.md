@@ -33,7 +33,7 @@ A good report includes:
 In scope:
 
 - malicious or unsafe content in distributed SVG, font, sprite or other icon files (scripts, event handlers, external references),
-- XSS or injection in the framework packages (React, Vue, Svelte, Angular, Astro, Preact, SolidJS, React Native), e.g. through props passed to the DOM,
+- XSS or injection in the framework packages (React, Vue, Svelte, Angular, Astro, Preact, Hono, SolidJS, React Native), e.g. through props passed to the DOM,
 - supply chain integrity: a compromised package on npm, a mismatch between a tagged release and the published artifact, vulnerabilities in this repository's GitHub Actions workflows,
 - vulnerabilities in build scripts that affect the published artifacts.
 

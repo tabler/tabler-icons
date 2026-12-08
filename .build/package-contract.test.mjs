@@ -34,6 +34,7 @@ const UPDATE = process.env.UPDATE_CONTRACT === '1';
 const PACKAGES = {
   'icons-react': { cjsRoot: true },
   'icons-preact': { cjsRoot: true },
+  'icons-hono': { cjsRoot: true },
   'icons-vue': { cjsRoot: true },
   'icons-astro': { cjsRoot: true },
   'icons-solidjs': { cjsRoot: true },

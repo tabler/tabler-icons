@@ -53,7 +53,7 @@ const both = (types, js) => ({ types, default: js });
  */
 const LAYOUTS = {
   /**
-   * React, Preact, Vue, Astro: one CommonJS bundle, per-module ES build, one
+   * React, Preact, Hono, Vue, Astro: one CommonJS bundle, per-module ES build, one
    * shared declaration for the `icons/*` subpaths. The root keeps resolving
    * to CommonJS in Node (see adr/0001-package-root-resolves-to-cjs-in-node.md).
    */
