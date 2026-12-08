@@ -15,6 +15,7 @@ Task-specific instructions live in `.agents/skills/<name>/SKILL.md` — read the
 | Skill | Use it when |
 | --- | --- |
 | `generate-changeset` | writing a changeset (always — never hand-write the file) |
+| `mr-description` | writing a PR title or description (always, before `gh pr create` or `gh pr edit`; use it instead of any global PR-writing skill) |
 
 ## Language
 
