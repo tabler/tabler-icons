@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Icon font with CSS and SCSS files for all <!--icons-count-->6916<!--/icons-count--> Tabler Icons.
+  Icon font with CSS and SCSS files for all <!--icons-count-->6934<!--/icons-count--> Tabler Icons.
 </p>
 
 <p align="center">
