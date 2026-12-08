@@ -14,7 +14,8 @@
  *
  * The names of the icon modules and the package layout come from the package
  * descriptor (`package.recipe.mjs`). The package root is loaded for the
- * default layout only: the Angular root needs Angular's compiler to load.
+ * default and Hono layouts only: the Angular root needs Angular's compiler to
+ * load.
  */
 
 import { execFileSync } from 'child_process';
@@ -31,7 +32,7 @@ const { default: descriptor } = await import(
   pathToFileURL(path.resolve(packageDir, 'package.recipe.mjs')).href
 );
 const kebabModules = descriptor.moduleNaming === 'kebab';
-const checkRoot = (descriptor.layout ?? 'default') === 'default';
+const checkRoot = ['default', 'hono'].includes(descriptor.layout ?? 'default');
 
 const toCase = (name) => ({
   module: kebabModules ? name : `Icon${toPascalCase(name)}`,
@@ -75,8 +76,9 @@ const load = async (specifier) => {
   }
 };
 
-// Node resolves the package root to the CJS build for both of these, so the
-// components are not the same objects as the ones of the per-icon ESM modules.
+// In the default layout Node resolves the package root to the CJS build for
+// both of these, so the components are not the same objects as the ones of the
+// per-icon ESM modules.
 const rootImport = checkRoot ? await load(name) : null;
 const rootRequire = checkRoot ? require(name) : null;
 

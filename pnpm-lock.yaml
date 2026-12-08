@@ -300,6 +300,16 @@ importers:
         specifier: 'workspace:'
         version: link:../icons
 
+  packages/icons-hono:
+    dependencies:
+      '@tabler/icons':
+        specifier: 'workspace:'
+        version: link:../icons
+    devDependencies:
+      hono:
+        specifier: ^4.13.23
+        version: 4.13.23
+
   packages/icons-pdf:
     dependencies:
       '@tabler/icons':
@@ -590,6 +600,19 @@ importers:
       astro:
         specifier: 'catalog:'
         version: 7.4.7(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(yaml@2.9.1)
+
+  test/test-hono:
+    dependencies:
+      '@tabler/icons-hono':
+        specifier: workspace:*
+        version: link:../../packages/icons-hono
+      hono:
+        specifier: ^4.13.23
+        version: 4.13.23
+    devDependencies:
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(yaml@2.9.1)
 
   test/test-preact:
     dependencies:
@@ -6035,6 +6058,10 @@ packages:
 
   hermes-compiler@260318099.0.5:
     resolution: {integrity: sha512-4Gze+pGTGTUBRmnv6LtdOMo6ZzMMh3hEkvDiWzvuNL5LM0EO5YGhr8xh3fRjFaEqReUwEGjJGcGgEPFe9+E6Gw==}
+
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+    engines: {node: '>=16.9.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -15325,6 +15352,8 @@ snapshots:
   he@1.2.0: {}
 
   hermes-compiler@260318099.0.5: {}
+
+  hono@4.13.23: {}
 
   hookified@1.15.1: {}
 

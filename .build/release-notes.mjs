@@ -41,6 +41,7 @@ const PACKAGE_LABELS = {
   '@tabler/icons-angular': 'Angular',
   '@tabler/icons-astro': 'Astro',
   '@tabler/icons-eps': 'EPS',
+  '@tabler/icons-hono': 'Hono',
   '@tabler/icons-pdf': 'PDF',
   '@tabler/icons-png': 'PNG',
   '@tabler/icons-preact': 'Preact',

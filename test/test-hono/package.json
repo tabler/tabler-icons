@@ -1,0 +1,22 @@
+{
+  "name": "test-hono",
+  "private": true,
+  "version": "3.56.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "ssr": "node ssr.mjs && node ssr.cjs",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@tabler/icons-hono": "workspace:*",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "vite": "catalog:"
+  },
+  "peerDependencies": {},
+  "optionalDependencies": {}
+}

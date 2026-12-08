@@ -17,7 +17,7 @@ An old icon name that keeps resolving to a renamed icon.
 ## Packages
 
 **Framework package**:
-A package that ships one component per icon for a UI framework (React, Preact, Vue, Astro, Solid, Svelte, React Native, Angular).
+A package that ships one component per icon for a UI framework (React, Preact, Hono, Vue, Astro, Solid, Svelte, React Native, Angular).
 _Avoid_: library, wrapper
 
 **Image package**:
@@ -28,7 +28,7 @@ What users of a framework package can rely on: which entry points exist (root, p
 _Avoid_: exports map (that is only where part of the contract is written down)
 
 **Package layout**:
-One of the published shapes a framework package comes in: which entry points it has, in which module formats, and how its icon modules are named. React, Preact, Vue and Astro share one layout; Svelte 4 and Svelte 5 share another; Solid, React Native and Angular each have their own.
+One of the published shapes a framework package comes in: which entry points it has, in which module formats, and how its icon modules are named. React, Preact, Vue and Astro share one layout; Svelte 4 and Svelte 5 share another; Hono, Solid, React Native and Angular each have their own.
 
 **Package descriptor**:
 The per-package statement of what differs between framework packages — its package layout, how icon modules are named, how a single icon is rendered.

@@ -60,6 +60,7 @@ Tabler Icons is distributed as a set of official packages, one for each format a
 | [`@tabler/icons-react`](https://www.npmjs.com/package/@tabler/icons-react) | React components | [React](https://github.com/tabler/tabler-icons/tree/main/packages/icons-react) |
 | [`@tabler/icons-react-native`](https://www.npmjs.com/package/@tabler/icons-react-native) | React Native components | [React Native](https://github.com/tabler/tabler-icons/tree/main/packages/icons-react-native) |
 | [`@tabler/icons-preact`](https://www.npmjs.com/package/@tabler/icons-preact) | Preact components | [Preact](https://github.com/tabler/tabler-icons/tree/main/packages/icons-preact) |
+| [`@tabler/icons-hono`](https://www.npmjs.com/package/@tabler/icons-hono) | Hono JSX components | [Hono](https://github.com/tabler/tabler-icons/tree/main/packages/icons-hono) |
 | [`@tabler/icons-vue`](https://www.npmjs.com/package/@tabler/icons-vue) | Vue 3 components | [Vue](https://github.com/tabler/tabler-icons/tree/main/packages/icons-vue) |
 | [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte) | Svelte 4 components | [Svelte](https://github.com/tabler/tabler-icons/tree/main/packages/icons-svelte) |
 | [`@tabler/icons-svelte-runes`](https://www.npmjs.com/package/@tabler/icons-svelte-runes) | Svelte 5 components (runes) | [Svelte 5](https://github.com/tabler/tabler-icons/tree/main/packages/icons-svelte-runes) |
@@ -203,10 +204,11 @@ const MyComponent = () => {
 
 `@tabler/icons-react` ships its own TypeScript declarations.
 
-The same API is available for [Preact](https://www.npmjs.com/package/@tabler/icons-preact), [SolidJS](https://www.npmjs.com/package/@tabler/icons-solidjs), and [React Native](https://www.npmjs.com/package/@tabler/icons-react-native):
+The same API is available for [Preact](https://www.npmjs.com/package/@tabler/icons-preact), [Hono](https://www.npmjs.com/package/@tabler/icons-hono), [SolidJS](https://www.npmjs.com/package/@tabler/icons-solidjs), and [React Native](https://www.npmjs.com/package/@tabler/icons-react-native):
 
 ```jsx
 import { IconArrowDown } from '@tabler/icons-preact';
+import { IconArrowUp } from '@tabler/icons-hono';
 import { IconArrowRight } from '@tabler/icons-solidjs';
 import { IconArrowLeft } from '@tabler/icons-react-native';
 ```
