@@ -5,3 +5,4 @@ export * from './aliases';
 export * from './types';
 
 export { default as createReactComponent } from './createReactComponent';
+export { IconsProvider } from './IconsProvider';

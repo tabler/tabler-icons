@@ -29,6 +29,7 @@ export default {
   componentTemplate,
   pascalCase: true,
   external: ['react'],
+  clientModules: ['IconsProvider'],
   iconDts: `\
 import type { IconNode, TablerIcon } from './tabler-icons-react.js';
 
