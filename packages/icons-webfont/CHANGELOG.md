@@ -1,5 +1,12 @@
 # @tabler/icons-webfont
 
+## 3.57.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.57.0
+
 ## 3.56.0
 
 ### Patch Changes

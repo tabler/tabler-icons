@@ -1,5 +1,30 @@
 # @tabler/icons
 
+## 3.57.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/border-all-open-bottom`
+  - `outline/border-all-open-left`
+  - `outline/border-all-open-right`
+  - `outline/border-all-open-top`
+  - `outline/border-all-split-horizontal`
+  - `outline/border-all-split-vertical`
+  - `outline/box-shapes`
+  - `outline/building-garage`
+  - `outline/gaussian-distribution`
+  - `outline/pin-off`
+  - `outline/robot-user`
+  - `outline/route-text`
+  - `outline/square-corner-bottom-left`
+  - `outline/square-corner-bottom-right`
+  - `outline/square-corner-top-left`
+  - `outline/square-corner-top-right`
+  - `outline/triangular-distribution`
+  - `outline/uniform-distribution`
+
 ## 3.56.0
 
 ### Minor Changes
