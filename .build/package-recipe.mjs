@@ -22,6 +22,9 @@
  *   icon nodes
  * @property {Array<string | RegExp>} [external] layouts bundled by
  *   `rollupConfig`: imports left to the consumer, e.g. the framework itself
+ * @property {string[]} [clientModules] default and hono layouts: modules of
+ *   the ES build that keep a `'use client'` directive, by name relative to
+ *   `src` and without extension
  * @property {string} [iconDts] default, hono and angular layouts: declarations of
  *   a single icon module, behind `icons/*`, written next to the subpath
  *   entries
@@ -32,6 +35,7 @@ import dts from 'rollup-plugin-dts';
 import { buildJsIcons } from './build-icons.mjs';
 import {
   aliasModules,
+  clientModules,
   getRollupConfig,
   iconsDts,
   iconsListDts,
@@ -308,7 +312,7 @@ const defaultSubpaths = ({ name, moduleNaming = 'pascal', iconDts }) => {
  * @param {string} entry
  */
 function bundleDefault(descriptor, pkg, entry) {
-  const { external = [], moduleNaming } = descriptor;
+  const { external = [], moduleNaming, clientModules: client = [] } = descriptor;
   const inputs = [`./src/${entry}.ts`];
 
   const bundles = [
@@ -319,7 +323,7 @@ function bundleDefault(descriptor, pkg, entry) {
       preserveModules: true,
       inputs,
       external,
-      plugins: [aliasModules({ moduleNaming })],
+      plugins: [aliasModules({ moduleNaming }), client.length && clientModules(client)],
     },
     dynamicImportsBundle(external),
   ];
