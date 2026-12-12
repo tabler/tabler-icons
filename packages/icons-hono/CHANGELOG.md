@@ -1,5 +1,12 @@
 # @tabler/icons-hono
 
+## 3.58.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.58.0
+
 ## 3.57.0
 
 ### Minor Changes

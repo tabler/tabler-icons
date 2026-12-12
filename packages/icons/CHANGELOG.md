@@ -1,5 +1,30 @@
 # @tabler/icons
 
+## 3.58.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/brand-arch-linux`
+  - `outline/brand-bash`
+  - `outline/brand-fedora`
+  - `outline/brand-kali-linux`
+  - `outline/brand-linux-mint`
+  - `outline/brand-linux`
+  - `outline/brand-nginx`
+  - `outline/conjunction`
+  - `outline/faucet`
+  - `outline/jupiter`
+  - `outline/lunar-node`
+  - `outline/mercury`
+  - `outline/neptune`
+  - `outline/opposition`
+  - `outline/pluto`
+  - `outline/saturn`
+  - `outline/self-hosting`
+  - `outline/uranus`
+
 ## 3.57.0
 
 ### Minor Changes
