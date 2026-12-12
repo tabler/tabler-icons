@@ -1,5 +1,12 @@
 # @tabler/icons-angular
 
+## 3.58.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.58.0
+
 ## 3.57.0
 
 ### Patch Changes
