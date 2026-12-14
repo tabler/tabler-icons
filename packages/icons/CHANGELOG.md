@@ -1,5 +1,58 @@
 # @tabler/icons
 
+## 3.59.0
+
+### Minor Changes
+
+- [#1886](https://github.com/tabler/tabler-icons/pull/1886) [`cae62fb`](https://github.com/tabler/tabler-icons/commit/cae62fb08778e5e8731c23903ef04e27e8fa7a9c) - Added old icon names (aliases) as SVG, PNG, PDF and EPS files, sprite symbols and Svelte and React Native per-icon modules.
+
+- 40 new icons
+  
+  - `outline/circuit-antenna`
+  - `outline/circuit-breaker`
+  - `outline/circuit-buzzer`
+  - `outline/circuit-capacitor-variable`
+  - `outline/circuit-crystal`
+  - `outline/circuit-diode-schottky`
+  - `outline/circuit-fuse`
+  - `outline/circuit-galvanometer`
+  - `outline/circuit-generator`
+  - `outline/circuit-ground-chassis`
+  - `outline/circuit-heater`
+  - `outline/circuit-inductor-core`
+  - `outline/circuit-junction`
+  - `outline/circuit-led`
+  - `outline/circuit-microphone`
+  - `outline/circuit-mosfet-n`
+  - `outline/circuit-mosfet-p`
+  - `outline/circuit-ohmmeter`
+  - `outline/circuit-opamp`
+  - `outline/circuit-oscilloscope`
+  - `outline/circuit-photodiode`
+  - `outline/circuit-photoresistor`
+  - `outline/circuit-potentiometer`
+  - `outline/circuit-pushbutton-nc`
+  - `outline/circuit-relay`
+  - `outline/circuit-resistor-variable`
+  - `outline/circuit-source-ac`
+  - `outline/circuit-source-current`
+  - `outline/circuit-source-dc`
+  - `outline/circuit-speaker`
+  - `outline/circuit-switch-dpst`
+  - `outline/circuit-terminal`
+  - `outline/circuit-thermistor`
+  - `outline/circuit-thyristor`
+  - `outline/circuit-transformer`
+  - `outline/circuit-transistor-npn`
+  - `outline/circuit-transistor-pnp`
+  - `outline/circuit-triac`
+  - `outline/circuit-wattmeter`
+  - `outline/circuit-wire-crossing`
+
+### Patch Changes
+
+- [#1867](https://github.com/tabler/tabler-icons/pull/1867) [`0238990`](https://github.com/tabler/tabler-icons/commit/0238990cce3ce22a1b67ad6c0b8d5356b282e4c2) - Removed duplicate `pencil-ruler` icon as an alias of `tools`, and retagged `tools` and `tools-off` as pencil and ruler.
+
 ## 3.58.0
 
 ### Minor Changes
