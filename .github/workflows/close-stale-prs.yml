@@ -1,4 +1,4 @@
-name: Close stale issues and PR
+name: Mark stale PRs
 on:
   schedule:
     - cron: '45 1 * * *'
@@ -12,9 +12,12 @@ jobs:
       - uses: actions/stale@v11
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          stale-pr-message: This PR is stale because it has been open 45 days with no activity. Remove stale label or comment or this will be closed in 5 days.
-          close-pr-message: This PR was closed because it has been stalled for 5 days with no activity.
-          close-pr-label: 🧶 stale
+          # Only a reminder: pull requests are closed by close-inactive.yml, which
+          # looks for the `stale` label. A label of its own keeps the two apart
+          # (label names are case-insensitive, so the default `Stale` is the same
+          # label and got reminded pull requests closed 14 days later).
+          stale-pr-label: 🧶 stale
+          stale-pr-message: This PR is stale because it has been open 30 days with no activity. Comment or remove the stale label to keep it active.
           days-before-stale: 30
           days-before-issue-stale: -1
           days-before-close: -1
