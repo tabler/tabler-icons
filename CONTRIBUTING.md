@@ -2,6 +2,8 @@
 
 Thanks for helping out. This guide covers what a pull request needs so it passes the automated checks the first time.
 
+Everyone taking part in this project is expected to follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+
 - [Reporting bugs and requesting icons](#reporting-bugs-and-requesting-icons)
 - [Setting up the repository](#setting-up-the-repository)
 - [Adding a new icon](#adding-a-new-icon)
