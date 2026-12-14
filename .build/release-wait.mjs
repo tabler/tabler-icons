@@ -8,7 +8,12 @@
 // that window tries to publish them again and fails. The release workflow runs
 // this script after publishing, the next run starts only when it is done.
 //
-//   --timeout <minutes>   how long to wait (default: 30)
+// The delay is usually a few minutes, but it has taken almost an hour for a
+// large package (@tabler/icons-angular 3.58.0). Running out of time is not a
+// failure of the release: the packages were already published, so the script
+// leaves a warning on the run instead of failing it.
+//
+//   --timeout <minutes>   how long to wait (default: 90)
 //   --interval <seconds>  pause between the checks (default: 15)
 import { readFileSync } from 'fs';
 import { globSync } from 'glob';
@@ -17,7 +22,7 @@ import { PACKAGES_DIR, getArgvs } from './helpers.mjs';
 
 const REGISTRY = 'https://registry.npmjs.org';
 
-const { timeout = 30, interval = 15 } = getArgvs();
+const { timeout = 90, interval = 15 } = getArgvs();
 
 const packages = globSync('*/package.json', { cwd: PACKAGES_DIR })
   .map((file) => JSON.parse(readFileSync(resolve(PACKAGES_DIR, file), 'utf-8')))
@@ -56,9 +61,12 @@ while (true) {
   }
 
   if (Date.now() >= deadline) {
-    console.error(`\nNot available on npm after ${timeout} minutes:`);
-    pending.forEach(({ name, version }) => console.error(`- ${name}@${version}`));
-    process.exit(1);
+    const list = pending.map(({ name, version }) => `${name}@${version}`).join(', ');
+    // GitHub Actions shows the `::warning::` line as an annotation of the run
+    console.log(
+      `\n::warning title=Packages not on npm yet::Not available on npm after ${timeout} minutes: ${list}. A release run started before they appear may fail to publish them again.`,
+    );
+    process.exit(0);
   }
 
   console.log(`Waiting for ${pending.length} of ${packages.length} packages...`);
