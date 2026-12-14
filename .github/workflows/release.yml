@@ -18,6 +18,8 @@ jobs:
       contents: write
       pull-requests: write
       id-token: write
+    outputs:
+      pr-number: ${{ steps.changesets.outputs.pr-number }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -165,3 +167,21 @@ jobs:
       - name: Wait for the packages on npm
         if: ${{ !cancelled() && steps.changesets.outputs.has-changesets == 'false' }}
         run: node ./.build/release-wait.mjs
+
+  # The release pull request is pushed with GITHUB_TOKEN, and pushes made with
+  # that token do not start `pull_request` workflows: the runs wait for a manual
+  # approval, so the pull request used to be merged without CI. A
+  # `workflow_dispatch` is the exception, so the Build workflow is started on
+  # the release branch from here. Its check is attached to the head commit of
+  # the branch and shows up in the pull request.
+  check-release-pull-request:
+    needs: release
+    if: needs.release.outputs.pr-number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Run the Build workflow on the release branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref changeset-release/main

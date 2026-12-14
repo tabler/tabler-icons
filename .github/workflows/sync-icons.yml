@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - 'icons/**'
+      # A release that changes no icon still gets its `icons-v<version>` tag.
+      # Without it the next push of icons would publish unreleased icons under
+      # the version that is already out.
+      - 'package.json'
 
   workflow_dispatch:
 
@@ -78,14 +82,14 @@ jobs:
 
           git add -A
 
+          # A release without icon changes has nothing to commit, its tag points
+          # at the icons of the previous release
           if git diff --staged --quiet; then
             echo "No changes to sync"
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-            exit 0
+          else
+            git commit -m "v${VERSION}"
+            git push -u origin $CDN_BRANCH --force-with-lease
           fi
-
-          git commit -m "v${VERSION}"
-          git push -u origin $CDN_BRANCH --force-with-lease
 
           # Create versioned tag
           git tag $VERSION_TAG
