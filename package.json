@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "astro dev",
     "preview": "astro build",
-    "build": "pnpm run validate && pnpm run update && pnpm run validate --hard && pnpm run optimize && pnpm run build:packages && pnpm run preview && pnpm run changelog-image && pnpm run zip && pnpm run update-readme",
+    "build": "pnpm run validate && pnpm run update && pnpm run validate --hard && pnpm run optimize && pnpm run update-readme && pnpm run build:packages && pnpm run preview && pnpm run changelog-image && pnpm run zip",
     "clean": "turbo run clean",
     "test": "turbo run test",
     "lint": "eslint .",

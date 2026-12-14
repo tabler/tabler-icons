@@ -69,15 +69,17 @@ jobs:
       # the earlier attempt are restored instead of being rebuilt. Only attempts
       # of the same commit are restored, the version bump of a new release
       # changes the inputs of every package anyway. Skipped while changesets are
-      # pending, the packages are built only when they are published.
+      # pending, the packages are built only when they are published. The key
+      # must not start with `<os>-turbo-`, the prefix the Build workflow restores
+      # by: this cache holds a build of all icons, which is useless there.
       - uses: actions/cache/restore@v6
         name: Restore turbo cache
         if: hashFiles('.changeset/*.md', '!.changeset/README.md') == ''
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-turbo-release-${{ github.sha }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-release-turbo-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
-            ${{ runner.os }}-turbo-release-${{ github.sha }}-
+            ${{ runner.os }}-release-turbo-${{ github.sha }}-
 
       - name: Create release pull request or publish
         id: changesets
@@ -103,7 +105,7 @@ jobs:
         if: ${{ !cancelled() && steps.changesets.outputs.has-changesets == 'false' }}
         with:
           path: .turbo/cache
-          key: ${{ runner.os }}-turbo-release-${{ github.sha }}-${{ github.run_attempt }}
+          key: ${{ runner.os }}-release-turbo-${{ github.sha }}-${{ github.run_attempt }}
 
       # Changesets describes every package separately, while GitHub gets a single
       # release for all of them. The description is replaced with a preview of
