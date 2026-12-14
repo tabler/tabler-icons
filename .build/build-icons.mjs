@@ -24,6 +24,10 @@ import { stringify } from 'svgson';
  * @param iconsList generate `src/icons-list.ts`, the names of all icons
  * @param dynamicImports generate `src/dynamic-imports.ts`, lazy loaders of
  *   the icon modules keyed by icon name
+ * @param aliasModules write a module per alias next to the icon modules, a
+ *   copy of the module of the icon it points to, so the per-icon subpath
+ *   resolves for alias names too. For packages that ship the modules as
+ *   source; bundled ones emit them with the `aliasModules` rollup plugin
  */
 export const buildJsIcons = ({
   name,
@@ -36,6 +40,7 @@ export const buildJsIcons = ({
   dtsEntry = false,
   iconsList = true,
   dynamicImports = true,
+  aliasModules = false,
 }) => {
   const moduleName = (iconName) =>
     moduleNaming === 'pascal' ? `Icon${toPascalCase(iconName)}` : iconName;
@@ -48,6 +53,7 @@ export const buildJsIcons = ({
 
   let index = [];
   let dtsIcons = [];
+  const components = new Map();
   Object.entries(allIcons).forEach(([type, icons]) => {
     icons.forEach((icon) => {
       const children = icon.obj.children
@@ -81,6 +87,7 @@ export const buildJsIcons = ({
 
       let filePath = path.resolve(DIST_DIR, 'src/icons', `${moduleName(iconName)}.${extension}`);
       fs.writeFileSync(filePath, component, 'utf-8');
+      components.set(iconName, component);
 
       dtsIcons.push({
         exportName: `Icon${iconNamePascal}`,
@@ -104,6 +111,20 @@ export const buildJsIcons = ({
     .join('');
 
   fs.writeFileSync(path.resolve(DIST_DIR, `./src/aliases.ts`), aliasesStr || `export {};`, 'utf-8');
+
+  if (aliasModules) {
+    Object.entries(aliases).forEach(([from, to]) => {
+      if (components.has(from)) {
+        throw new Error(`Alias "${from}" would overwrite the icon module of "${from}"`);
+      }
+
+      fs.writeFileSync(
+        path.resolve(DIST_DIR, 'src/icons', `${moduleName(from)}.${extension}`),
+        components.get(to),
+        'utf-8',
+      );
+    });
+  }
 
   if (dtsEntry) {
     buildDtsEntry({ dir: path.resolve(DIST_DIR, 'src/icons-dts'), icons: dtsIcons, aliases });

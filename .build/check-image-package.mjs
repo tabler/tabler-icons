@@ -1,12 +1,12 @@
 // Checks that an image package (png / pdf / eps) contains exactly one
-// non-empty file per icon. Runs before publishing, so a conversion that was
+// non-empty file per icon and per alias. Runs before publishing, so a conversion that was
 // skipped (e.g. without `rsvg-convert`) or a stale `icons/` directory from a
 // previous build cannot be released.
 //
 // Usage, from the package directory: node ../../.build/check-image-package.mjs <extension>
 import { readdirSync, statSync } from 'fs';
 import path from 'path';
-import { getAllIcons } from './helpers.mjs';
+import { getAliases, getAllIcons } from './helpers.mjs';
 
 const extension = process.argv[2];
 
@@ -27,9 +27,15 @@ const sample = (files) => files.slice(0, 10).join(', ') + (files.length > 10 ? '
 
 let failed = false;
 
+const aliases = getAliases(true);
+
 for (const [type, icons] of Object.entries(getAllIcons())) {
   const dir = path.resolve('icons', type);
-  const expected = new Set(icons.map((icon) => `${icon.name}.${extension}`));
+  const expected = new Set(
+    [...icons.map((icon) => icon.name), ...Object.keys(aliases[type])].map(
+      (name) => `${name}.${extension}`,
+    ),
+  );
   const actual = listFiles(dir);
   const actualSet = new Set(actual);
 
@@ -51,7 +57,7 @@ for (const [type, icons] of Object.entries(getAllIcons())) {
   }
 
   if (missing.length === 0 && extra.length === 0 && empty.length === 0) {
-    console.log(`${type}: ${actual.length} ${extension} files, all icons present`);
+    console.log(`${type}: ${actual.length} ${extension} files, all icons and aliases present`);
   }
 }
 

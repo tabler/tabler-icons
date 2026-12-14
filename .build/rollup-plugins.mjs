@@ -73,6 +73,29 @@ export const subpathsDts = ({ deprecatedNamespaces = {}, files = {} }) => ({
 });
 
 /**
+ * The module an alias gets in each kind of bundle: its extension and its
+ * source, a re-export of the icon module `target` (a file name without the
+ * extension) next to it.
+ */
+const ALIAS_MODULE_FORMATS = {
+  esm: {
+    extension: 'mjs',
+    source: (target) =>
+      `export * from './${target}.mjs';\nexport { default } from './${target}.mjs';\n`,
+  },
+  cjs: {
+    extension: 'cjs',
+    source: (target) => `'use strict';\n\nmodule.exports = require('./${target}.cjs');\n`,
+  },
+  // Relative imports of declarations end with `.js`, as rollup-plugin-dts
+  // writes them (see `copyDtsAsCts` in package-recipe.mjs).
+  dts: {
+    extension: 'd.ts',
+    source: (target) => `export { default } from './${target}.js';\n`,
+  },
+};
+
+/**
  * Emits a module per alias next to the icon modules, so the `icons/*` subpath
  * of the `exports` map resolves for alias names too. The main entry re-exports
  * aliases straight from the canonical icon module, so with `preserveModules`
@@ -81,10 +104,12 @@ export const subpathsDts = ({ deprecatedNamespaces = {}, files = {} }) => ({
  * @param {object} [options]
  * @param {'pascal' | 'kebab'} [options.moduleNaming] file names of the icon
  *   modules (same as `moduleNaming` of `buildJsIcons`)
- * @param {string} [options.extension] extension of the emitted icon modules
+ * @param {keyof typeof ALIAS_MODULE_FORMATS} [options.format] what the bundle
+ *   the plugin is added to emits: ES modules, CommonJS modules or declarations
  */
-export const aliasModules = ({ moduleNaming = 'pascal', extension = 'mjs' } = {}) => {
+export const aliasModules = ({ moduleNaming = 'pascal', format = 'esm' } = {}) => {
   const moduleName = (name) => (moduleNaming === 'pascal' ? `Icon${toPascalCase(name)}` : name);
+  const { extension, source } = ALIAS_MODULE_FORMATS[format];
 
   return {
     name: 'alias-modules',
@@ -103,7 +128,7 @@ export const aliasModules = ({ moduleNaming = 'pascal', extension = 'mjs' } = {}
         this.emitFile({
           type: 'asset',
           fileName,
-          source: `export * from './${target}';\nexport { default } from './${target}';\n`,
+          source: source(moduleName(to)),
         });
       }
     },
