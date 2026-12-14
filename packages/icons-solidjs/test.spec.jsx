@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, cleanup } from '@solidjs/testing-library';
+import { createSignal } from 'solid-js';
 import { IconAccessible, IconAccessibleFilled } from './src/tabler-icons-solidjs';
 
 describe('Solidjs Icon component', () => {
@@ -28,6 +29,32 @@ describe('Solidjs Icon component', () => {
     expect(svg.getAttribute('fill')).toBe('red');
     expect(svg.getAttribute('stroke')).toBe('none');
     expect(svg.getAttribute('stroke-width')).toBe(null);
+  });
+
+  it('should update the stroke width when a signal passed as stroke changes', () => {
+    const [stroke, setStroke] = createSignal(1);
+    const { container } = render(() => <IconAccessible stroke={stroke()} />);
+    const svg = container.getElementsByTagName('svg')[0];
+
+    expect(svg.getAttribute('stroke-width')).toBe('1');
+
+    setStroke(3);
+
+    expect(svg.getAttribute('stroke-width')).toBe('3');
+  });
+
+  it('should set the color of the nodes that are filled with currentColor', () => {
+    const { container } = render(() => <IconAccessible color="red" />);
+    const svg = container.getElementsByTagName('svg')[0];
+
+    expect(svg.getAttribute('color')).toBe('red');
+    expect(svg.querySelector('[fill="currentColor"]')).not.toBeNull();
+  });
+
+  it('should not set the color attribute without the color prop', () => {
+    const { container } = render(() => <IconAccessible />);
+
+    expect(container.getElementsByTagName('svg')[0].hasAttribute('color')).toBe(false);
   });
 
   it('should add a class to the element', () => {

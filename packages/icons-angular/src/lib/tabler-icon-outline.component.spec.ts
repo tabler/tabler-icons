@@ -12,7 +12,7 @@ describe('TablerIconComponent', () => {
   const icon: TablerIcon = {
     name: 'test',
     type: 'outline',
-    nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+    nodes: [['path', { d: 'M8 7h-4' }]],
   };
 
   beforeEach(async () => {

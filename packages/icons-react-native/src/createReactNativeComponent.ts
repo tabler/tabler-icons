@@ -1,5 +1,6 @@
 import { forwardRef, createElement, FunctionComponent } from 'react';
 import defaultAttributes, { childDefaultAttributes } from './defaultAttributes';
+import type { Svg } from 'react-native-svg';
 import type { Icon, IconNode, IconProps } from './types';
 import { NativeSvg } from './types';
 
@@ -9,7 +10,7 @@ const createReactNativeComponent = (
   iconNamePascal: string,
   iconNode: IconNode,
 ): Icon => {
-  const Component = forwardRef<SVGSVGElement, IconProps>(
+  const Component = forwardRef<Svg, IconProps>(
     (
       { color = 'currentColor', size = 24, strokeWidth = 2, title, children, ...rest }: IconProps,
       ref,

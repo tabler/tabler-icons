@@ -13,7 +13,7 @@ describe('TablerIconComponent', () => {
   const icon: TablerIcon = {
     name: 'test',
     type: 'filled',
-    nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+    nodes: [['path', { d: 'M8 7h-4' }]],
   };
   const icons: TablerIcons = { IconTest: icon };
 

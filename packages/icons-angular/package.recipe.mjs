@@ -22,6 +22,8 @@ export default {
   name: 'icons-angular',
   layout: 'angular',
   componentTemplate,
+  // the nodes are rendered attribute by attribute, a `key` would end up in the DOM
+  key: false,
   iconDts: `\
 import type { TablerIcon } from '../types/tabler-icons-angular.js';
 

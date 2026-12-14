@@ -54,6 +54,9 @@ const createTablerIcon = (
       const attributes: SVGAttributes = {
         ...base,
         ...colorAttributes,
+        // What `currentColor` resolves to, for the nodes that set it as their
+        // own `fill` (the dots of outline icons, some filled icons).
+        ...(color != null && color !== 'currentColor' ? { color } : {}),
         width: size,
         height: size,
         class: `tabler-icon tabler-icon-${name}${className ? ` ${className}` : ''}`,

@@ -24,6 +24,7 @@ describe('Astro Icon component', () => {
     expect(tag).toContain('stroke="currentColor"');
     expect(tag).toContain('stroke-width="2"');
     expect(tag).toContain('class="tabler-icon tabler-icon-accessible"');
+    expect(tag).not.toContain(' color=');
   });
 
   it('should update svg attributes from props', async () => {
@@ -35,6 +36,8 @@ describe('Astro Icon component', () => {
     expect(tag).toContain('width="48"');
     expect(tag).toContain('height="48"');
     expect(tag).toContain('stroke="red"');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(tag).toContain(' color="red"');
     expect(tag).toContain('stroke-width="4"');
   });
 
@@ -46,6 +49,8 @@ describe('Astro Icon component', () => {
     );
     expect(tag).toContain('width="48"');
     expect(tag).toContain('fill="red"');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(tag).toContain(' color="red"');
     expect(tag).toContain('stroke="none"');
     expect(tag).not.toContain('stroke-width');
   });

@@ -41,6 +41,7 @@
   {...restProps}
   width={size}
   height={size}
+  color={color === 'currentColor' ? undefined : color}
   class={fullClassName}
   {...typeAttributes}
 >
