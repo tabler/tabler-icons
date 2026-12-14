@@ -1,5 +1,17 @@
 # @tabler/icons-solidjs
 
+## 3.59.0
+
+### Patch Changes
+
+- [#1885](https://github.com/tabler/tabler-icons/pull/1885) [`72b75c3`](https://github.com/tabler/tabler-icons/commit/72b75c3974173d630f534442b3174590f0275fce) - Fixed the `color` prop not reaching icon parts filled with `currentColor`, like the dots in outline icons.
+
+- [#1885](https://github.com/tabler/tabler-icons/pull/1885) [`72b75c3`](https://github.com/tabler/tabler-icons/commit/72b75c3974173d630f534442b3174590f0275fce) - Fixed types: numeric `stroke` in `@tabler/icons-solidjs` and `icons-vue`, `title` in `icons-vue`, `ref` in `icons-react-native`.
+
+- [#1885](https://github.com/tabler/tabler-icons/pull/1885) [`72b75c3`](https://github.com/tabler/tabler-icons/commit/72b75c3974173d630f534442b3174590f0275fce) - Fixed `stroke` and `strokeWidth` not updating when a signal changes in `@tabler/icons-solidjs`.
+- Updated dependencies [[`cae62fb`](https://github.com/tabler/tabler-icons/commit/cae62fb08778e5e8731c23903ef04e27e8fa7a9c), [`0238990`](https://github.com/tabler/tabler-icons/commit/0238990cce3ce22a1b67ad6c0b8d5356b282e4c2)]:
+  - @tabler/icons@3.59.0
+
 ## 3.58.0
 
 ### Patch Changes

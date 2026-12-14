@@ -1,5 +1,12 @@
 # @tabler/icons-webfont
 
+## 3.59.0
+
+### Patch Changes
+
+- Updated dependencies [[`cae62fb`](https://github.com/tabler/tabler-icons/commit/cae62fb08778e5e8731c23903ef04e27e8fa7a9c), [`0238990`](https://github.com/tabler/tabler-icons/commit/0238990cce3ce22a1b67ad6c0b8d5356b282e4c2)]:
+  - @tabler/icons@3.59.0
+
 ## 3.58.0
 
 ### Patch Changes

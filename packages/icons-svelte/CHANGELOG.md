@@ -1,5 +1,17 @@
 # @tabler/icons-svelte
 
+## 3.59.0
+
+### Minor Changes
+
+- [#1886](https://github.com/tabler/tabler-icons/pull/1886) [`cae62fb`](https://github.com/tabler/tabler-icons/commit/cae62fb08778e5e8731c23903ef04e27e8fa7a9c) - Added old icon names (aliases) as SVG, PNG, PDF and EPS files, sprite symbols and Svelte and React Native per-icon modules.
+
+### Patch Changes
+
+- [#1885](https://github.com/tabler/tabler-icons/pull/1885) [`72b75c3`](https://github.com/tabler/tabler-icons/commit/72b75c3974173d630f534442b3174590f0275fce) - Fixed the `color` prop not reaching icon parts filled with `currentColor`, like the dots in outline icons.
+- Updated dependencies [[`cae62fb`](https://github.com/tabler/tabler-icons/commit/cae62fb08778e5e8731c23903ef04e27e8fa7a9c), [`0238990`](https://github.com/tabler/tabler-icons/commit/0238990cce3ce22a1b67ad6c0b8d5356b282e4c2)]:
+  - @tabler/icons@3.59.0
+
 ## 3.58.0
 
 ### Patch Changes
