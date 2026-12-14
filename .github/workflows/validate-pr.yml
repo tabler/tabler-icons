@@ -8,14 +8,23 @@ on: [pull_request]
 permissions:
   contents: read
 
+# A new push to the pull request replaces the run of the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   validate-pr:
     if: github.repository == 'tabler/tabler-icons'
     runs-on: ubuntu-latest
     steps:
+      # The scripts diff the pull request against its merge base, which needs
+      # the history but not the file contents of old commits: a blobless clone
+      # downloads only the blobs of the checked out commit.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          filter: blob:none
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set base branch and PR info
@@ -38,14 +47,6 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         name: Install pnpm
-
-      # Only `rsvg-convert` is needed (PNG/PDF/EPS packages and preview images).
-      # `canvas` is merely an optional peer dependency of jsdom and is not installed.
-      - name: Install rsvg-convert
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends librsvg2-bin
-          rsvg-convert --version
 
       - name: Get pnpm store directory
         shell: bash

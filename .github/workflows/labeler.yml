@@ -1,12 +1,46 @@
 name: 'Pull Request Labeler'
+
+# GitHub blocks `pull_request_target` in public repositories by default (since
+# December 2, 2026), so the labels are added from a `workflow_run` instead: it
+# runs in the base repository context with a write token, for pull requests
+# from forks too, and never checks out or executes PR code. "Validate PR" runs
+# for every pull request, the labels follow its run.
 on:
-  - pull_request_target
+  workflow_run:
+    workflows: ['Validate PR']
+    types: [completed]
+
+permissions: {}
 
 jobs:
   triage:
+    if: >
+      github.repository == 'tabler/tabler-icons' &&
+      github.event.workflow_run.event == 'pull_request'
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
+      # `workflow_run.pull_requests` is empty for fork PRs, so match the head
+      # SHA against the heads of the open PRs.
+      - name: Resolve PR number
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          PR_NUMBER=$(gh pr list --repo "${{ github.repository }}" --state open --limit 200 \
+            --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"${HEAD_SHA}\") | .number" | head -n1)
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open PR found for commit ${HEAD_SHA}, skipping labels"
+          fi
+          echo "number=${PR_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      # Without a checkout the action reads .github/labeler.yml and the list of
+      # changed files through the API.
       - uses: actions/labeler@v7
+        if: steps.pr.outputs.number != ''
+        with:
+          pr-number: ${{ steps.pr.outputs.number }}

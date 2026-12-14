@@ -6,7 +6,18 @@ on:
   # request can only restore caches from its own runs and its base branch).
   push:
     branches: [main]
+  # Started by the Release workflow for the release pull request, see there
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request (or to the release branch) replaces the run of
+# the previous one. Runs on `main` get a group of their own: none of them is
+# cancelled or dropped from the queue, each saves the turbo cache of its commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.ref == 'refs/heads/main' && github.sha) || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
