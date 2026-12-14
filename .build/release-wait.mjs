@@ -63,7 +63,9 @@ while (true) {
   if (Date.now() >= deadline) {
     const list = pending.map(({ name, version }) => `${name}@${version}`).join(', ');
     // GitHub Actions shows the `::warning::` line as an annotation of the run
-    console.log(`\n::warning title=Packages not on npm yet::Not available on npm after ${timeout} minutes: ${list}. A release run started before they appear may fail to publish them again.`);
+    console.log(
+      `\n::warning title=Packages not on npm yet::Not available on npm after ${timeout} minutes: ${list}. A release run started before they appear may fail to publish them again.`,
+    );
     process.exit(0);
   }
 
