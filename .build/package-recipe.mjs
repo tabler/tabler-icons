@@ -113,6 +113,7 @@ const LAYOUTS = {
       importExtension: true,
       key: false,
       dynamicImports: false,
+      aliasModules: true,
     },
     exports: (entry) => {
       const root = {
@@ -445,6 +446,8 @@ function bundleReactNative(descriptor, pkg, entry) {
       ],
       plugins: [
         dts({ compilerOptions: { declaration: true, emitDeclarationOnly: true } }),
+        // Emitted before the copy below, which gives them a `.d.cts` twin too.
+        aliasModules({ format: 'dts' }),
         // The CommonJS build ships the same per-icon declarations: copy them
         // as `.d.cts` instead of emitting every icon a second time.
         {
@@ -468,8 +471,20 @@ function bundleReactNative(descriptor, pkg, entry) {
       pkg,
       entry,
       [
-        { format: 'cjs', inputs, extension: 'cjs', preserveModules: true },
-        { format: 'esm', inputs, extension: 'mjs', preserveModules: true },
+        {
+          format: 'cjs',
+          inputs,
+          extension: 'cjs',
+          preserveModules: true,
+          plugins: [aliasModules({ format: 'cjs' })],
+        },
+        {
+          format: 'esm',
+          inputs,
+          extension: 'mjs',
+          preserveModules: true,
+          plugins: [aliasModules({ format: 'esm' })],
+        },
       ],
       Object.fromEntries(external.map((id) => [id, id])),
     ),

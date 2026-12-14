@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'fs';
 import path, { resolve, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { execFile, execFileSync, execSync } from 'child_process';
@@ -556,6 +556,16 @@ export const convertIconsToImages = async (dir, extension, size = 240) => {
   await Promise.all(
     Array.from({ length: Math.min(availableParallelism(), jobs.length) }, () => worker()),
   );
+
+  // Old icon names keep their file: a copy of the image of the renamed icon
+  for (const [type, aliases] of Object.entries(getAliases(true))) {
+    for (const [from, to] of Object.entries(aliases)) {
+      copyFileSync(
+        path.join(dir, type, `${to}.${extension}`),
+        path.join(dir, type, `${from}.${extension}`),
+      );
+    }
+  }
 };
 
 export const getMaxUnicode = () => {

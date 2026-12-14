@@ -1,8 +1,10 @@
 import fs from 'fs'
-import { getAllIconsMerged, getAllIcons } from '../../.build/helpers.mjs'
+import { getAliases, getAllIconsMerged, getAllIcons } from '../../.build/helpers.mjs'
 
 const iconsMerged = getAllIconsMerged()
 const icons = getAllIcons(true, true)
+// Old icon names: they keep their file and their nodes, those of the renamed icon
+const aliases = getAliases(true)
 
 const buildJSON = () => {
   console.log('Building icons.json')
@@ -19,6 +21,10 @@ const buildNodes = () => {
 
       return acc;
     }, {});
+
+    Object.entries(aliases[type]).forEach(([from, to]) => {
+      iconNodes[from] = iconNodes[to];
+    });
 
     const iconNodesStringified = JSON.stringify(iconNodes, null, 2);
 
@@ -40,6 +46,10 @@ const buildSvgs = () => {
         fs.writeFileSync(`./categories/${type}/${category}/${name}.svg`, content);
       }
     })
+
+    Object.entries(aliases[type]).forEach(([from, to]) => {
+      fs.copyFileSync(`./icons/${type}/${to}.svg`, `./icons/${type}/${from}.svg`);
+    });
   })
 }
 
