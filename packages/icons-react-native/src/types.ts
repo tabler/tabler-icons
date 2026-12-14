@@ -1,5 +1,5 @@
-import { ForwardRefExoticComponent, SVGProps } from 'react';
-import type { SvgProps } from 'react-native-svg';
+import { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
+import type { Svg, SvgProps } from 'react-native-svg';
 export * as NativeSvg from 'react-native-svg';
 
 /**
@@ -78,4 +78,4 @@ export interface IconProps extends SvgProps {
   title?: string;
 }
 
-export type Icon = ForwardRefExoticComponent<IconProps>;
+export type Icon = ForwardRefExoticComponent<IconProps & RefAttributes<Svg>>;

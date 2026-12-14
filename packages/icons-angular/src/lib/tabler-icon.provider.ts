@@ -9,12 +9,15 @@ export class TablerIconProvider implements ITablerIconProvider {
   constructor(private readonly icons: TablerIcons) {}
 
   getIcon(name: string): TablerIcon | null {
-    name = name.startsWith('Icon') ? name : `Icon${name}`;
+    // The prefixed name goes first: `Icons` is the `icons` icon (`IconIcons`),
+    // not a name that already carries the prefix.
+    const prefixed = `Icon${name}`;
+    if (this.iconExists(prefixed)) return this.icons[prefixed];
     return this.iconExists(name) ? this.icons[name] : null;
   }
 
   private iconExists(name: string): boolean {
-    return name in this.icons;
+    return Object.prototype.hasOwnProperty.call(this.icons, name);
   }
 }
 

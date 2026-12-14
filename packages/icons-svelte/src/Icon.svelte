@@ -15,6 +15,7 @@
   {...$$restProps}
   width={size}
   height={size}
+  color={color === 'currentColor' ? undefined : color}
   class={`tabler-icon tabler-icon-${name}${$$props.class ? ` ${$$props.class}` : ''}`}
   {...type === 'filled'
     ? {

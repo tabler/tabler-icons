@@ -39,6 +39,8 @@ describe('Hono Icon component, rendered with hono/jsx/dom', () => {
     expect(svg.getAttribute('width')).toBe('48');
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
     expect(svg.getAttribute('stroke')).toBe('red');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke-width')).toBe('4');
     expect(svg.getAttribute('stroke-linecap')).toBe('round');
   });
@@ -48,6 +50,10 @@ describe('Hono Icon component, rendered with hono/jsx/dom', () => {
     const svg = container.getElementsByTagName('svg')[0];
 
     expect(svg.getAttribute('fill')).toBe('red');
+
+    // what `currentColor` resolves to in the nodes that use it as their fill
+
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke')).toBe('none');
   });
 

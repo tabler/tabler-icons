@@ -21,7 +21,10 @@ const createSolidComponent = (
       'class',
     ]);
     const attributes = defaultAttributes[type];
-    const strokeValue = localProps.stroke ?? localProps.strokeWidth;
+    // Read inside a function, so the tracking scope of the JSX expression
+    // that calls it follows the props: a value read here once would not
+    // update when a signal passed as `stroke` changes.
+    const strokeValue = () => localProps.stroke ?? localProps.strokeWidth;
 
     return (
       <svg
@@ -29,6 +32,9 @@ const createSolidComponent = (
         {...rest}
         width={localProps.size != null ? localProps.size : attributes.width}
         height={localProps.size != null ? localProps.size : attributes.height}
+        // What `currentColor` resolves to, for the nodes that set it as their
+        // own `fill` (the dots of outline icons, some filled icons).
+        color={localProps.color}
         class={`tabler-icon tabler-icon-${iconName}${localProps.class ? ` ${localProps.class}` : ''}`}
         {...(type === 'filled'
           ? {
@@ -36,7 +42,7 @@ const createSolidComponent = (
             }
           : {
               stroke: localProps.color != null ? localProps.color : 'currentColor',
-              'stroke-width': strokeValue != null ? strokeValue : attributes['stroke-width'],
+              'stroke-width': strokeValue() ?? attributes['stroke-width'],
             })}
       >
         {localProps.title != null && <title>{localProps.title}</title>}

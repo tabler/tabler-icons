@@ -49,6 +49,8 @@ describe('Vue Icon component', () => {
 
     expect(svg.getAttribute('width')).toBe('48');
     expect(svg.getAttribute('stroke')).toBe('red');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke-width')).toBe('4');
   });
 
@@ -63,6 +65,8 @@ describe('Vue Icon component', () => {
 
     expect(svg.getAttribute('width')).toBe('48');
     expect(svg.getAttribute('fill')).toBe('red');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke')).toBe('none');
     expect(svg.getAttribute('stroke-width')).toBe(null);
   });
@@ -114,7 +118,8 @@ describe('Vue Icon component', () => {
     expect(svg).toHaveAttribute('stroke-width', '3');
     expect(svg).toHaveAttribute('data-testid', 'icon');
     expect(svg).not.toHaveAttribute('size');
-    expect(svg).not.toHaveAttribute('color');
+    // `color` is not a leaked prop: it is set on purpose, see the color tests
+    expect(svg).toHaveAttribute('color', 'red');
     expect(svg).not.toHaveAttribute('strokeWidth');
     expect(svg).not.toHaveAttribute('title');
   });

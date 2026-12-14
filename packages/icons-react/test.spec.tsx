@@ -23,6 +23,8 @@ describe('React Icon component', () => {
 
     expect(svg.getAttribute('width')).toBe('48');
     expect(svg.getAttribute('stroke')).toBe('red');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke-width')).toBe('4');
     expect(svg.getAttribute('fill')).toBe('none');
   });
@@ -33,6 +35,8 @@ describe('React Icon component', () => {
 
     expect(svg.getAttribute('width')).toBe('48');
     expect(svg.getAttribute('fill')).toBe('red');
+    // what `currentColor` resolves to in the nodes that use it as their fill
+    expect(svg.getAttribute('color')).toBe('red');
     expect(svg.getAttribute('stroke')).toBe('none');
     expect(svg.getAttribute('stroke-width')).toBe(null);
   });

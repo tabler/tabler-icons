@@ -84,6 +84,9 @@ export class TablerIconComponent {
 
   private svgElement: SVGElement | null = null;
 
+  /** Names of the attributes set on the SVG by the last render. */
+  private appliedAttributes: string[] = [];
+
   constructor() {
     this.destroyRef.onDestroy(() => {
       this.svgElement = null;
@@ -112,7 +115,11 @@ export class TablerIconComponent {
       if (!iconData || iconData.trim() === '') {
         throw new Error('Icon name cannot be empty.');
       }
-      const foundIcon = this.getIconFromProviders(this.toPascalCase(iconData));
+      // A kebab-case name (`arrow-left`) is looked up in PascalCase; a name
+      // that is already an export name (`IconArrowLeft`) is looked up as it is.
+      const foundIcon =
+        this.getIconFromProviders(this.toPascalCase(iconData)) ??
+        this.getIconFromProviders(iconData);
       if (foundIcon) {
         return foundIcon;
       } else {
@@ -147,6 +154,7 @@ export class TablerIconComponent {
 
     const attributes = this.getSvgAttributes(icon, color, stroke, size, extraAttributes);
     const iconElement = this.createElement(['svg', attributes, icon.nodes]);
+    this.appliedAttributes = this.definedKeys(attributes);
 
     // Use Renderer2 for attribute setting to ensure zoneless compatibility
     this.renderer.setAttribute(iconElement, 'data-tabler-icon', icon.name);
@@ -176,10 +184,18 @@ export class TablerIconComponent {
     const attributes = this.getSvgAttributes(icon, color, stroke, size, extraAttributes);
 
     Object.entries(attributes).forEach(([key, value]) => {
-      if (value !== undefined) {
+      if (value !== undefined && value !== null) {
         this.renderer.setAttribute(this.svgElement!, key, value.toString());
       }
     });
+
+    // Attributes of the previous render that are gone now (a key dropped from
+    // `svgAttributes`, a `color` that is no longer set) must not stay behind.
+    const defined = this.definedKeys(attributes);
+    this.appliedAttributes
+      .filter((key) => !defined.includes(key))
+      .forEach((key) => this.renderer.removeAttribute(this.svgElement!, key));
+    this.appliedAttributes = defined;
 
     this.applyClasses(this.svgElement, icon.name, className);
   }
@@ -201,9 +217,14 @@ export class TablerIconComponent {
             fill: color ?? this.config().color,
           };
 
+    // What `currentColor` resolves to, for the nodes that set it as their own
+    // `fill` (the dots of outline icons, some filled icons).
+    const resolvedColor = color ?? this.config().color;
+
     const componentAttributes: SvgAttributes = {
       ...defaultAttributes[icon.type],
       ...typeAttributes,
+      ...(resolvedColor && resolvedColor !== 'currentColor' ? { color: resolvedColor } : {}),
       width: size ?? this.config().size,
       height: size ?? this.config().size,
     };
@@ -212,6 +233,12 @@ export class TablerIconComponent {
       ...(extraAttributes ?? {}),
       ...componentAttributes,
     };
+  }
+
+  private definedKeys(attributes: SvgAttributes): string[] {
+    return Object.keys(attributes).filter(
+      (key) => attributes[key] !== undefined && attributes[key] !== null,
+    );
   }
 
   private applyClasses(element: SVGElement, iconName: string, className?: string): void {

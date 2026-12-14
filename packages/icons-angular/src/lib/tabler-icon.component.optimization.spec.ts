@@ -14,9 +14,11 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
   const icon: TablerIcon = {
     name: 'test',
     type: 'outline',
-    nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+    nodes: [['path', { d: 'M8 7h-4' }]],
   };
-  const icons: TablerIcons = { IconTest: icon };
+  // `icons` is a real icon whose name starts like the `Icon` prefix
+  const iconsIcon: TablerIcon = { ...icon, name: 'icons' };
+  const icons: TablerIcons = { IconTest: icon, IconIcons: iconsIcon };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -223,12 +225,42 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
     });
   });
 
+  describe('Icon name lookup', () => {
+    it('should find an icon whose name starts with "icon"', () => {
+      hostComponent.iconName = 'icons';
+      fixture.detectChanges();
+
+      expect(getSvgAttr('data-tabler-icon')).toBe('icons');
+    });
+
+    it('should find an icon by its export name', () => {
+      hostComponent.iconName = 'IconTest';
+      fixture.detectChanges();
+
+      expect(getSvgAttr('data-tabler-icon')).toBe('test');
+    });
+  });
+
+  describe('Extra SVG attributes', () => {
+    it('should remove an attribute that is no longer passed', () => {
+      hostComponent.svgAttributes = { 'aria-label': 'Test', role: 'img' };
+      fixture.detectChanges();
+      expect(getSvgAttr('aria-label')).toBe('Test');
+
+      hostComponent.svgAttributes = { role: 'img' };
+      fixture.detectChanges();
+
+      expect(getSvgElement().hasAttribute('aria-label')).toBe(false);
+      expect(getSvgAttr('role')).toBe('img');
+    });
+  });
+
   describe('Icon types', () => {
     it('should render outline icon correctly', () => {
       hostComponent.iconObject = {
         name: 'outline-test',
         type: 'outline',
-        nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+        nodes: [['path', { d: 'M8 7h-4' }]],
       };
       fixture.detectChanges();
 
@@ -240,7 +272,7 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
       hostComponent.iconObject = {
         name: 'filled-test',
         type: 'filled',
-        nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+        nodes: [['path', { d: 'M8 7h-4' }]],
       };
       fixture.detectChanges();
 
@@ -285,12 +317,22 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
       hostComponent.iconObject = {
         name: 'filled-test',
         type: 'filled',
-        nodes: [['path', { d: 'M8 7h-4', key: 'svg-0' }]],
+        nodes: [['path', { d: 'M8 7h-4' }]],
       };
       hostComponent.color = '#ff5733';
       fixture.detectChanges();
 
       expect(getSvgAttr('fill')).toBe('#ff5733');
+    });
+
+    it('should set the color of the nodes that are filled with currentColor', () => {
+      hostComponent.color = '#ff5733';
+      fixture.detectChanges();
+      expect(getSvgAttr('color')).toBe('#ff5733');
+
+      hostComponent.color = undefined;
+      fixture.detectChanges();
+      expect(getSvgElement().hasAttribute('color')).toBe(false);
     });
   });
 
@@ -307,10 +349,12 @@ describe('TablerIconComponent - Optimization & Edge Cases', () => {
         [size]="size"
         [stroke]="stroke"
         [svgClass]="customClass"
+        [svgAttributes]="svgAttributes"
       />
     `,
   })
   class TestHostComponent {
+    svgAttributes?: Record<string, string | number | undefined>;
     size?: number;
     color?: string;
     stroke?: number;
