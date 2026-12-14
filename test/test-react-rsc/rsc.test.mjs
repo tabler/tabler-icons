@@ -17,7 +17,9 @@
 // only the bare specifier would leave the ESM bundle unguarded.
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 // React reads NODE_ENV when it initialises; production keeps the Flight payload
 // free of debug rows so it can be parsed. This has to happen before React is
@@ -94,5 +96,36 @@ for (const [label, specifier] of Object.entries(ENTRIES)) {
     assert.equal(props.width, 48);
     assert.equal(props.height, 48);
     assert.match(props.className, /(^|\s)ui-icon(\s|$)/);
+  });
+}
+
+// IconsProvider is built on context, so it cannot work in a Server Component.
+// What has to hold instead: its presence in the package costs Server Components
+// nothing (the tests above), bundlers that honour directives see it as a Client
+// Component, and where no bundler is involved it fails with an explanation
+// instead of a TypeError.
+
+test('the IconsProvider module of the ES build is marked "use client"', () => {
+  const file = fileURLToPath(import.meta.resolve('@tabler/icons-react/dist/esm/IconsProvider.mjs'));
+  const firstStatement = fs
+    .readFileSync(file, 'utf-8')
+    .replace(/^(\s*\/\*[\s\S]*?\*\/|\s*\/\/[^\n]*\n)*\s*/, '');
+
+  assert.match(firstStatement, /^(['"])use client\1;?/);
+});
+
+test('modules the icons load are not marked "use client"', () => {
+  // Marking them would turn every icon into a Client Component.
+  for (const module of ['createReactComponent', 'context', 'tabler-icons-react']) {
+    const file = fileURLToPath(import.meta.resolve(`@tabler/icons-react/dist/esm/${module}.mjs`));
+    assert.doesNotMatch(fs.readFileSync(file, 'utf-8'), /['"]use client['"]/, module);
+  }
+});
+
+for (const [label, specifier] of Object.entries(ENTRIES)) {
+  test(`${label}: IconsProvider rendered on the server explains itself`, async () => {
+    const { IconsProvider } = await import(specifier);
+    assert.equal(typeof IconsProvider, 'function');
+    assert.throws(() => IconsProvider({ children: null }), /Client Component/);
   });
 }

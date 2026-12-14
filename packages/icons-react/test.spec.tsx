@@ -3,6 +3,7 @@ import { render, cleanup } from '@testing-library/react';
 import {
   IconAccessible,
   IconAccessibleFilled,
+  IconsProvider,
   createReactComponent,
 } from './src/tabler-icons-react';
 import type { TablerIcon } from './src/types';
@@ -86,6 +87,111 @@ describe('React Icon component', () => {
     const title = svg.getElementsByTagName('title')[0];
 
     expect(title).toHaveTextContent('Accessible Icon');
+  });
+
+  describe('IconsProvider', () => {
+    const svgOf = (container: HTMLElement) => container.getElementsByTagName('svg')[0];
+
+    it('should set the defaults of the icons below it', () => {
+      const { container } = render(
+        <IconsProvider size={32} color="red" stroke={1.5}>
+          <IconAccessible />
+        </IconsProvider>,
+      );
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('32');
+      expect(svg.getAttribute('height')).toBe('32');
+      expect(svg.getAttribute('stroke')).toBe('red');
+      expect(svg.getAttribute('stroke-width')).toBe('1.5');
+    });
+
+    it('should use the color as fill of filled icons', () => {
+      const { container } = render(
+        <IconsProvider size={32} color="red" stroke={1.5}>
+          <IconAccessibleFilled />
+        </IconsProvider>,
+      );
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('32');
+      expect(svg.getAttribute('fill')).toBe('red');
+      expect(svg.getAttribute('stroke')).toBe('none');
+      expect(svg.getAttribute('stroke-width')).toBe(null);
+    });
+
+    it('should let props win over the provider', () => {
+      const { container } = render(
+        <IconsProvider size={32} color="red" stroke={1.5}>
+          <IconAccessible size={48} color="blue" stroke={3} />
+        </IconsProvider>,
+      );
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('48');
+      expect(svg.getAttribute('stroke')).toBe('blue');
+      expect(svg.getAttribute('stroke-width')).toBe('3');
+    });
+
+    it('should keep the built-in defaults for what the provider leaves out', () => {
+      const { container } = render(
+        <IconsProvider size={32}>
+          <IconAccessible />
+        </IconsProvider>,
+      );
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('32');
+      expect(svg.getAttribute('stroke')).toBe('currentColor');
+      expect(svg.getAttribute('stroke-width')).toBe('2');
+    });
+
+    it('should add its className before the className of the icon', () => {
+      const { container } = render(
+        <IconsProvider className="from-provider">
+          <IconAccessible className="from-icon" />
+        </IconsProvider>,
+      );
+
+      expect(svgOf(container).getAttribute('class')).toBe(
+        'tabler-icon tabler-icon-accessible from-provider from-icon',
+      );
+    });
+
+    it('should use the nearest provider when nested', () => {
+      const { container } = render(
+        <IconsProvider size={32} color="red">
+          <IconsProvider size={16}>
+            <IconAccessible />
+          </IconsProvider>
+        </IconsProvider>,
+      );
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('16');
+      expect(svg.getAttribute('stroke')).toBe('currentColor');
+    });
+
+    it('should render icons unchanged without a provider', () => {
+      const { container } = render(<IconAccessible />);
+      const svg = svgOf(container);
+
+      expect(svg.getAttribute('width')).toBe('24');
+      expect(svg.getAttribute('stroke')).toBe('currentColor');
+      expect(svg.getAttribute('stroke-width')).toBe('2');
+      expect(svg.getAttribute('class')).toBe('tabler-icon tabler-icon-accessible');
+    });
+
+    it('should still drop an attribute passed as null', () => {
+      const { container } = render(
+        <IconsProvider color="red">
+          {/* @ts-expect-error null is not part of the prop types, but has always removed the attribute */}
+          <IconAccessible color={null} />
+        </IconsProvider>,
+      );
+
+      expect(svgOf(container).hasAttribute('stroke')).toBe(false);
+    });
   });
 
   it('should match snapshot', () => {

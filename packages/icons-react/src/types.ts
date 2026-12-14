@@ -1,4 +1,4 @@
-import { ForwardRefExoticComponent, FunctionComponent, RefAttributes } from 'react';
+import { ForwardRefExoticComponent, FunctionComponent, ReactNode, RefAttributes } from 'react';
 export type { ReactNode } from 'react';
 
 /**
@@ -76,5 +76,21 @@ export interface IconProps extends Partial<Omit<React.ComponentPropsWithoutRef<'
 }
 
 export type Icon = FunctionComponent<IconProps>;
+
+/** Defaults an `IconsProvider` sets for the icons rendered below it. */
+export interface IconsConfig {
+  /** Width and height of the icons. */
+  size?: string | number;
+  /** Stroke color of outline icons, fill color of filled icons. */
+  color?: string;
+  /** Stroke width of outline icons. */
+  stroke?: string | number;
+  /** Classes added to every icon, before the icon's own `className`. */
+  className?: string;
+}
+
+export interface IconsProviderProps extends IconsConfig {
+  children?: ReactNode;
+}
 
 export type TablerIcon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;

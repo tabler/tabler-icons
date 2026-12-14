@@ -73,6 +73,27 @@ Pass props to adjust the icon:
 
 Any other attribute is forwarded to the rendered `<svg>` element. Components forward refs to the `<svg>` element and ship with TypeScript declarations.
 
+### Shared defaults
+
+Wrap part of your app in `IconsProvider` to set the defaults of every icon inside it. It accepts `size`, `color`, `stroke` and `className`.
+
+```jsx
+import { IconsProvider, IconArrowLeft, IconHome } from '@tabler/icons-react';
+
+const App = () => {
+  return (
+    <IconsProvider size={20} stroke={1.5} className="ui-icon">
+      <IconHome />
+      <IconArrowLeft color="red" />
+    </IconsProvider>
+  );
+};
+```
+
+Props passed to an icon win over the provider, and the provider's `className` is added before the icon's own. Providers can be nested: the nearest one applies, and whatever it leaves out falls back to the built-in defaults, not to an outer provider.
+
+`IconsProvider` uses React context, so it is a Client Component. With React Server Components it reaches the icons rendered in Client Components. Icons rendered directly in a Server Component stay Server Components, add nothing to the client bundle and keep the built-in defaults; pass them props instead.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons-react/README.md).

@@ -110,6 +110,30 @@ export const aliasModules = ({ moduleNaming = 'pascal', extension = 'mjs' } = {}
   };
 };
 
+/**
+ * Rollup plugin that puts the `'use client'` directive back on the given
+ * modules of a `preserveModules` build. Rollup drops module-level directives
+ * when it bundles, and a directive only means something as the first
+ * statement of a module, so it is restored on the emitted chunk.
+ *
+ * @param {string[]} modules chunk names, relative to `src` and without extension
+ */
+export const clientModules = (modules = []) => ({
+  name: 'client-modules',
+  renderChunk(code, chunk) {
+    if (!modules.includes(chunk.name)) return null;
+    return { code: `'use client';\n${code}`, map: null };
+  },
+  generateBundle(_options, bundle) {
+    const names = Object.values(bundle).map((chunk) => chunk.name);
+    for (const name of modules) {
+      if (!names.includes(name)) {
+        this.error(`Client module "${name}" has no chunk in the bundle`);
+      }
+    }
+  },
+});
+
 const getRollupPlugins = (pkg, minify, plugins = []) => {
   return [
     esbuild({
