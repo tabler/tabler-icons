@@ -1,5 +1,12 @@
 # @tabler/icons-eps
 
+## 3.60.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.60.0
+
 ## 3.59.0
 
 ### Minor Changes
