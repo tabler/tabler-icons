@@ -30,12 +30,34 @@ or just [download from GitHub](https://github.com/tabler/tabler-icons/releases).
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@$ICONS_VERSION/dist/tabler-icons.min.css">
 ```
 
+## Stylesheets
+
+The package ships several stylesheets in the `dist` directory:
+
+| Stylesheet | Icons | Stroke width |
+| --- | --- | --- |
+| `tabler-icons.css` | Outline and filled | 2 |
+| `tabler-icons-300.css` | Outline and filled | 1.5 |
+| `tabler-icons-200.css` | Outline and filled | 1 |
+| `tabler-icons-outline.css` | Outline | 2 |
+| `tabler-icons-300-outline.css` | Outline | 1.5 |
+| `tabler-icons-200-outline.css` | Outline | 1 |
+| `tabler-icons-filled.css` | Filled | – |
+
+Each one also has a minified `.min.css` variant and an SCSS source.
+
 ## Usage
 
 ### HTML
 
 ```html
 <i class="ti ti-brand-tabler"></i>
+```
+
+In the stylesheets with both styles, filled icons have the `-filled` suffix:
+
+```html
+<i class="ti ti-heart-filled"></i>
 ```
 
 ### CSS
@@ -49,4 +71,5 @@ content: 'ec8f';
 
 ```scss
 content: $ti-icon-brand-tabler;
+content: $ti-icon-heart-filled;
 ```
