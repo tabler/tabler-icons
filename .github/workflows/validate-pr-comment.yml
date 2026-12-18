@@ -4,6 +4,12 @@ name: Validate PR Comment
 # with a write token, but never checks out or executes PR code. It only
 # downloads the markdown artifact produced by the unprivileged run and posts
 # it as a PR comment.
+#
+# It also approves a PR that only adds or changes icons when every icon is
+# valid. The verdict never comes from the artifact: the unprivileged run
+# executes the PR's own validator, which a PR can rewrite. Instead
+# `check-icons` runs the validator from the default branch on the PR's SVG
+# files, and `approve` acts on its result.
 on:
   workflow_run:
     workflows: ['Validate PR']
@@ -21,6 +27,8 @@ jobs:
     permissions:
       actions: read
       pull-requests: write
+    outputs:
+      pr-number: ${{ steps.pr.outputs.number }}
     steps:
       - name: Download validation results
         uses: actions/download-artifact@v8
@@ -81,3 +89,161 @@ jobs:
           pr-number: ${{ steps.pr.outputs.number }}
           comment-tag: added-icons
           mode: delete
+
+  # Decides whether the PR can be approved: `approve`, `reject`, or `stale`
+  # when the PR got new commits after this run (the newer run decides then).
+  # The PR's SVG files are only read here, never executed, and the validator
+  # comes from the default branch. This job holds a read-only token.
+  check-icons:
+    needs: comment
+    if: needs.comment.outputs.pr-number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      result: ${{ steps.verdict.outputs.result }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ needs.comment.outputs.pr-number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      # Only PRs that add or change icons qualify: any other file, and any
+      # removed or renamed icon (a breaking change), needs a human review.
+      - name: List PR files
+        id: files
+        run: |
+          read -r PR_HEAD PR_STATE CHANGED_FILES < <(gh api "repos/${REPO}/pulls/${PR_NUMBER}" \
+            --jq '[.head.sha, .state, .changed_files] | @tsv')
+          if [ "$PR_HEAD" != "$HEAD_SHA" ] || [ "$PR_STATE" != "open" ]; then
+            echo "PR #${PR_NUMBER} moved on from ${HEAD_SHA}, leaving it to the newer run"
+            echo "status=stale" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" \
+            --jq '.[] | [.status, .filename] | @tsv' > "$RUNNER_TEMP/pr-files.tsv"
+
+          # The files endpoint lists at most 3000 files.
+          LISTED=$(wc -l < "$RUNNER_TEMP/pr-files.tsv")
+          if [ "$LISTED" -ne "$CHANGED_FILES" ] || [ "$LISTED" -eq 0 ] || [ "$LISTED" -ge 3000 ]; then
+            echo "Listed ${LISTED} of ${CHANGED_FILES} changed files, not approving"
+            echo "status=reject" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if grep -Ev $'^(added|modified)\ticons/(outline|filled)/[a-z0-9-]+\\.svg$' "$RUNNER_TEMP/pr-files.tsv"; then
+            echo "The PR changes more than icons, not approving"
+            echo "status=reject" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          cut -f2 "$RUNNER_TEMP/pr-files.tsv" > "$RUNNER_TEMP/pr-icons.txt"
+          echo "status=icons-only" >> "$GITHUB_OUTPUT"
+
+      # Puts the PR's icons on top of the default branch as one local commit,
+      # so the validator sees exactly the icons the PR adds or changes.
+      - name: Apply PR icons
+        if: steps.files.outputs.status == 'icons-only'
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/${PR_NUMBER}/head"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]; then
+            echo "refs/pull/${PR_NUMBER}/head is not ${HEAD_SHA}" >&2
+            exit 1
+          fi
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          xargs -d '\n' git checkout "$HEAD_SHA" -- < "$RUNNER_TEMP/pr-icons.txt"
+          git -c user.name=validate -c user.email=validate@localhost \
+            commit --quiet --no-verify -m "PR #${PR_NUMBER} icons"
+
+      - name: Use Node.js 22
+        if: steps.files.outputs.status == 'icons-only'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: pnpm/action-setup@v6
+        if: steps.files.outputs.status == 'icons-only'
+        name: Install pnpm
+
+      - name: Install dependencies
+        if: steps.files.outputs.status == 'icons-only'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Validate icons
+        id: validate
+        if: steps.files.outputs.status == 'icons-only'
+        run: |
+          if node ./.build/validate-icons.mjs; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verdict
+        id: verdict
+        env:
+          STATUS: ${{ steps.files.outputs.status }}
+          VALID: ${{ steps.validate.outputs.valid }}
+        run: |
+          if [ "$STATUS" = "stale" ]; then
+            RESULT=stale
+          elif [ "$STATUS" = "icons-only" ] && [ "$VALID" = "true" ]; then
+            RESULT=approve
+          else
+            RESULT=reject
+          fi
+          echo "Verdict for PR #${PR_NUMBER} at ${HEAD_SHA}: ${RESULT}"
+          echo "result=${RESULT}" >> "$GITHUB_OUTPUT"
+
+  # Approves the validated commit, or dismisses this workflow's earlier
+  # approvals when the PR no longer qualifies. Needs "Allow GitHub Actions to
+  # create and approve pull requests" in the repository's Actions settings.
+  approve:
+    needs: [comment, check-icons]
+    if: >
+      needs.check-icons.outputs.result == 'approve' ||
+      needs.check-icons.outputs.result == 'reject'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ needs.comment.outputs.pr-number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      RESULT: ${{ needs.check-icons.outputs.result }}
+    steps:
+      - name: Approve or dismiss
+        run: |
+          BOT_APPROVALS=$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/reviews?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and .state == "APPROVED") | [.id, .commit_id] | @tsv')
+
+          if [ "$RESULT" = "approve" ]; then
+            if printf '%s\n' "$BOT_APPROVALS" | cut -f2 | grep -qx "$HEAD_SHA"; then
+              echo "Commit ${HEAD_SHA} is already approved"
+              exit 0
+            fi
+            gh api -X POST "repos/${REPO}/pulls/${PR_NUMBER}/reviews" \
+              -f commit_id="$HEAD_SHA" \
+              -f event=APPROVE \
+              -f body='✅ All icons are valid. This PR only adds or changes icons, so it is approved automatically.' \
+              > /dev/null
+            echo "Approved PR #${PR_NUMBER} at ${HEAD_SHA}"
+            exit 0
+          fi
+
+          printf '%s\n' "$BOT_APPROVALS" | cut -f1 | while read -r REVIEW_ID; do
+            [ -n "$REVIEW_ID" ] || continue
+            gh api -X PUT "repos/${REPO}/pulls/${PR_NUMBER}/reviews/${REVIEW_ID}/dismissals" \
+              -f message='The PR no longer qualifies for automatic approval: it changes more than icons, or an icon is invalid.' \
+              -f event=DISMISS > /dev/null \
+              && echo "Dismissed review ${REVIEW_ID}" \
+              || echo "::warning::Could not dismiss review ${REVIEW_ID}"
+          done
