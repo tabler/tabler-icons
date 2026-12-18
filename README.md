@@ -156,9 +156,12 @@ Install [`@tabler/icons-webfont`](https://www.npmjs.com/package/@tabler/icons-we
 
 | Stylesheet | Icons | Stroke width |
 | --- | --- | --- |
-| `tabler-icons.css` | Outline | 2 |
-| `tabler-icons-300.css` | Outline | 1.5 |
-| `tabler-icons-200.css` | Outline | 1 |
+| `tabler-icons.css` | Outline and filled | 2 |
+| `tabler-icons-300.css` | Outline and filled | 1.5 |
+| `tabler-icons-200.css` | Outline and filled | 1 |
+| `tabler-icons-outline.css` | Outline | 2 |
+| `tabler-icons-300-outline.css` | Outline | 1.5 |
+| `tabler-icons-200-outline.css` | Outline | 1 |
 | `tabler-icons-filled.css` | Filled | – |
 
 Minified variants with the `.min.css` suffix and SCSS sources are included as well.
@@ -171,6 +174,12 @@ Use an icon with the `ti` base class and the `ti-{name}` modifier:
 
 ```html
 <i class="ti ti-brand-tabler"></i>
+```
+
+In the stylesheets with both styles, filled icons have the `-filled` suffix:
+
+```html
+<i class="ti ti-heart-filled"></i>
 ```
 
 In CSS, use the icon's unicode value. In SCSS, use the generated variable:

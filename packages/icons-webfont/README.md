@@ -47,9 +47,12 @@ Include one of the stylesheets from the `dist` directory:
 
 | Stylesheet | Icons | Stroke width |
 | --- | --- | --- |
-| `tabler-icons.css` | Outline | 2 |
-| `tabler-icons-300.css` | Outline | 1.5 |
-| `tabler-icons-200.css` | Outline | 1 |
+| `tabler-icons.css` | Outline and filled | 2 |
+| `tabler-icons-300.css` | Outline and filled | 1.5 |
+| `tabler-icons-200.css` | Outline and filled | 1 |
+| `tabler-icons-outline.css` | Outline | 2 |
+| `tabler-icons-300-outline.css` | Outline | 1.5 |
+| `tabler-icons-200-outline.css` | Outline | 1 |
 | `tabler-icons-filled.css` | Filled | – |
 
 Minified variants with the `.min.css` suffix and SCSS sources are included as well. Font files are located in `dist/fonts`.
@@ -64,6 +67,12 @@ Use an icon with the `ti` base class and the `ti-{name}` modifier:
 
 ```html
 <i class="ti ti-brand-tabler"></i>
+```
+
+In the stylesheets with both styles, filled icons have the `-filled` suffix:
+
+```html
+<i class="ti ti-heart-filled"></i>
 ```
 
 ### CSS
@@ -96,7 +105,7 @@ content: $ti-icon-brand-tabler;
 
 ### Font loading
 
-The font is split into chunks: one with the most popular icons and one per icon category (`dist/fonts/tabler-icons.<chunk>.woff2`). The filled font, which is much smaller, has only two: the popular icons and the rest. Each chunk has its own `unicode-range`, so the browser downloads only the chunks with icons shown on the page.
+The font is split into chunks: one with the most popular icons and one per icon category (`dist/fonts/tabler-icons.<chunk>.woff2`). The filled font, which is much smaller, has only two: the popular icons and the rest. The font with both variants (`tabler-icons.css`) has the chunks of both, the filled ones prefixed with `filled-`. Each chunk has its own `unicode-range`, so the browser downloads only the chunks with icons shown on the page.
 
 To load the whole font from a single file instead, set `$ti-font-split` before importing the SCSS source:
 
