@@ -1,5 +1,12 @@
 # @tabler/icons-vue
 
+## 3.60.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.60.0
+
 ## 3.59.0
 
 ### Patch Changes

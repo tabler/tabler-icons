@@ -1,5 +1,16 @@
 # @tabler/icons-webfont
 
+## 3.60.0
+
+### Minor Changes
+
+- [#1511](https://github.com/tabler/tabler-icons/pull/1511) [`5daf412`](https://github.com/tabler/tabler-icons/commit/5daf4129f84adece3b0dc18bd93a00155923b7e9) - Fixed filled icons missing from `tabler-icons.css` and added outline-only `tabler-icons-outline.css` to `@tabler/icons-webfont`.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.60.0
+
 ## 3.59.0
 
 ### Patch Changes

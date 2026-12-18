@@ -1,5 +1,30 @@
 # @tabler/icons
 
+## 3.60.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/barcode-bars`
+  - `outline/book-ai`
+  - `outline/calendar-ai`
+  - `outline/database-ai`
+  - `outline/eye-file`
+  - `outline/file-eye`
+  - `outline/list-ai`
+  - `outline/muscle-bicep`
+  - `outline/music-ai`
+  - `outline/notes-ai`
+  - `outline/qr-code-frame`
+  - `outline/robot-ai`
+  - `outline/selector-off`
+  - `outline/table-ai`
+  - `outline/terminal-ai`
+  - `outline/user-ai`
+  - `outline/users-ai`
+  - `outline/world-ai`
+
 ## 3.59.0
 
 ### Minor Changes
