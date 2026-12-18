@@ -100,8 +100,23 @@ export const ICONS_SRC_DIR = resolve(HOME_DIR, 'icons');
 export const PACKAGES_DIR = resolve(HOME_DIR, 'packages');
 export const GITHUB_DIR = resolve(HOME_DIR, '.github');
 
+// gray-matter picks the parser from the word after the opening delimiter, and
+// its `javascript` parser runs `eval`. Icon metadata is YAML, and icons from
+// pull requests are untrusted (the "Validate PR Comment" workflow validates
+// them with a write token), so metadata written as JavaScript is rejected.
+const matterEngines = {
+  javascript: {
+    parse() {
+      throw new Error('Icon metadata must be YAML');
+    },
+  },
+};
+
 export const parseMatter = (icon) => {
-  const { data, content } = matter.read(icon, { delimiters: ['<!--', '-->'] });
+  const { data, content } = matter.read(icon, {
+    delimiters: ['<!--', '-->'],
+    engines: matterEngines,
+  });
 
   return { data, content };
 };
