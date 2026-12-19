@@ -1,106 +1,178 @@
-import { execSync } from 'child_process';
-import { basename, join } from 'path';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ICONS_SRC_DIR, parseMatter } from './helpers.mjs';
 
-// Check icon files added relative to base branch (for PR)
-function getAddedIconsFromMain() {
-  try {
-    // Use BASE_SHA or BASE_REF from environment, fallback to origin/main
-    const baseRef = process.env.BASE_SHA || process.env.BASE_REF || 'origin/main';
-    const output = execSync(`git diff ${baseRef}...HEAD --name-status`, { encoding: 'utf-8' });
-    const addedIcons = [];
+const ICON_PATH = /^icons\/((outline|filled)\/([a-z0-9-]+)\.svg)$/;
+const PREVIEW_SIZE = 240;
+const CHANGED_PREVIEW_SIZE = 160;
+const SMALL_SIZES = [16, 24, 32, 48];
 
-    output.split('\n').forEach((line) => {
-      if (line.startsWith('A\t')) {
-        const filePath = line.substring(2);
-        // Filter only SVG files from icons/outline/ or icons/filled/ directories
-        if (filePath.match(/^icons\/(outline|filled)\/.+\.svg$/)) {
-          const iconPath = filePath.replace(/^icons\//, '');
-          addedIcons.push(iconPath);
-        }
-      }
-    });
+// GitHub rejects comments over 65,536 characters, so big PRs only show the first icons
+export const MAX_ICONS = 40;
 
-    return addedIcons;
-  } catch (error) {
-    // Fallback: check relative to HEAD if base ref doesn't exist
-    try {
-      const output = execSync('git diff --diff-filter=A --name-only', { encoding: 'utf-8' });
-      const addedIcons = [];
+const git = (...args) =>
+  execFileSync('git', args, { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
 
-      output.split('\n').forEach((filePath) => {
-        if (filePath && filePath.match(/^icons\/(outline|filled)\/.+\.svg$/)) {
-          const iconPath = filePath.replace(/^icons\//, '');
-          addedIcons.push(iconPath);
-        }
-      });
+const parseIconPath = (filePath) => {
+  const match = ICON_PATH.exec(filePath);
+  return match && { path: match[1], type: match[2], name: match[3] };
+};
 
-      return addedIcons;
-    } catch {
-      return [];
+/**
+ * Icons from the output of `git diff --name-status`. Modified and renamed icons
+ * also get the `previous` icon, which is how they looked before the PR.
+ */
+export const parseDiff = (output) => {
+  const added = [];
+  const changed = [];
+
+  for (const line of output.split('\n')) {
+    const [status, ...paths] = line.split('\t');
+    const icon = parseIconPath(paths.at(-1));
+    if (!icon) continue;
+
+    if (status === 'A') {
+      added.push(icon);
+    } else if (status === 'M' || status.startsWith('R')) {
+      const previous = parseIconPath(paths[0]);
+      if (previous) changed.push({ ...icon, previous });
+      else added.push(icon);
     }
   }
-}
 
-// Get GitHub raw file URL for icon
-function getIconRawUrl(iconPath) {
-  // Use PR repo and SHA if available (for forks), otherwise fallback to current repo
-  const repo = process.env.PR_REPO || process.env.GITHUB_REPOSITORY || 'tabler/tabler-icons';
-  const ref = process.env.PR_SHA || process.env.GITHUB_SHA || 'main';
-  return `https://raw.githubusercontent.com/${repo}/${ref}/icons/${iconPath}`;
-}
+  return { added, changed };
+};
 
-// Generate markdown table for icons
-function generateIconsTable(icons, type) {
-  if (icons.length === 0) {
-    return '';
+/** Whether two icon files draw the same thing, whatever their tags or formatting */
+export const isSameDrawing = (a, b) => {
+  const normalize = (svg) => svg.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, '');
+  return normalize(a) === normalize(b);
+};
+
+const image = (url, size, alt) =>
+  `<img src="${url}" width="${size}" height="${size}" alt="${alt}" />`;
+
+const smallImages = (url, name) =>
+  SMALL_SIZES.map((size) => image(url, size, `${name} ${size}px`)).join(' ');
+
+const table = (header, rows) =>
+  [header, header.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
+
+const sizesHeader = `${SMALL_SIZES.join(' / ')} px`;
+const typeNames = { outline: 'Outline', filled: 'Filled' };
+
+const addedTable = (icons, type, { headUrl, getMeta }) => {
+  const isOutline = type === 'outline';
+
+  return table(
+    ['Icon', sizesHeader, 'Name', ...(isOutline ? ['Category', 'Tags'] : [])],
+    icons.map((icon) => {
+      const url = `${headUrl}/${icon.path}`;
+      const cells = [
+        image(url, PREVIEW_SIZE, icon.name),
+        smallImages(url, icon.name),
+        `\`${icon.name}.svg\``,
+      ];
+      if (isOutline) {
+        const { category, tags } = getMeta(icon);
+        cells.push(category || '❌ No category', (tags || []).join(', ') || '❌ No tags');
+      }
+      return cells;
+    }),
+  );
+};
+
+const changedTable = (icons, { headUrl, baseUrl }) =>
+  table(
+    ['Before', 'After', `After, ${sizesHeader}`, 'Name'],
+    icons.map(({ path, name, previous }) => [
+      image(`${baseUrl}/${previous.path}`, CHANGED_PREVIEW_SIZE, `${previous.name} before`),
+      image(`${headUrl}/${path}`, CHANGED_PREVIEW_SIZE, `${name} after`),
+      smallImages(`${headUrl}/${path}`, name),
+      previous.path === path ? `\`${name}.svg\`` : `\`${previous.path}\` → \`${path}\``,
+    ]),
+  );
+
+const count = (icons, adjective) =>
+  `**${icons.length}** ${adjective} icon${icons.length === 1 ? '' : 's'}`;
+
+/** Markdown comment with the icons of a PR, empty when there is nothing to show */
+export const renderComment = ({ added, changed }, options) => {
+  const total = added.length + changed.length;
+  if (total === 0) return '';
+
+  // Changed icons go first: they affect everyone who already uses them
+  const shownChanged = changed.slice(0, MAX_ICONS);
+  const shownAdded = added.slice(0, MAX_ICONS - shownChanged.length);
+
+  const summary = [
+    added.length && count(added, 'new'),
+    changed.length && count(changed, 'changed'),
+  ].filter(Boolean);
+  const blocks = [`## 📦 Icons in this PR`, `This PR has ${summary.join(' and ')}.`];
+
+  const addSection = (title, icons, renderTable) => {
+    for (const type of ['outline', 'filled']) {
+      const typeIcons = icons.filter((icon) => icon.type === type);
+      if (typeIcons.length === 0) continue;
+      blocks.push(
+        `### ${title} ${typeNames[type]} Icons (${typeIcons.length})`,
+        renderTable(typeIcons, type),
+      );
+    }
+  };
+
+  addSection('Changed', shownChanged, (icons) => changedTable(icons, options));
+  addSection('Added', shownAdded, (icons, type) => addedTable(icons, type, options));
+
+  if (total > MAX_ICONS) {
+    blocks.push(`Showing the first ${MAX_ICONS} of ${total} icons.`);
   }
 
-  const typeName = type === 'outline' ? 'Outline' : 'Filled';
-  let markdown = `### ${typeName} Icons (${icons.length})\n\n`;
-  markdown += `| Icon | Name ${type === 'outline' ? '| Category | Tags ' : ''}|\n`;
-  markdown += `|------|------${type === 'outline' ? '|------|------' : ''}|\n`;
+  return blocks.join('\n\n');
+};
 
-  icons.forEach((iconPath) => {
-    const iconName = basename(iconPath, '.svg');
-    const rawUrl = getIconRawUrl(iconPath);
+const main = () => {
+  const {
+    BASE_SHA,
+    BASE_REF,
+    GITHUB_REPOSITORY = 'tabler/tabler-icons',
+    PR_REPO = GITHUB_REPOSITORY,
+    PR_SHA,
+  } = process.env;
 
-    const { data } = parseMatter(join(ICONS_SRC_DIR, iconPath));
-    const category = data.category || '';
-    const tags = data.tags || [];
+  // Compare with the commit the PR started from, so that icons changed on the
+  // base branch in the meantime are left out
+  const base = git('merge-base', BASE_SHA || BASE_REF || 'origin/main', 'HEAD').trim();
+  const head = PR_SHA || git('rev-parse', 'HEAD').trim();
+  const { added, changed } = parseDiff(
+    git('diff', '--find-renames', '--name-status', base, 'HEAD', '--', 'icons'),
+  );
 
-    // Use GitHub raw file URL - GitHub Comments support external image URLs
-    markdown += `| <img src="${rawUrl}" width="240" height="240" alt="${iconName}" /> | \`${iconName}.svg\`${type === 'outline' ? ` | ${category || '❌ No category'} | ${tags.join(', ') || '❌ No tags'}` : ''}|\n`;
-  });
-  markdown += `\n`;
+  const comment = renderComment(
+    {
+      added,
+      // Most edits only touch the tags or the category, there is nothing to see there
+      changed: changed.filter(
+        ({ path, previous }) =>
+          !isSameDrawing(
+            git('show', `${base}:icons/${previous.path}`),
+            readFileSync(join(ICONS_SRC_DIR, path), 'utf-8'),
+          ),
+      ),
+    },
+    {
+      headUrl: `https://raw.githubusercontent.com/${PR_REPO}/${head}/icons`,
+      baseUrl: `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${base}/icons`,
+      getMeta: ({ path }) => parseMatter(join(ICONS_SRC_DIR, path)).data,
+    },
+  );
 
-  return markdown;
-}
+  if (comment) console.log(comment);
+};
 
-// Generate markdown comment with table of added icons
-function generateIconsComment(icons) {
-  if (icons.length === 0) {
-    return '';
-  }
-
-  // Group icons by type (outline/filled) with full paths
-  const outlineIcons = icons.filter((icon) => icon.startsWith('outline/'));
-  const filledIcons = icons.filter((icon) => icon.startsWith('filled/'));
-
-  let markdown = `## 📦 Added Icons\n\n`;
-  markdown += `This PR adds **${icons.length}** new icon${icons.length > 1 ? 's' : ''}.\n\n`;
-
-  markdown += generateIconsTable(outlineIcons, 'outline');
-  markdown += generateIconsTable(filledIcons, 'filled');
-
-  return markdown;
-}
-
-const addedIcons = getAddedIconsFromMain();
-
-if (addedIcons.length > 0) {
-  const comment = generateIconsComment(addedIcons);
-  console.log(comment);
-} else {
-  process.exit(0);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
 }
