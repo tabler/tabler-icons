@@ -1,11 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_ICONS, isSameDrawing, parseDiff, renderComment } from './generate-icons-comment.mjs';
+import { GET, getPaths, getPreviewUrl } from '../api/icon-preview.mjs';
+import { isSameDrawing, parseDiff, renderComment } from './generate-icons-comment.mjs';
+
+const svg = (body) => `<svg viewBox="0 0 24 24">${body}</svg>`;
+const before = svg('<path d="M5 12h14" />');
+const after = svg('<path d="M4 12h16" /><path d="M12 6h.01" fill="currentColor" />');
 
 const options = {
   headUrl: 'https://head/icons',
   baseUrl: 'https://base/icons',
   getMeta: () => ({ category: 'Shapes', tags: ['a', 'b'] }),
+  getSvg: ({ previous }) => ({ svg: after, previousSvg: previous && before }),
 };
 
 test('parseDiff splits added, modified and renamed icons and ignores the rest', () => {
@@ -40,18 +46,60 @@ test('isSameDrawing ignores metadata and whitespace, but not paths', () => {
   assert.ok(!isSameDrawing(icon, icon.replace('M1 1', 'M1 2')));
 });
 
-test('a changed icon is shown before, after and in small sizes', () => {
-  const comment = renderComment(parseDiff('M\ticons/outline/heart.svg'), options);
+const getPreview = async (comment) => {
+  const [, url] = /<img src="([^"]+)"/.exec(comment);
+  const response = GET(new Request(url.replaceAll('&amp;', '&')));
+  return { status: response.status, body: await response.text() };
+};
 
+test('the preview of a changed icon compares both versions', async () => {
+  const comment = renderComment(parseDiff('M\ticons/outline/heart.svg'), options);
   assert.match(comment, /\*\*1\*\* changed icon\./);
-  assert.match(comment, /src="https:\/\/base\/icons\/outline\/heart\.svg" width="160"/);
-  assert.match(comment, /src="https:\/\/head\/icons\/outline\/heart\.svg" width="160"/);
-  for (const size of [16, 24, 32, 48]) {
-    assert.match(
-      comment,
-      new RegExp(`src="https://head/icons/outline/heart\\.svg" width="${size}"`),
-    );
-  }
+
+  const { status, body } = await getPreview(comment);
+  assert.equal(status, 200);
+  assert.match(body, /aria-label="heart \(changed\)"/);
+  assert.match(body, /d="M5 12h14"/);
+  assert.match(body, /d="M4 12h16"/);
+  assert.match(body, /d="M12 6h\.01" fill=/);
+  assert.match(body, />Diff</);
+});
+
+test('the preview of an added icon has no diff', async () => {
+  const comment = renderComment(parseDiff('A\ticons/outline/new.svg'), options);
+
+  const { body } = await getPreview(comment);
+  assert.match(body, /aria-label="new \(added\)"/);
+  assert.doesNotMatch(body, />Diff</);
+});
+
+test('the endpoint only takes valid names, types and path data', () => {
+  const status = (params) =>
+    GET(new Request(`https://x/api/icon-preview?${new URLSearchParams(params)}`)).status;
+  const encode = (value) => Buffer.from(value).toString('base64url');
+  const valid = { name: 'heart', type: 'outline', icon: encode('M5 12h14') };
+
+  assert.equal(status(valid), 200);
+  assert.equal(status({ ...valid, icon: encode('"/><script>alert(1)</script>') }), 400);
+  assert.equal(status({ ...valid, previous: encode('<a>') }), 400);
+  assert.equal(status({ ...valid, name: '<b>' }), 400);
+  assert.equal(status({ ...valid, type: 'duotone' }), 400);
+  assert.equal(status({}), 400);
+});
+
+test('icons that cannot be put in a URL fall back to the plain files', () => {
+  assert.equal(getPaths(svg('<circle cx="12" cy="12" r="9" />')), null);
+  assert.equal(
+    getPreviewUrl({ name: 'a', type: 'filled', svg: svg(`<path d="${'M1 1'.repeat(3000)}" />`) }),
+    null,
+  );
+
+  const comment = renderComment(parseDiff('M\ticons/outline/heart.svg'), {
+    ...options,
+    getSvg: () => ({ svg: svg('<circle r="9" />'), previousSvg: before }),
+  });
+  assert.match(comment, /src="https:\/\/base\/icons\/outline\/heart\.svg"/);
+  assert.match(comment, /src="https:\/\/head\/icons\/outline\/heart\.svg"/);
 });
 
 test('an added outline icon without metadata is flagged', () => {
@@ -60,7 +108,7 @@ test('an added outline icon without metadata is flagged', () => {
     getMeta: () => ({}),
   });
 
-  assert.match(comment, /❌ No category \| ❌ No tags/);
+  assert.match(comment, /❌ No category · ❌ No tags/);
 });
 
 test('no icons give an empty comment', () => {
@@ -68,15 +116,16 @@ test('no icons give an empty comment', () => {
 });
 
 test('a big PR stays under the GitHub comment limit', () => {
-  const name = 'a-rather-long-icon-name-for-an-icon';
-  const diff = Array.from({ length: 300 }, (_, i) => `M\ticons/outline/${name}-${i}.svg`);
-  const url = `https://raw.githubusercontent.com/some-long-user-name/tabler-icons/${'a'.repeat(40)}/icons`;
-  const comment = renderComment(parseDiff(diff.join('\n')), {
-    ...options,
-    headUrl: url,
-    baseUrl: url,
-  });
+  const diff = Array.from({ length: 300 }, (_, i) => `M\ticons/outline/icon-${i}.svg`).join('\n');
 
-  assert.ok(comment.length < 65536, `${comment.length} characters`);
-  assert.match(comment, new RegExp(`Showing the first ${MAX_ICONS} of 300 icons`));
+  for (const points of [1, 500]) {
+    const big = svg(`<path d="M0 0${'l1 1'.repeat(points)}" />`);
+    const comment = renderComment(parseDiff(diff), {
+      ...options,
+      getSvg: () => ({ svg: big, previousSvg: before }),
+    });
+
+    assert.ok(comment.length < 65536, `${comment.length} characters`);
+    assert.match(comment, /Showing the first \d+ of 300 icons/);
+  }
 });

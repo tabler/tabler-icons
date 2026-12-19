@@ -2,15 +2,16 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPreviewUrl } from '../api/icon-preview.mjs';
 import { ICONS_SRC_DIR, parseMatter } from './helpers.mjs';
 
 const ICON_PATH = /^icons\/((outline|filled)\/([a-z0-9-]+)\.svg)$/;
-const PREVIEW_SIZE = 240;
-const CHANGED_PREVIEW_SIZE = 160;
-const SMALL_SIZES = [16, 24, 32, 48];
+const FALLBACK_SIZE = 160;
 
-// GitHub rejects comments over 65,536 characters, so big PRs only show the first icons
 export const MAX_ICONS = 40;
+
+// GitHub rejects comments over 65,536 characters, this leaves room for the footer
+const MAX_LENGTH = 65000;
 
 const git = (...args) =>
   execFileSync('git', args, { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
@@ -54,46 +55,36 @@ export const isSameDrawing = (a, b) => {
 const image = (url, size, alt) =>
   `<img src="${url}" width="${size}" height="${size}" alt="${alt}" />`;
 
-const smallImages = (url, name) =>
-  SMALL_SIZES.map((size) => image(url, size, `${name} ${size}px`)).join(' ');
+/** Preview card, or the plain files for icons that can't be drawn on one */
+const preview = (icon, { headUrl, baseUrl, getSvg }) => {
+  const { name, type, path, previous } = icon;
+  const url = getPreviewUrl({ name, type, ...getSvg(icon) });
+  if (url) {
+    return `<img src="${url.replaceAll('&', '&amp;')}" alt="${name} (${previous ? 'changed' : 'added'})" />`;
+  }
 
-const table = (header, rows) =>
-  [header, header.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
-
-const sizesHeader = `${SMALL_SIZES.join(' / ')} px`;
-const typeNames = { outline: 'Outline', filled: 'Filled' };
-
-const addedTable = (icons, type, { headUrl, getMeta }) => {
-  const isOutline = type === 'outline';
-
-  return table(
-    ['Icon', sizesHeader, 'Name', ...(isOutline ? ['Category', 'Tags'] : [])],
-    icons.map((icon) => {
-      const url = `${headUrl}/${icon.path}`;
-      const cells = [
-        image(url, PREVIEW_SIZE, icon.name),
-        smallImages(url, icon.name),
-        `\`${icon.name}.svg\``,
-      ];
-      if (isOutline) {
-        const { category, tags } = getMeta(icon);
-        cells.push(category || '❌ No category', (tags || []).join(', ') || '❌ No tags');
-      }
-      return cells;
-    }),
-  );
+  return [
+    previous && image(`${baseUrl}/${previous.path}`, FALLBACK_SIZE, `${previous.name} before`),
+    image(`${headUrl}/${path}`, FALLBACK_SIZE, name),
+  ]
+    .filter(Boolean)
+    .join(' ');
 };
 
-const changedTable = (icons, { headUrl, baseUrl }) =>
-  table(
-    ['Before', 'After', `After, ${sizesHeader}`, 'Name'],
-    icons.map(({ path, name, previous }) => [
-      image(`${baseUrl}/${previous.path}`, CHANGED_PREVIEW_SIZE, `${previous.name} before`),
-      image(`${headUrl}/${path}`, CHANGED_PREVIEW_SIZE, `${name} after`),
-      smallImages(`${headUrl}/${path}`, name),
-      previous.path === path ? `\`${name}.svg\`` : `\`${previous.path}\` → \`${path}\``,
-    ]),
-  );
+const caption = (icon, { getMeta }) => {
+  const { name, path, type, previous } = icon;
+  if (previous) {
+    return previous.path === path ? `\`${name}.svg\`` : `\`${previous.path}\` → \`${path}\``;
+  }
+  if (type === 'filled') return `\`${name}.svg\``;
+
+  const { category, tags } = getMeta(icon);
+  return [
+    `\`${name}.svg\``,
+    category || '❌ No category',
+    (tags || []).join(', ') || '❌ No tags',
+  ].join(' · ');
+};
 
 const count = (icons, adjective) =>
   `**${icons.length}** ${adjective} icon${icons.length === 1 ? '' : 's'}`;
@@ -103,35 +94,25 @@ export const renderComment = ({ added, changed }, options) => {
   const total = added.length + changed.length;
   if (total === 0) return '';
 
-  // Changed icons go first: they affect everyone who already uses them
-  const shownChanged = changed.slice(0, MAX_ICONS);
-  const shownAdded = added.slice(0, MAX_ICONS - shownChanged.length);
-
   const summary = [
     added.length && count(added, 'new'),
     changed.length && count(changed, 'changed'),
   ].filter(Boolean);
-  const blocks = [`## 📦 Icons in this PR`, `This PR has ${summary.join(' and ')}.`];
+  const header = `## 📦 Icons in this PR\n\nThis PR has ${summary.join(' and ')}.`;
 
-  const addSection = (title, icons, renderTable) => {
-    for (const type of ['outline', 'filled']) {
-      const typeIcons = icons.filter((icon) => icon.type === type);
-      if (typeIcons.length === 0) continue;
-      blocks.push(
-        `### ${title} ${typeNames[type]} Icons (${typeIcons.length})`,
-        renderTable(typeIcons, type),
-      );
-    }
-  };
-
-  addSection('Changed', shownChanged, (icons) => changedTable(icons, options));
-  addSection('Added', shownAdded, (icons, type) => addedTable(icons, type, options));
-
-  if (total > MAX_ICONS) {
-    blocks.push(`Showing the first ${MAX_ICONS} of ${total} icons.`);
+  // Changed icons go first: they affect everyone who already uses them
+  const blocks = [];
+  let length = header.length;
+  for (const icon of [...changed, ...added]) {
+    const block = `${caption(icon, options)}\n\n${preview(icon, options)}`;
+    if (blocks.length === MAX_ICONS || length + block.length > MAX_LENGTH) break;
+    blocks.push(block);
+    length += block.length + 2;
   }
 
-  return blocks.join('\n\n');
+  const footer = blocks.length < total && `Showing the first ${blocks.length} of ${total} icons.`;
+
+  return [header, ...blocks, footer].filter(Boolean).join('\n\n');
 };
 
 const main = () => {
@@ -151,22 +132,25 @@ const main = () => {
     git('diff', '--find-renames', '--name-status', base, 'HEAD', '--', 'icons'),
   );
 
+  const getSvg = ({ path, previous }) => ({
+    svg: readFileSync(join(ICONS_SRC_DIR, path), 'utf-8'),
+    previousSvg: previous && git('show', `${base}:icons/${previous.path}`),
+  });
+
   const comment = renderComment(
     {
       added,
       // Most edits only touch the tags or the category, there is nothing to see there
-      changed: changed.filter(
-        ({ path, previous }) =>
-          !isSameDrawing(
-            git('show', `${base}:icons/${previous.path}`),
-            readFileSync(join(ICONS_SRC_DIR, path), 'utf-8'),
-          ),
-      ),
+      changed: changed.filter((icon) => {
+        const { svg, previousSvg } = getSvg(icon);
+        return !isSameDrawing(previousSvg, svg);
+      }),
     },
     {
       headUrl: `https://raw.githubusercontent.com/${PR_REPO}/${head}/icons`,
       baseUrl: `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${base}/icons`,
       getMeta: ({ path }) => parseMatter(join(ICONS_SRC_DIR, path)).data,
+      getSvg,
     },
   );
 
