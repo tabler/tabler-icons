@@ -1,5 +1,12 @@
 # @tabler/icons-pdf
 
+## 3.61.0
+
+### Patch Changes
+
+- Updated dependencies [[`cea4b41`](https://github.com/tabler/tabler-icons/commit/cea4b41971ac4f5734b9304f9d9bd7ffd0750b32)]:
+  - @tabler/icons@3.61.0
+
 ## 3.60.0
 
 ### Patch Changes
