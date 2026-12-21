@@ -1,3 +1,5 @@
+import type { IconAnimation } from './icons/motion/bridge';
+export type { IconAnimation };
 import type { FunctionComponent, JSX } from 'preact';
 
 export type IconNode = [elementName: keyof JSX.IntrinsicElements, attrs: Record<string, string>][];
@@ -7,6 +9,7 @@ export type IconNode = [elementName: keyof JSX.IntrinsicElements, attrs: Record<
 type SVGProps = JSX.IntrinsicElements['svg'];
 
 export interface IconProps extends Partial<Omit<SVGProps, 'ref' | 'size' | 'stroke'>> {
+  motion?: IconAnimation;
   color?: string;
   size?: string | number;
   stroke?: string | number;

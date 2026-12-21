@@ -3,6 +3,23 @@ tags: [brush, paintbrush, paint, art, draw, painting, theme, style, design]
 category: Design
 version: "1.5"
 unicode: "ebb8"
+animation:
+  elements:
+    detail:
+      d: "M3 21h3"
+      dash: 3
+  tracks:
+    - target: [0, 1, 2, 3]
+      origin: [3, 21]
+      rotate: [0, -5, -4, -2, 0]
+      scale: [1, 0.96, 0.9, 0.87, 1]
+      x: [0, 0, 3, 3, 0]
+      y: [0, 0, 0, -1.3, 0]
+    - target: detail
+      opacity: [0, 1, 1, 0.75, 0]
+      strokeDashoffset: [3, 3, 0, 0, 0]
+      easing: linear
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

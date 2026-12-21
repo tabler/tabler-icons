@@ -3,6 +3,17 @@ tags: [pdf, adobe, acrobat, document, portable-document-format, ebook, print, fi
 category: Document
 version: "2.25"
 unicode: "fb10"
+animation:
+  tracks:
+    - target: 0
+      origin: [16.5, 5.5]
+      scale: [1, 0.65, 1.08, 0.97, 1]
+    - target: [2, 5]
+      preset: draw
+      stagger: 90
+    - target: [3, 4]
+      preset: draw
+      delay: 155
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

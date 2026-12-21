@@ -3,6 +3,19 @@ tags: [hourglass, sand-timer, timer, time, wait, loading, countdown, deadline]
 category: System
 version: "1.47"
 unicode: "ef93"
+animation:
+  tracks:
+    - rotate: [0, -6, 184, 179, 180]
+    - target: 0
+      preset: nudge
+      x: 0
+      y: 1
+      delay: 60
+    - target: 1
+      preset: nudge
+      x: 0
+      y: 0.7
+      delay: 80
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

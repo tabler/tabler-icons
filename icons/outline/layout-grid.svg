@@ -3,6 +3,35 @@ tags: [grid, layout, apps, tiles, gallery, thumbnails, grid-view, ui]
 category: Design
 version: "1.0"
 unicode: "edba"
+animation:
+  tracks:
+    - target: 0
+      origin: [7, 7]
+      x: [0, -1, 0, 0, 0]
+      y: [0, -1, 0, 0, 0]
+      rotate: [0, 30, 95, 87, 90]
+      scale: [1, 0.8, 1, 1, 1]
+    - target: 1
+      origin: [17, 7]
+      x: [0, 1, 0, 0, 0]
+      y: [0, -1, 0, 0, 0]
+      rotate: [0, 30, 95, 87, 90]
+      scale: [1, 0.8, 1, 1, 1]
+      delay: 45
+    - target: 2
+      origin: [7, 17]
+      x: [0, -1, 0, 0, 0]
+      y: [0, 1, 0, 0, 0]
+      rotate: [0, 30, 95, 87, 90]
+      scale: [1, 0.8, 1, 1, 1]
+      delay: 135
+    - target: 3
+      origin: [17, 17]
+      x: [0, 1, 0, 0, 0]
+      y: [0, 1, 0, 0, 0]
+      rotate: [0, 30, 95, 87, 90]
+      scale: [1, 0.8, 1, 1, 1]
+      delay: 90
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

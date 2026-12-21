@@ -3,6 +3,29 @@ tags: [call, telephone, contact, dial, mobile, handset, ring, support, hotline, 
 category: Devices
 version: "1.0"
 unicode: "eb09"
+animation:
+  elements:
+    inner: "M14 7a3 3 0 0 1 3 3"
+    outer: "M14 4a6 6 0 0 1 6 6"
+  tracks:
+    - target: 0
+      rotate: [0, -9, 6, -3, 0]
+    - target: inner
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: inner
+      origin: [14, 10]
+      scale: [0.6, 0.95, 1.07, 1.1, 1.15]
+    - target: outer
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 85
+    - target: outer
+      origin: [14, 10]
+      scale: [0.6, 0.95, 1.07, 1.1, 1.15]
+      delay: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

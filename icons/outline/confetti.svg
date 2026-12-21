@@ -3,6 +3,19 @@ category: Design
 tags: [confetti, party, celebration, celebrate, party-popper, tada, congratulations, birthday, festive]
 version: "1.39"
 unicode: "ee46"
+animation:
+  tracks:
+    - target: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      origin: [7, 17]
+      scale: [1, 0.45, 1.05, 1.1, 1]
+      opacity: [1, 0, 1, 0.55, 1]
+      duration: 635
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: 9
+      origin: [3, 21]
+      preset: swing
+      angle: -8
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

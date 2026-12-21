@@ -3,6 +3,15 @@ tags: [external-link, open-in-new, new-tab, new-window, link, launch, redirect, 
 category: System
 version: "1.0"
 unicode: "ea99"
+animation:
+  tracks:
+    - target: [1, 2]
+      preset: nudge
+      x: 2
+      y: -2
+    - target: 0
+      preset: draw
+      delay: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

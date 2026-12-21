@@ -3,6 +3,18 @@ tags: [gift, present, gift-box, birthday, surprise, reward, bonus, christmas, ce
 category: E-commerce
 version: "1.2"
 unicode: "eb68"
+animation:
+  tracks:
+    - target: [0, 3]
+      origin: [12, 10]
+      y: [0, -1.5, -1.25, 0.35, 0]
+      rotate: [0, -5, 3, 0, 0]
+    - target: 2
+      preset: nudge
+      x: 0
+      y: 0.7
+      duration: 350
+      delay: 220
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

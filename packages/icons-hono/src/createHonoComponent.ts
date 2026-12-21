@@ -1,3 +1,4 @@
+import { motionAttributes } from './icons/motion/attributes';
 import { jsx } from 'hono/jsx';
 import defaultAttributes from './defaultAttributes';
 import type { Icon, IconNode, IconProps } from './types';
@@ -63,6 +64,7 @@ const createHonoComponent = (
     className = '',
     class: classes = '',
     style,
+    motion,
     ...rest
   }: IconProps) =>
     jsx(
@@ -84,6 +86,7 @@ const createHonoComponent = (
               stroke: color,
             }),
         style,
+        ...motionAttributes(iconName, motion),
         ...rest,
       },
       title ? jsx('title', {}, title) : null,

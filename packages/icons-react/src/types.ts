@@ -1,3 +1,5 @@
+import type { IconAnimation } from './icons/motion/bridge';
+export type { IconAnimation };
 import { ForwardRefExoticComponent, FunctionComponent, RefAttributes } from 'react';
 export type { ReactNode } from 'react';
 
@@ -73,6 +75,7 @@ export interface IconProps extends Partial<Omit<React.ComponentPropsWithoutRef<'
   size?: string | number;
   stroke?: string | number;
   title?: string;
+  motion?: IconAnimation;
 }
 
 export type Icon = FunctionComponent<IconProps>;

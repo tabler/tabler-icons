@@ -3,6 +3,21 @@ tags: [video, camera, camcorder, recording, movie, film, record, vlog]
 category: Media
 version: "1.25"
 unicode: "ed22"
+animation:
+  elements:
+    dot:
+      d: "M6.65 12a2.35 2.35 0 1 0 4.7 0a2.35 2.35 0 1 0 -4.7 0"
+      fill: solid
+  tracks:
+    - target: 0
+      origin: [15, 12]
+      scaleX: [1, 0.55, 1.05, 0.94, 1]
+    - target: dot
+      origin: [9, 12]
+      scale: [0.3, 1.14, 1, 1, 0.3]
+      opacity: [0, 1, 1, 1, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

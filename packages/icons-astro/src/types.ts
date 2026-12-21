@@ -1,3 +1,5 @@
+import type { IconAnimation } from './icons/motion/bridge';
+export type { IconAnimation };
 export type IconNode = [elementName: string, attrs: Record<string, string | number>][];
 
 export type SVGAttributes = Record<string, string | number | boolean | undefined>;
@@ -8,6 +10,7 @@ export interface IconProps extends Record<string, unknown> {
   stroke?: string | number;
   strokeWidth?: string | number;
   title?: string;
+  motion?: IconAnimation;
   class?: string;
 }
 

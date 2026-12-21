@@ -3,6 +3,13 @@ category: Weather
 tags: [storm, thunderstorm, lightning, thunder, weather, bolt, rain, forecast, cloud]
 version: "2.10"
 unicode: "f84b"
+animation:
+  tracks:
+    - target: 1
+      y: [0, -1.6, 0.7, -0.3, 0]
+    - target: [1, 0]
+      preset: flash
+      stagger: 160
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

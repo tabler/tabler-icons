@@ -166,6 +166,7 @@ export const getRollupConfig = (pkg, outputFileName, bundles, globals) => {
         format,
         minify,
         preserveModules,
+        splitChunks = false,
         outputDir = 'dist',
         extension = 'js',
         exports = 'named',
@@ -180,10 +181,11 @@ export const getRollupConfig = (pkg, outputFileName, bundles, globals) => {
           external: [...Object.keys(globals), ...external],
           output: {
             name: pkg.name,
-            ...(preserveModules
+            ...(preserveModules || splitChunks
               ? {
                   dir: `${outputDir}/${format}`,
                   entryFileNames: `[name].${extension}`,
+                  ...(splitChunks ? { chunkFileNames: `motion/[name]-[hash].${extension}` } : {}),
                 }
               : {
                   file:

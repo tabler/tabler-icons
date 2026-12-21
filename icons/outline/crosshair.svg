@@ -3,6 +3,28 @@ category: System
 tags: [crosshair, target, aim, reticle, crosshairs, focus, select, precision, center]
 version: "1.11"
 unicode: "ec3e"
+animation:
+  tracks:
+    - target: 0
+      preset: nudge
+      x: 1.85
+      y: 1.85
+    - target: 1
+      preset: nudge
+      x: 1.85
+      y: -1.85
+      delay: 45
+    - target: 2
+      preset: nudge
+      x: -1.85
+      y: 1.85
+      delay: 45
+    - target: 3
+      preset: nudge
+      x: -1.85
+      y: -1.85
+    - target: [4, 5]
+      rotate: [0, 0, 95, 88, 90]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

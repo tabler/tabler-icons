@@ -3,6 +3,14 @@ tags: [linkedin, social, professional, network, jobs, career, business, microsof
 category: Brand
 version: "1.15"
 unicode: "ec8c"
+animation:
+  tracks:
+    - target: 1
+      y: [0, -1.6, 0.6, -0.2, 0]
+    - target: [2, 3]
+      origin: [12, 16]
+      scaleY: [1, 0.6, 1.12, 0.97, 1]
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

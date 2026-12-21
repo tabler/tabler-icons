@@ -212,6 +212,24 @@ Or only some defaults:
 provideTablerIconConfig({ size: 40 })
 ```
 
+## Animation
+
+Pass the icon object as in the direct import example, or use an icon name
+registered with `provideTablerIcons`.
+
+```html
+<tabler-icon [icon]="IconBell" motion />
+<tabler-icon icon="heart" [motion]="{ trigger: 'click', preset: 'pulse' }" />
+```
+
+Set `motion` to true or `hover` for mouse entry and focus, `click` for
+click or tap, or `loop` to repeat. The options object accepts `trigger`,
+a positive `speed` multiplier, `delay` in milliseconds and an optional `preset`
+such as `spin`, `draw` or `pulse`. Omit the preset to use the icon's own motion.
+
+Icons without a motion definition remain static. With reduced motion enabled,
+hover and loops stay off and clicks use a brief opacity change.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons-angular/README.md).

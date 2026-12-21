@@ -1,3 +1,4 @@
+import { generateClient } from '../../.build/motion/generate.mjs';
 import fs from 'fs'
 import { getAliases, getAllIconsMerged, getAllIcons } from '../../.build/helpers.mjs'
 
@@ -56,3 +57,5 @@ const buildSvgs = () => {
 buildJSON()
 buildNodes()
 buildSvgs()
+
+generateClient('icons');

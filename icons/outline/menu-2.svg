@@ -3,6 +3,21 @@ tags: [hamburger, hamburger-menu, burger, bars, navigation, nav, lines, sidebar,
 category: System
 version: "1.11"
 unicode: "ec42"
+animation:
+  tracks:
+    - target: 0
+      origin: [12, 6]
+      y: [0, 6, 6, -0.4, 0]
+      rotate: [0, 45, 45, 0, 0]
+    - target: 2
+      origin: [12, 18]
+      y: [0, -6, -6, 0.4, 0]
+      rotate: [0, -45, -45, 0, 0]
+    - target: 1
+      scaleX: [1, 0, 0, 1.05, 1]
+      opacity: [1, 0, 0, 1, 1]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

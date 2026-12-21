@@ -3,6 +3,16 @@ tags: [next, next-track, skip, fast-forward, forward, media, music, audio, contr
 category: Media
 version: "1.28"
 unicode: "ed4b"
+animation:
+  tracks:
+    - target: [1, 0]
+      preset: nudge
+      x: 0.9
+      y: 0
+      stagger: 85
+    - target: [0, 1]
+      preset: flash
+      stagger: 95
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

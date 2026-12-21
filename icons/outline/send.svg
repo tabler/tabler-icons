@@ -3,6 +3,25 @@ tags: [paper-plane, submit, message, email, mail, post, send]
 category: Communication
 version: "1.0"
 unicode: "eb1e"
+animation:
+  elements:
+    detail: "M6 14l-2 2m6 2l-2 2"
+  tracks:
+    - x: [0, -1, 1.5, 0.6, 0]
+      y: [0, 1, -1.5, -0.6, 0]
+      rotate: [0, -6, 2, 0, 0]
+    - target: 0
+      preset: draw
+      delay: 60
+    - target: detail
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: detail
+      preset: nudge
+      x: -1.7
+      y: 1.7
+      delay: 95
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

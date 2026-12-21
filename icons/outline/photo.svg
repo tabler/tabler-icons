@@ -3,6 +3,14 @@ tags: [image, picture, gallery, img, photography, media, thumbnail, landscape, j
 category: Media
 version: "1.0"
 unicode: "eb0a"
+animation:
+  tracks:
+    - target: 0
+      x: [0, -2, -1, 0.3, 0]
+      y: [0, 2, -1, 0.2, 0]
+    - target: [2, 3]
+      origin: [12, 16]
+      scaleY: [1, 0.63, 1.07, 0.97, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,15 @@ tags: [wind, windy, breeze, air, weather, gust, windy-weather, airflow]
 category: Weather
 version: "1.10"
 unicode: "ec34"
+animation:
+  tracks:
+    - target: [0, 1, 2]
+      preset: draw
+      duration: 510
+      stagger: 60
+    - preset: nudge
+      x: 1.6
+      y: 0
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

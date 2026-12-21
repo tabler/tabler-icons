@@ -3,6 +3,13 @@ tags: [direction, east, next, forward, continue, proceed, go, pointer, arrow, ri
 category: Arrows
 version: "1.0"
 unicode: "ea1f"
+animation:
+  tracks:
+    - target: 0
+      origin: [5, 12]
+      scaleX: [1, 0.94286, 1.19286, 0.98, 1]
+    - target: [1, 2]
+      x: [0, -0.8, 2.7, -0.28, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

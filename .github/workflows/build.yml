@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Include the parent of the PR merge commit for renderer comparisons.
+          fetch-depth: 2
 
       - name: Use Node.js 22
         uses: actions/setup-node@v7
@@ -80,6 +83,11 @@ jobs:
       - name: Test build scripts
         run: pnpm run test:build
 
+      - name: Test animated SVGs in Chrome
+        run: |
+          pnpm run motion:test
+          node --test .build/motion/runtime.test.mjs
+
       - name: Build
         env:
           ICONS_LIMIT: 100
@@ -89,6 +97,14 @@ jobs:
       # and nothing recorded in .build/package-contract.snapshot.json disappears.
       - name: Check package contract
         run: pnpm run test:contract
+
+      - name: Check backward compatibility of web icons
+        env:
+          MOTION_BASE: ${{ github.event.pull_request.base.sha || 'HEAD' }}
+        run: node --test .build/motion/compatibility.test.mjs
+
+      - name: Test motion in built web packages
+        run: node --test .build/motion/framework.test.mjs
 
       - name: Check image packages
         env:

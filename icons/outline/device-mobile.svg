@@ -3,6 +3,12 @@ tags: [phone, smartphone, iphone, android, cellphone, cell-phone, mobile-phone, 
 category: Devices
 version: "1.0"
 unicode: "ea8a"
+animation:
+  tracks:
+    - preset: shake
+    - target: 2
+      origin: [12, 17]
+      scale: [1, 1.9, 1, 1.4, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

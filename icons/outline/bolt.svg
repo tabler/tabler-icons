@@ -3,6 +3,17 @@ category: Design
 tags: [lightning, flash, electricity, power, energy, thunder, fast, zap, bolt]
 version: "1.0"
 unicode: "ea38"
+animation:
+  tracks:
+    - target: 0
+      x: [0, 1, -1, 0.3, 0]
+      y: [0, -1, 1.5, -0.3, 0]
+    - target: 0
+      fill: ["transparent", "currentColor", "transparent"]
+      fillOpacity: [0, 0.6, 0]
+      duration: 460
+      easing: ease-in-out
+      delay: 70
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

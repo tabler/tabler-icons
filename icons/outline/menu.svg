@@ -3,6 +3,16 @@ tags: [hamburger, hamburger-menu, burger, bars, navigation, nav, lines, sidebar,
 category: System
 version: "1.0"
 unicode: "eaeb"
+animation:
+  tracks:
+    - target: 0
+      origin: [12, 8]
+      y: [0, 4, 4, -0.5, 0]
+      rotate: [0, 45, 45, 0, 0]
+    - target: 1
+      origin: [12, 16]
+      y: [0, -4, -4, 0.5, 0]
+      rotate: [0, -45, -45, 0, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pl" class="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabler Icons · Ikony w ruchu</title>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#f6f9fd; --paper:#fff; --ink:#14243c; --muted:#556981;
+  --line:#dce5f0; --blue:#116cea; --soft:#eaf3ff; --dots:#b9d5fa;
+  font: 1rem/1.5 system-ui,sans-serif;
+}
+:root.dark {
+  color-scheme:dark;
+  --bg:#0e1726; --paper:#162337; --ink:#edf5ff; --muted:#adbed6;
+  --line:#2a3c55; --blue:#71b2ff; --soft:#19365d; --dots:#274972;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+button:disabled {opacity:.55;cursor:default}
+body {margin:0;background:var(--bg);color:var(--ink)}
+header {background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap {width:min(1120px,92%);margin:auto}
+nav,.tools,.speed,.search,button,.brand {display:flex;align-items:center}
+nav {height:72px;justify-content:space-between}
+.brand {font-size:1.28rem;font-weight:700;letter-spacing:-.025em;gap:8px}
+.brand svg {color:var(--blue);width:35px;height:35px}
+.brand span {font:600 .75rem system-ui;letter-spacing:.01em;color:var(--blue);background:var(--soft);border-radius:6px;padding:4px 8px;margin-left:4px}
+button,input {font:inherit;color:inherit;background:none;border:none}
+button {-webkit-tap-highlight-color:transparent;justify-content:center;cursor:pointer;padding:0;gap:8px;font-weight:550}
+button:focus-visible,.search:focus-within {outline:3px solid var(--blue);outline-offset:3px}
+.theme {width:38px;height:38px;border-radius:10px}
+.theme:hover {color:var(--blue)}
+.theme svg,.tools svg {width:20px;height:20px}
+.dark .theme svg:first-child,:root:not(.dark) .theme svg:last-child {display:none}
+.intro p {max-width:62%}
+@media(max-width:780px){.intro p {max-width:100%}}
+.intro {position:relative;padding:46px 0 36px;isolation:isolate}
+h1 {font-size:clamp(2rem,4vw,3rem);line-height:1.13;letter-spacing:-.035em;margin:0 0 12px}
+h1 span {color:var(--blue)}
+p {margin:0;color:var(--muted)}
+.flight {position:absolute;width:37%;height:100%;inset:0 0 auto auto;color:var(--blue);z-index:-1}
+.flight::before {content:"";position:absolute;inset:0;background:radial-gradient(var(--dots) 1px,transparent 1.25px) center/14px 14px;mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
+.flight svg {position:relative;width:100%;height:100%;overflow:visible}
+.flight:hover .trail {animation:trail 1.4s linear infinite}
+@keyframes trail {to {stroke-dashoffset:-40}}
+.tools {position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px;gap:14px;font-size:.875rem;flex-wrap:wrap;margin-bottom:22px}
+.search,.speed,.play,.theme,.tile {border:1px solid var(--line);background:var(--paper);box-shadow:0 2px 3px #18396b05}
+.search,.speed,.play {height:44px;border-radius:10px}
+.search {padding:0 13px;gap:10px;color:var(--muted);width:min(245px,100%);margin-right:auto}
+input {outline:none;min-width:0;flex:1;padding:0;color:var(--ink)}
+input::placeholder {color:var(--muted)}
+.speed {padding:4px;color:var(--muted)}
+.speed button {width:54px;height:100%;border-radius:6px;font-size:.8125rem}
+.speed button:hover {color:var(--blue)}
+.speed button[aria-pressed=true] {color:var(--blue);background:var(--soft)}
+.play {background:#116cea;border-color:#1064db;color:white;padding:0 18px;box-shadow:0 2px 4px #1769db26}
+.play:hover {background:#075dcf}
+.play:active {transform:translateY(1px)}
+.grid {display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-bottom:48px}
+.tile {
+  flex-direction:column;gap:18px;height:146px;border-radius:15px;
+  transition:border-color .2s,color .2s;
+}
+.tile > svg {width:38px;height:38px;overflow:visible;stroke-width:1.75}
+.tile span {font: .8125rem ui-monospace,Menlo,monospace;overflow-wrap:anywhere;max-width:95%;color:var(--muted)}
+.tile:is(:focus-visible,:active),.tile.playing {border-color:var(--blue);color:var(--blue)}
+.tile:is(:focus-visible,:active,.playing) span {color:inherit}
+@media (hover:hover) {
+  .tile:hover {color:var(--blue);border-color:var(--blue)}
+  .tile:hover span {color:inherit}
+}
+@media(max-width:980px) {
+  .grid {grid-template-columns:repeat(4,1fr)}
+  .search {width:100%;order:3}
+  .flight {width:29%}
+}
+@media(max-width:780px) {
+  .grid {grid-template-columns:repeat(3,1fr)}
+  .flight {display:none}
+  .search {width:100%}
+  .tools {justify-content:space-between;gap:10px}
+  .intro {padding:30px 0}
+}
+@media(max-width:540px) {
+  .grid {grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile {height:128px}
+  .speed button {width:clamp(38px,12vw,54px)}
+  .play {flex:auto;padding:0 6px;font-size:.8125rem;gap:4px}
+  nav {height:62px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .flight:hover .trail {animation:none}
+  .tile,.example button {transition:none}
+}
+.views {display:flex;gap:4px;padding:4px;background:var(--line);border-radius:11px;margin-right:auto}
+.views button {padding:7px 15px;border-radius:8px;color:var(--muted)}
+.views [aria-pressed=true] {background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0001}
+.examples {display:grid;gap:14px;padding-bottom:38px}
+.example,.tile {scroll-margin-top:185px}
+.example {display:grid;grid-template-columns:30% repeat(3,1fr);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sidebar {padding:14px 18px;background:color-mix(in srgb,var(--ink) 3%,var(--paper));border-right:1px solid var(--line)}
+.sidebar h2 {margin:0 10px 6px;font-size:.81rem;letter-spacing:.02em}
+.sidebar button {justify-content:start;padding:6px 10px;font-size:.875rem;gap:11px;width:100%}
+.example button {color:var(--muted);font-weight:500;border-radius:9px;transition:color .15s,background .15s}
+.example button > svg {flex:none;width:20px;height:20px;overflow:visible;stroke-width:1.75}
+.example .sample {margin:8px;height:75%}
+.example .sample > svg {width:46px;height:46px;stroke-width:1.65}
+.example button:is(:hover,:focus-visible,.playing) {color:var(--ink);background:rgb(120 120 120 / .1)}
+.example button:focus-visible {outline-offset:-2px}
+@media(max-width:780px) {
+  .views {width:100%}
+  .views button {flex:1}
+  .example {grid-template-columns:40% repeat(3,1fr)}
+  .sidebar {padding:12px 4px}
+  .sidebar button {overflow-wrap:anywhere;font-size:.75rem;gap:6px;padding:7px 4px}
+  .sidebar h2 {margin-left:4px}
+  .example .sample > svg {width:clamp(24px,6vw,36px);height:auto}
+  .example .sample {margin:2px;height:58%}
+}
+.ranked .tile {position:relative}
+.ranked .tile::before {content:attr(data-rank);position:absolute;top:10px;left:13px;font:500 .72rem ui-monospace,monospace;color:var(--muted)}
+@media(max-width:1100px){.search {width:100%;order:3}}
+@media(max-width:780px){.views button {white-space:nowrap;padding-inline:5px}}
+</style>
+<header><nav class="wrap">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 9l3 3l-3 3" />
+  <path d="M13 15h3" />
+  <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+</svg>tabler icons <span>Motion</span></div>
+  <button class="theme" aria-label="Tryb ciemny" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+</svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg></button>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Ikony w ruchu<span>.</span></h1>
+    <p>Najedź na ikonę lub jej dotknij, aby zobaczyć animację.</p>
+    <div class="flight" aria-hidden="true">
+      <svg viewBox="0 0 460 160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path class="trail" d="M22 104C118 143 226 53 174 44C124 36 141 167 330 76" stroke-dasharray="4 6" stroke-width="2" opacity=".58"/>
+        <g transform="translate(356 63) rotate(13) scale(3) translate(-12 -12)" stroke-width="1.25">
+          <path fill="var(--soft)" d="M10 14 3 10Q2 9.5 3 9L21 3 15 21Q14.5 22 14 21Z"/>
+          <path fill="currentColor" opacity=".22" stroke="none" d="M10 14 21 3 14.5 21Z"/>
+          <path d="M10 14 21 3"/>
+        </g>
+        <path d="M284 35v14m-7-7h14m112 53v10m-5-5h10M96 68v8m-4-4h8" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="views" role="group" aria-label="Widok">
+      <button value="top">Top 100</button><button value="menu">W menu</button><button value="all">Galeria</button>
+    </div>
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+</svg><input type="search" aria-label="Szukaj ikon" placeholder="Szukaj ikon…" autocomplete="off"></label>
+    <div class="speed" role="group" aria-label="Prędkość animacji">
+      <button aria-pressed="false" value="0.5">0,5×</button>
+      <button aria-pressed="true" value="1">1×</button>
+      <button aria-pressed="false" value="1.5">1,5×</button>
+    </div>
+    <button class="play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 4v16l13 -8l-13 -8" />
+</svg>Odtwórz wszystkie</button>
+  </div>
+  <p role="status" hidden>Brak pasujących ikon. Spróbuj innej nazwy.</p>
+  <div class="examples"></div>
+  <div class="grid" hidden>
+  </div>
+</main>
+<script>
+/* MOTION_RUNTIME */
+const icons = {} /* MOTION_DATA */
+const aliases = {
+  "bell": "dzwonek powiadomienia",
+  "heart": "serce lubię",
+  "sparkles": "gwiazdki iskry",
+  "send": "wyślij samolot",
+  "sun": "słońce",
+  "download": "pobierz pobieranie",
+  "lock": "kłódka blokada",
+  "eye": "oko",
+  "shopping-cart": "koszyk zakupy",
+  "trash": "kosz usuń",
+  "camera": "aparat zdjęcie",
+  "music": "muzyka nuty",
+  "clock": "zegar czas",
+  "battery-3": "bateria ładowanie",
+  "wifi": "sieć internet",
+  "mail": "poczta koperta",
+  "cloud-rain": "deszcz chmura",
+  "map-pin": "mapa lokalizacja",
+  "volume": "głośnik dźwięk",
+  "message-dots": "wiadomość czat",
+  "bolt": "piorun błyskawica",
+  "arrow-up": "strzałka góra",
+  "arrow-down": "strzałka dół",
+  "arrow-left": "strzałka lewo",
+  "arrow-right": "strzałka prawo",
+  "chevrons-up": "góra",
+  "chevrons-down": "dół",
+  "chevrons-left": "lewo",
+  "chevrons-right": "prawo",
+  "upload": "wyślij wgraj",
+  "arrows-maximize": "rozwiń",
+  "check": "zaznacz",
+  "checks": "potwierdzenie",
+  "dots": "kropki",
+  "dots-vertical": "kropki",
+  "rotate-clockwise": "obrót prawo",
+  "rotate": "obrót lewo",
+  "search": "szukaj lupa",
+  "scan": "skan",
+  "maximize": "powiększ",
+  "minimize": "zmniejsz",
+  "crosshair": "celownik",
+  "star": "gwiazda",
+  "moon": "księżyc",
+  "cloud-snow": "śnieg chmura",
+  "cloud-bolt": "burza chmura",
+  "flame": "płomień ogień",
+  "droplet": "kropla woda",
+  "hourglass": "klepsydra",
+  "calendar-check": "kalendarz termin",
+  "clock-hour-3": "zegar",
+  "loader": "ładowanie",
+  "loader-2": "ładowanie",
+  "player-stop": "stop",
+  "player-track-next": "następny utwór",
+  "player-track-prev": "poprzedni utwór",
+  "vinyl": "płyta winyl",
+  "pencil": "ołówek",
+  "eraser": "gumka",
+  "brush": "pędzel",
+  "scissors": "nożyczki",
+  "paperclip": "spinacz",
+  "layers-intersect": "warstwy",
+  "book": "książka",
+  "folder": "katalog",
+  "file-text": "plik tekst",
+  "clipboard-check": "schowek",
+  "list-check": "lista",
+  "filter": "filtr",
+  "link": "łącze",
+  "external-link": "odnośnik",
+  "truck-delivery": "dostawa ciężarówka",
+  "home": "dom",
+  "door": "drzwi",
+  "shield-check": "tarcza",
+  "heart-rate-monitor": "puls monitor",
+  "books": "książki biblioteka",
+  "movie": "montaż film",
+  "video": "kamera nagrywaj",
+  "briefcase": "teczka zestawy",
+  "layout-grid": "układ siatka",
+  "user": "person account profile avatar member people human login identity user",
+  "circle-check": "check done success confirmed approved tick ok verified complete correct checkmark circle",
+  "users": "people group team persons accounts members community user users",
+  "chevron-down": "chevron arrow down expand dropdown open more accordion show caret-down arrow-down direction navigation angle",
+  "info-circle": "info information about details help tip i circle notice",
+  "chevron-right": "chevron arrow right next forward more caret-right arrow-right direction navigation angle",
+  "phone": "call telephone contact dial mobile handset ring support hotline phone",
+  "alert-triangle": "warning caution danger error hazard exclamation attention risk notice alert triangle",
+  "world": "globe earth world internet global web international language planet",
+  "menu-2": "hamburger hamburger-menu burger bars navigation nav lines sidebar toggle menu",
+  "users-group": "people group team persons community organization members crowd",
+  "arrow-narrow-right": "thin slim direction east next forward pointer navigation arrow narrow right",
+  "brand-instagram": "instagram ig meta social social-media photos stories reels logo brand",
+  "calendar-event": "calendar date schedule event day planner agenda today selected-date appointment",
+  "calendar-week": "calendar date schedule event day planner agenda week weekly week-view appointment",
+  "brand-whatsapp": "whatsapp meta messenger messaging chat phone message logo brand",
+  "user-circle": "avatar profile account person user-profile circle login user-avatar user",
+  "brand-facebook": "facebook fb meta social social-network social-media community logo brand",
+  "chevron-left": "chevron arrow left back previous prev return caret-left arrow-left direction navigation angle",
+  "file-description": "description document text details notes article content report page lines file",
+  "sparkles-2": "stars shine glitter magic ai new sparkles",
+  "layout-dashboard": "dashboard layout grid admin panel overview widgets ui",
+  "brand-linkedin": "linkedin social professional network jobs career business microsoft logo brand",
+  "rosette-discount-check": "verified verified-badge badge check approved certified official tick discount",
+  "credit-card": "credit-card card payment pay debit-card bank-card checkout purchase billing money visa mastercard credit",
+  "message": "chat comment speech-bubble conversation sms text-message reply communication dm messaging feedback inbox message",
+  "heart-handshake": "handshake heart care support charity donation volunteer partnership kindness trust",
+  "palette": "color colour palette-colors paint art painter theme swatch palette",
+  "school": "graduation education student mortarboard university college academic hat learning",
+  "alert-circle": "warning error info danger caution attention exclamation notice round alert circle",
+  "device-mobile": "phone smartphone iphone android cellphone cell-phone mobile-phone handset device app mobile",
+  "database": "database db data storage sql server records table backend disk",
+  "exclamation-circle": "exclamation alert warning error info attention important circle notice caution",
+  "brand-youtube": "youtube google video streaming channel player play youtuber logo brand",
+  "device-floppy": "floppy floppy-disk save disk diskette storage file retro device",
+  "list": "list bullet-list unordered-list bullets items menu text-editor",
+  "photo": "image picture gallery img photography media thumbnail landscape jpg png wallpaper photo",
+  "message-circle": "chat comment speech-bubble round conversation sms reply communication dm messaging bubble whatsapp message circle",
+  "building-store": "store shop retail market storefront supermarket commerce building",
+  "clipboard-text": "text notes document report content lines clipboard paste task",
+  "circle-plus": "plus add new create more expand insert circle round button",
+  "list-details": "list details list-view items rows thumbnails menu",
+  "square-check": "checkbox checked check done task selected tick square",
+  "user-plus": "person account profile avatar member add new invite follow register signup subscribe user plus",
+  "target-arrow": "bullseye aim goal objective archery hit success dart target arrow",
+  "circle": "round dot shape geometry ellipse ring radio record full-stop circle",
+  "arrow-narrow-left": "thin slim direction west previous back pointer navigation arrow narrow left",
+  "shield": "security protection protect guard safety secure defense antivirus shield",
+  "building-bank": "bank finance money institution government courthouse museum columns building",
+  "tool": "wrench spanner tool repair fix settings maintenance tools",
+  "building": "building office city architecture skyscraper real-estate company apartment tower",
+  "file": "file document page paper doc sheet blank new-file draft",
+  "file-type-pdf": "pdf adobe acrobat document portable-document-format ebook print file-format extension file",
+  "trending-up": "trend up growth increase rise chart profit rising trending"
+}
+const tiles = Object.entries(icons).map(([name,{tags}])=>{
+  const tile=document.createElement('button')
+  tile.className='tile'
+  tile.dataset.name=name
+  tile.dataset.tags=tags+' '+(aliases[name]??'')
+  const label=document.createElement('span')
+  label.textContent=name
+  tile.append(TablerMotion.createIcon(icons[name],{interactive:false}),label)
+  return tile
+})
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+let speed = 1
+
+async function play(tile,delay=0){
+  const svg=tile.querySelector('svg')
+  tile.classList.add('playing')
+  try {
+    await TablerMotion.playMotion(svg,icons[tile.dataset.name],{speed,delay})
+  } finally {
+    if(!svg.getAnimations({subtree:true}).length)tile.classList.remove('playing')
+  }
+}
+
+const examples = document.querySelector('.examples')
+const groups = [
+  ['Tworzenie', ['edit','Edytuj'], ['books','Biblioteka'], ['folder','Projekty']],
+  ['Studio', ['movie','Montaż'], ['video','Nagrywaj'], ['briefcase','Zestawy']],
+  ['Moduły', ['square-plus','Dodaj'], ['layout-grid','Układ'], ['stack-2','Warstwy']],
+  ['Powiadomienia', ['bell','Dzwonek'], ['message-dots','Wiadomości'], ['mail','Poczta']],
+  ['Ulubione', ['heart','Polub'], ['star','Wyróżnij'], ['sparkles','Ulepsz']],
+  ['Wysyłanie', ['send','Wyślij'], ['upload','Prześlij'], ['download','Pobierz']],
+  ['Nawigacja', ['home','Start'], ['map-pin','Lokalizacja'], ['compass','Kompas']],
+  ['Połączenie', ['wifi','Sieć'], ['battery-3','Bateria'], ['power','Zasilanie']],
+  ['Dostęp', ['lock','Kłódka'], ['key','Klucz'], ['fingerprint','Odcisk palca']],
+  ['Prywatność', ['eye','Podgląd'], ['shield-check','Ochrona'], ['scan','Skanuj']],
+  ['Sesja', ['door','Wejście'], ['logout','Wyloguj'], ['external-link','Otwórz']],
+  ['Zdjęcia', ['camera','Zdjęcie'], ['focus','Ostrość'], ['crosshair','Kadruj']],
+  ['Powiększenie', ['search','Szukaj'], ['zoom-in','Powiększ'], ['zoom-out','Pomniejsz']],
+  ['Ekran', ['maximize','Rozwiń'], ['minimize','Zwiń'], ['arrows-maximize','Pełny ekran']],
+  ['Obrót', ['rotate','W lewo'], ['rotate-clockwise','W prawo'], ['refresh','Odśwież']],
+  ['Kierunek', ['arrow-left','Wstecz'], ['arrow-right','Dalej'], ['target','Cel']],
+  ['Pion', ['arrow-up','W górę'], ['arrow-down','W dół'], ['menu','Menu']],
+  ['Strony', ['chevrons-left','Pierwsza'], ['chevrons-right','Ostatnia'], ['dots','Więcej']],
+  ['Przewijanie', ['chevrons-up','Początek'], ['chevrons-down','Koniec'], ['dots-vertical','Opcje']],
+  ['Działania', ['plus','Dodaj'], ['minus','Odejmij'], ['x','Zamknij']],
+  ['Status', ['check','Gotowe'], ['checks','Odczytane'], ['clipboard-check','Zatwierdź']],
+  ['Ustawienia', ['settings','Ustawienia'], ['adjustments-horizontal','Suwaki'], ['filter','Filtruj']],
+  ['Dane', ['chart-bar','Wykres'], ['heart-rate-monitor','Puls'], ['list-check','Zadania']],
+  ['Ładowanie', ['loader','Postęp'], ['loader-2','Wczytaj'], ['hourglass','Oczekiwanie']],
+  ['Czas', ['clock','Zegar'], ['stopwatch','Stoper'], ['alarm','Budzik']],
+  ['Terminy', ['calendar','Kalendarz'], ['calendar-check','Termin'], ['clock-hour-3','Godzina']],
+  ['Dokumenty', ['book','Czytaj'], ['file-text','Dokument'], ['history','Historia']],
+  ['Edycja', ['pencil','Pisz'], ['brush','Maluj'], ['eraser','Wymaż']],
+  ['Organizacja', ['scissors','Wytnij'], ['copy','Kopiuj'], ['trash','Usuń']],
+  ['Załączniki', ['paperclip','Załącz'], ['link','Połącz'], ['stack','Stos']],
+  ['Projekt', ['layers-intersect','Nałóż'], ['code','Kod'], ['terminal','Konsola']],
+  ['Odtwarzacz', ['player-play','Odtwórz'], ['player-pause','Pauza'], ['player-stop','Zatrzymaj']],
+  ['Utwory', ['player-track-prev','Poprzedni'], ['music','Muzyka'], ['player-track-next','Następny']],
+  ['Nagranie', ['player-skip-back','Cofnij'], ['microphone','Mikrofon'], ['player-skip-forward','Przewiń']],
+  ['Dźwięk', ['headphones','Słuchawki'], ['volume','Głośność'], ['vinyl','Winyl']],
+  ['Światło', ['sun','Dzień'], ['moon','Noc'], ['bulb','Żarówka']],
+  ['Burza', ['cloud-rain','Deszcz'], ['cloud-bolt','Burza'], ['umbrella','Parasol']],
+  ['Zima', ['cloud-snow','Śnieg'], ['snowflake','Śnieżynka'], ['wind','Wiatr']],
+  ['Żywioły', ['flame','Ogień'], ['droplet','Woda'], ['rainbow','Tęcza']],
+  ['Energia', ['bolt','Błyskawica'], ['plug','Wtyczka']],
+  ['W podróży', ['car','Samochód'], ['bike','Rower'], ['train','Pociąg']],
+  ['Wyprawy', ['plane','Samolot'], ['sailboat','Żaglówka'], ['rocket','Rakieta']],
+  ['Zakupy', ['shopping-cart','Koszyk'], ['gift','Prezent'], ['truck-delivery','Dostawa']],
+  ['Świętowanie', ['flag','Flaga'], ['balloon','Balon'], ['confetti','Konfetti']],
+  ['Profil', ['user','Użytkownik'], ['user-circle','Profil'], ['user-plus','Dodaj osobę']],
+  ['Zespół', ['users','Osoby'], ['users-group','Grupa'], ['heart-handshake','Wsparcie']],
+  ['Potwierdzenia', ['circle-check','Zatwierdź'], ['square-check','Zaznacz'], ['rosette-discount-check','Zweryfikuj']],
+  ['Ostrzeżenia', ['alert-circle','Uwaga'], ['alert-triangle','Ostrzeżenie'], ['exclamation-circle','Ważne']],
+  ['Symbole', ['circle','Okrąg'], ['circle-plus','Dodaj'], ['info-circle','Informacje']],
+  ['Rozwijanie', ['chevron-left','Wstecz'], ['chevron-down','Rozwiń'], ['chevron-right','Dalej']],
+  ['Przejścia', ['arrow-narrow-left','Cofnij'], ['menu-2','Menu'], ['arrow-narrow-right','Przejdź']],
+  ['Kontakt', ['phone','Zadzwoń'], ['device-mobile','Telefon'], ['brand-whatsapp','WhatsApp']],
+  ['Rozmowy', ['message','Wiadomość'], ['message-circle','Czat'], ['world','Świat']],
+  ['Społeczność', ['brand-facebook','Facebook'], ['brand-linkedin','LinkedIn'], ['brand-instagram','Instagram']],
+  ['Obrazy', ['photo','Fotografia'], ['palette','Paleta'], ['brand-youtube','YouTube']],
+  ['Planer', ['calendar-event','Wydarzenie'], ['calendar-week','Tydzień'], ['clipboard-text','Notatki']],
+  ['Zestawienia', ['list','Lista'], ['list-details','Szczegóły'], ['layout-dashboard','Pulpit']],
+  ['Pliki', ['file','Plik'], ['file-description','Opis'], ['file-type-pdf','PDF']],
+  ['System', ['database','Baza danych'], ['device-floppy','Zapisz'], ['shield','Tarcza']],
+  ['Wyniki', ['target-arrow','Trafienie'], ['trending-up','Wzrost'], ['sparkles-2','Blask']],
+  ['Finanse', ['building-store','Sklep'], ['credit-card','Karta'], ['building-bank','Bank']],
+  ['Miejsca', ['building','Budynek'], ['school','Szkoła'], ['tool','Narzędzia']]
+]
+const pairs = []
+const sources = new Map(tiles.map(tile => [tile.dataset.name,tile]))
+const grouped=new Set(groups.flatMap(([, ...items])=>items.map(([name])=>name)))
+const extra=tiles.filter(t=>!grouped.has(t.dataset.name)).map(t=>[t.dataset.name,t.dataset.name])
+for(let i=0;i<extra.length;i+=3) groups.push(['Inne',...extra.slice(i,i+3)])
+for (const [title,...items] of groups) {
+  if(!items.some(([name])=>sources.has(name)))continue
+  const section = document.createElement('section')
+  section.className = 'example'
+  section.innerHTML = '<div class="sidebar"><h2>'+title+'</h2></div>'
+  examples.append(section)
+  for (const [name,label] of items) {
+    const source = sources.get(name)
+    if(!source)continue
+    source.dataset.tags += ' '+label.toLowerCase()
+    const pair = [section.firstChild,section].map((container,index) => {
+      const button = document.createElement('button')
+      button.dataset.name = name
+      button.append(source.querySelector('svg').cloneNode(true))
+      if (index) {
+        button.className = 'sample'
+        button.setAttribute('aria-label',label+' · '+name)
+        button.title = name
+      } else button.append(label)
+      container.append(button)
+      return button
+    })
+    pairs.push(pair)
+  }
+}
+// Kolejność pobrań z zestawienia z 21 grudnia 2026.
+const ranking = `
+  user x circle-check map-pin search check settings home mail plus
+  users trash chevron-down star info-circle chevron-right phone eye alert-triangle heart
+  edit world menu-2 users-group player-play arrow-narrow-right lock brand-instagram download shield-check
+  bolt calendar-event refresh calendar-week bell pencil clock brand-whatsapp user-circle brand-facebook
+  bulb briefcase chevron-left copy file-description sparkles-2 book layout-dashboard sparkles shopping-cart
+  external-link brand-linkedin rosette-discount-check send link credit-card message heart-handshake calendar palette
+  school alert-circle dots-vertical device-mobile database folder exclamation-circle adjustments-horizontal brand-youtube device-floppy
+  filter list dots photo message-circle building-store flame logout list-check clipboard-text
+  circle-plus sun list-details square-check user-plus target-arrow circle arrow-narrow-left shield building-bank
+  tool building file car moon chart-bar file-type-pdf trending-up arrow-right file-text
+`.trim().split(/\s+/).map(name=>sources.get(name)).filter(Boolean)
+ranking.forEach((tile,i)=>tile.dataset.rank=i+1)
+
+const grid = document.querySelector('.grid')
+const search = document.querySelector('input')
+const views = document.querySelectorAll('.views button')
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l').replaceAll('-',' ')
+let currentTiles = tiles
+function filterTiles() {
+  const query = normalize(search.value.trim())
+  for(const tile of tiles) {
+    const terms = normalize(tile.dataset.name+' '+tile.dataset.tags)
+    tile.hidden = !(' '+terms).includes(' '+query)
+  }
+  for(const [small,large] of pairs) small.hidden = large.hidden = sources.get(small.dataset.name).hidden
+  for(const section of examples.children) section.hidden = !section.querySelector('.sample:not([hidden])')
+  const empty = currentTiles.every(tile=>tile.hidden)
+  document.querySelector('[role=status]').hidden = !empty
+  document.querySelector('.play').disabled = empty
+}
+function setView(view) {
+  const menu = view==='menu'
+  const ranked = view==='top'
+  currentTiles = ranked ? ranking : tiles
+  grid.replaceChildren(...currentTiles)
+  grid.classList.toggle('ranked',ranked)
+  examples.hidden = !menu
+  grid.hidden = menu
+  views.forEach(button=>button.setAttribute('aria-pressed',button.value===view))
+  document.querySelector('.intro p').textContent = {
+    top:'100 najczęściej pobieranych ikon. Najedź na ikonę lub jej dotknij.',
+    menu:'Najedź na pozycję menu lub ikonę, aby porównać ruch w dwóch rozmiarach.',
+    all:'Najedź na ikonę lub jej dotknij, aby zobaczyć animację.'
+  }[view]
+  filterTiles()
+}
+views.forEach(button=>button.onclick=()=>setView(button.value))
+search.oninput=filterTiles
+setView(ranking.length?'top':'all')
+
+function bind(group) {
+  function replay() { group.forEach(tile => play(tile)) }
+  for (const tile of group) {
+    tile.onpointerenter = event => {
+      if(event.pointerType === 'mouse' && !reduce.matches) replay()
+    }
+    tile.onfocus = () => {
+      if(tile.matches(':focus-visible') && !reduce.matches) replay()
+    }
+    tile.onclick = replay
+  }
+}
+pairs.forEach(bind)
+tiles.forEach(tile => bind([tile]))
+document.querySelector('.play').onclick = () => {
+  if (!examples.hidden) pairs.filter(([small])=>!small.hidden).forEach((pair,i) => pair.forEach(tile => play(tile,(i%9)*50)))
+  else currentTiles.filter(tile => !tile.hidden).forEach((tile,i) => play(tile,(i % 12)*45))
+}
+const speeds = document.querySelectorAll('.speed button')
+for(const button of speeds) button.onclick = () => {
+  speed = Number(button.value)
+  speeds.forEach(item => item.setAttribute('aria-pressed',item === button))
+  document.querySelectorAll('.tile > svg, .example button > svg').forEach(svg => {
+    svg.getAnimations({subtree:true}).forEach(animation => animation.updatePlaybackRate(speed))
+  })
+}
+document.querySelector('.theme').onclick = event => {
+  event.currentTarget.setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'))
+}
+</script>
+</html>

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { Hono } from 'hono';
 import { css, Style } from 'hono/css';
 import type { Child } from 'hono/jsx';
-import { IconAccessible, IconAccessibleFilled } from './src/tabler-icons-hono';
+import { IconAlarm, IconAccessible, IconAccessibleFilled } from './src/tabler-icons-hono';
 
 // Server rendering: Hono turns the element into an HTML string.
 const render = (element: Child) => {
@@ -13,6 +13,19 @@ const render = (element: Child) => {
 };
 
 describe('Hono Icon component, rendered to a string', () => {
+  it('renders opt-in motion metadata without inline scripts', () => {
+    const { html } = render(
+      <IconAlarm motion={{ trigger: 'click', preset: 'spin', speed: 0.5 }} />,
+    );
+    expect(html).toContain('data-tabler-icon="alarm"');
+    expect(html).toContain('data-animate="click"');
+    expect(html).toContain('data-motion-preset="spin"');
+    expect(html).toContain('data-motion-speed="0.5"');
+    expect(html).not.toContain('<script');
+    expect(render(<IconAlarm />).html).not.toContain('data-animate');
+    expect(render(<IconAlarm animate="legacy" />).html).toContain('animate="legacy"');
+  });
+
   it('should render icon component', () => {
     const { container } = render(<IconAccessible />);
     expect(container.getElementsByTagName('svg').length).toBeGreaterThan(0);

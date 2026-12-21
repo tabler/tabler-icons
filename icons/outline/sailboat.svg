@@ -3,6 +3,16 @@ tags: [boat, sail, sailing, yacht, ship, sea, ocean, sailboat]
 category: Vehicles
 version: "1.14"
 unicode: "ec83"
+animation:
+  tracks:
+    - target: [1, 2, 3]
+      origin: [12, 18]
+      rotate: [0, 6, -5, 2, 0]
+    - target: 0
+      preset: nudge
+      x: -0.85
+      y: 0.35
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

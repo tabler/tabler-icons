@@ -3,6 +3,16 @@ tags: [favorite, rating, rate, review, bookmark, like, featured, favourite, star
 category: System
 version: "1.0"
 unicode: "eb2e"
+animation:
+  tracks:
+    - target: 0
+      rotate: [0, -11, 5, -2, 0]
+      scale: [1, 0.9, 1.045, 1, 1]
+    - target: 0
+      fill: ["transparent", "currentColor", "transparent"]
+      fillOpacity: [0, 0.3, 0]
+      duration: 610
+      easing: ease-in-out
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

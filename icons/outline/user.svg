@@ -3,6 +3,17 @@ tags: [person, account, profile, avatar, member, people, human, login, identity,
 category: System
 version: "1.0"
 unicode: "eb4d"
+animation:
+  tracks:
+    - target: 0
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -0.5
+      duration: 480
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

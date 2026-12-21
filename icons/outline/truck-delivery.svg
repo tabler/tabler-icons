@@ -3,6 +3,31 @@ tags: [delivery, shipping, truck, lorry, shipment, order, courier, dispatch]
 category: E-commerce
 version: "1.11"
 unicode: "ec4b"
+animation:
+  tracks:
+    - x: [0, -0.35, 1.6, 0.7, 0]
+    - target: 2
+      origin: [7, 17]
+      preset: swing
+      angle: -2.5
+      delay: 45
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -1
+      duration: 360
+      delay: 75
+    - target: 0
+      preset: nudge
+      x: 0
+      y: -0.8
+      duration: 340
+      delay: 205
+    - target: 3
+      preset: nudge
+      x: -0.6
+      y: 0
+      delay: 40
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

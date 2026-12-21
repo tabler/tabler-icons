@@ -1,6 +1,7 @@
+import type { MotionBinding } from './icons/motion/bridge';
 import { JSX } from 'solid-js/jsx-runtime';
 import defaultAttributes from './defaultAttributes';
-import { splitProps } from 'solid-js';
+import { splitProps, createEffect, onCleanup, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import { IconNode, IconProps } from './types';
 
@@ -9,6 +10,7 @@ const createSolidComponent = (
   iconName: string,
   iconNamePascal: string,
   iconNode: IconNode,
+  binding?: MotionBinding,
 ) => {
   const Component = (props: IconProps): JSX.Element => {
     const [localProps, rest] = splitProps(props, [
@@ -18,6 +20,7 @@ const createSolidComponent = (
       'strokeWidth',
       'title',
       'children',
+      'motion',
       'class',
     ]);
     const attributes = defaultAttributes[type];
@@ -26,6 +29,13 @@ const createSolidComponent = (
     // update when a signal passed as `stroke` changes.
     const strokeValue = () => localProps.stroke ?? localProps.strokeWidth;
 
+    const paths = () => iconNode.map(([tag, attrs]) => <Dynamic component={tag} {...attrs} />);
+    const attach = (group: SVGGElement) => {
+      createEffect(() => {
+        if (binding && localProps.motion) binding.mount(group, localProps.motion);
+      });
+      onCleanup(() => binding?.release(group));
+    };
     return (
       <svg
         {...attributes}
@@ -46,9 +56,9 @@ const createSolidComponent = (
             })}
       >
         {localProps.title != null && <title>{localProps.title}</title>}
-        {iconNode.map(([tag, attrs]) => (
-          <Dynamic component={tag} {...attrs} />
-        ))}
+        <Show when={binding && localProps.motion} fallback={paths()}>
+          <g ref={attach}>{paths()}</g>
+        </Show>
         {localProps.children}
       </svg>
     );

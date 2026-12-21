@@ -3,6 +3,19 @@ tags: [song, audio, sound, note, melody, track, mp3, playlist, player, tune, med
 category: Media
 version: "1.0"
 unicode: "eafc"
+animation:
+  tracks:
+    - y: [0, -1, 0, -1, 0]
+      rotate: [0, -8, 0, 7, 0]
+    - target: 0
+      origin: [6, 17]
+      scale: [1, 1.18, 1.117, 0.982, 1]
+      duration: 390
+    - target: 1
+      origin: [16, 17]
+      scale: [1, 1.18, 1.117, 0.982, 1]
+      duration: 390
+      delay: 245
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

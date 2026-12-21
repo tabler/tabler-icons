@@ -1,3 +1,4 @@
+import { motionAttributes } from './icons/motion/attributes';
 import {
   createComponent,
   render as renderTemplate,
@@ -40,6 +41,7 @@ const createTablerIcon = (
         strokeWidth,
         title,
         class: className,
+        motion,
         ...rest
       } = props ?? {};
 
@@ -60,6 +62,7 @@ const createTablerIcon = (
         width: size,
         height: size,
         class: `tabler-icon tabler-icon-${name}${className ? ` ${className}` : ''}`,
+        ...motionAttributes(name, motion),
         ...rest,
       };
 

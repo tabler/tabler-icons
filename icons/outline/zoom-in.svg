@@ -3,6 +3,15 @@ tags: [zoom-in, magnify, enlarge, plus, magnifier, magnifying-glass, scale, zoom
 category: Map
 version: "1.0"
 unicode: "eb56"
+animation:
+  tracks:
+    - origin: [10, 10]
+      scale: [1, 1.15, 1.0975, 0.985, 1]
+      duration: 570
+    - target: [1, 2]
+      origin: [10, 10]
+      rotate: [0, 48, 93, 89, 90]
+      delay: 50
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,21 @@ tags: [file, document, page, paper, doc, sheet, blank, new-file, draft]
 category: Document
 version: "1.0"
 unicode: "eaa4"
+animation:
+  elements:
+    detail: "M9 13h6m-6 4h4"
+  tracks:
+    - target: 0
+      origin: [16.5, 5.5]
+      scale: [1, 0.65, 1.08, 0.97, 1]
+    - target: detail
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: detail
+      preset: nudge
+      x: 0
+      y: -1
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

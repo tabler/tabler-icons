@@ -1,12 +1,26 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { IconAccessible, IconAccessibleFilled } from './src/tabler-icons-astro';
+import { IconAlarm, IconAccessible, IconAccessibleFilled } from './src/tabler-icons-astro';
 
 describe('Astro Icon component', () => {
   let container: Awaited<ReturnType<typeof AstroContainer.create>>;
 
   beforeAll(async () => {
     container = await AstroContainer.create();
+  });
+
+  it('renders opt-in motion metadata without inline scripts', async () => {
+    const props = { motion: { trigger: 'click', preset: 'spin', speed: 0.5 } };
+    const html = await container.renderToString(IconAlarm as any, { props });
+    expect(html).toContain('data-tabler-icon="alarm"');
+    expect(html).toContain('data-animate="click"');
+    expect(html).toContain('data-motion-preset="spin"');
+    expect(html).toContain('data-motion-speed="0.5"');
+    expect(html).not.toContain('<script');
+    expect(await container.renderToString(IconAlarm as any)).not.toContain('data-animate');
+    expect(
+      await container.renderToString(IconAlarm as any, { props: { animate: 'legacy' } }),
+    ).toContain('animate="legacy"');
   });
 
   const openingTag = (html: string) => html.slice(0, html.indexOf('>') + 1);

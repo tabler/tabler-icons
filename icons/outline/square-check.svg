@@ -3,6 +3,13 @@ tags: [checkbox, checked, check, done, task, selected, tick, square]
 category: Shapes
 version: "1.0"
 unicode: "eb28"
+animation:
+  tracks:
+    - target: 0
+      scale: [1, 0.94, 1.04, 0.99, 1]
+    - target: 1
+      preset: draw
+      delay: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

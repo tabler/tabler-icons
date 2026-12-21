@@ -3,6 +3,16 @@ tags: [bullseye, aim, goal, objective, archery, hit, success, dart, target, arro
 category: Sport
 version: "1.102"
 unicode: "f51a"
+animation:
+  tracks:
+    - target: [3, 4]
+      x: [0, 1.8, -0.35, 0.2, 0]
+      y: [0, -1.8, 0.35, -0.2, 0]
+    - target: [0, 1, 2]
+      scale: [1, 1.085, 1.05525, 0.9915, 1]
+      duration: 340
+      delay: 255
+      stagger: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

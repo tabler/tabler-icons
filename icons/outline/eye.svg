@@ -3,6 +3,15 @@ tags: [eye, view, visibility, show, see, preview, visible, watch, vision, passwo
 category: System
 version: "1.0"
 unicode: "ea9a"
+animation:
+  tracks:
+    - target: 0
+      x: [0, -2.2, 2.2, 0.1, 0]
+      duration: 470
+    - scaleY: [1, 0.08, 1]
+      duration: 205
+      easing: ease-in-out
+      delay: 440
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

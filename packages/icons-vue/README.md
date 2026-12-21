@@ -77,6 +77,34 @@ export default {
 </script>
 ```
 
+### Animation
+
+Use the usual imports. Motion is opt-in for supported outline icons.
+Icons without a motion definition remain static.
+
+```vue
+<script setup>
+import { IconBell, IconHeart, IconRefresh } from '@tabler/icons-vue';
+</script>
+
+<template>
+  <IconBell motion />
+  <IconHeart motion="click" />
+  <IconRefresh :motion="{ trigger: 'loop', speed: 0.8 }" />
+</template>
+```
+
+Pass `true` or `'hover'` for mouse entry and focus, `'click'` for click or tap,
+or `'loop'` to repeat on mount. Events are handled on the SVG itself.
+An options object accepts `trigger` (defaults to `'hover'`), a positive `speed`
+multiplier, `delay` in milliseconds and an optional `preset` such as `'pulse'`,
+`'shake'` or `'draw'`. Omit the preset to use the icon's own animation.
+
+The SVG renders immediately. After mounting with motion enabled, the browser
+loads the animation through a dynamic import. Enable code splitting to keep
+this code out of the initial bundle. Reduced motion disables hover and loops
+and replaces click animations with a short opacity change.
+
 ### Props
 
 | Name | Type | Default | Description |
@@ -84,6 +112,7 @@ export default {
 | `size` | _number | string_ | 24 | Width and height of the icon |
 | `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
 | `stroke` | _number | string_ | 2 | Stroke width, outline icons only |
+| `motion` | `IconAnimation` | false | Enable motion or configure playback |
 | `title` | _string_ | – | Adds a `<title>` element for accessibility |
 
 Any other attribute, such as `class` or `style`, is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.

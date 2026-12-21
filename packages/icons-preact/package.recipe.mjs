@@ -3,9 +3,15 @@
  * (.build/package-recipe.mjs) needs to know about this framework package.
  */
 
-const componentTemplate = ({ type, name, namePascal, children }) => `\
-import createPreactComponent from '../createPreactComponent';
-export default /* @__PURE__ */ createPreactComponent('${type}', '${name}', '${namePascal}', ${JSON.stringify(children)});`;
+import { generateMotion } from '../../.build/motion/generate.mjs';
+let motion;
+const componentTemplate = ({ type, name, namePascal, children }) => {
+  motion ??= generateMotion('icons-preact');
+  const { imports, argument } = motion(name);
+  return `\
+${imports}import createPreactComponent from '../createPreactComponent';
+export default /* @__PURE__ */ createPreactComponent('${type}', '${name}', '${namePascal}', ${JSON.stringify(children)}${argument});`;
+};
 
 /** @type {import('../../.build/package-recipe.mjs').PackageDescriptor} */
 export default {

@@ -3,6 +3,26 @@ tags: [expand, fullscreen, enlarge, resize, zoom, pointer, navigation, direction
 category: Arrows
 version: "1.0"
 unicode: "ea28"
+animation:
+  tracks:
+    - target: [0, 1]
+      preset: nudge
+      x: 2
+      y: -2
+      delay: 45
+    - target: [2, 3]
+      preset: nudge
+      x: -2
+      y: 2
+      delay: 45
+    - target: [4, 5]
+      preset: nudge
+      x: 2
+      y: 2
+    - target: [6, 7]
+      preset: nudge
+      x: -2
+      y: -2
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

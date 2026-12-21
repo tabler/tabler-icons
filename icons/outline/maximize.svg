@@ -3,6 +3,26 @@ tags: [fullscreen, expand, enlarge, resize, full-screen, corners, zoom-in, windo
 category: Media
 version: "1.0"
 unicode: "eaea"
+animation:
+  tracks:
+    - target: 0
+      preset: nudge
+      x: -2
+      y: -2
+    - target: 1
+      preset: nudge
+      x: -2
+      y: 2
+      delay: 45
+    - target: 2
+      preset: nudge
+      x: 2
+      y: -2
+      delay: 45
+    - target: 3
+      preset: nudge
+      x: 2
+      y: 2
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

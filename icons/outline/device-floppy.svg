@@ -3,6 +3,15 @@ tags: [floppy, floppy-disk, save, disk, diskette, storage, file, retro, device]
 category: Devices
 version: "1.2"
 unicode: "eb62"
+animation:
+  tracks:
+    - target: 2
+      origin: [12, 4]
+      scaleY: [1, 0.45, 1.1, 0.96, 1]
+    - target: 1
+      origin: [12, 14]
+      scale: [1, 0.65, 1.13, 0.97, 1]
+      delay: 70
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

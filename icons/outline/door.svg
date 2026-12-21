@@ -3,6 +3,18 @@ category: Buildings
 tags: [door, entrance, entry, room, home, house, doorway, access]
 version: "1.43"
 unicode: "ef4e"
+animation:
+  elements:
+    panel: "M6 3l12 0v18H6Z"
+  tracks:
+    - target: panel
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: ["panel", 0]
+      origin: [6, 12]
+      scaleX: [1, 0.39, 0.47, 1.02, 1]
+      skewY: [0, 9, 7, 0, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

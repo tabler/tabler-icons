@@ -3,6 +3,13 @@ tags: [rotate, rotation, refresh, reload, spin, redo, counterclockwise, arrow]
 category: Arrows
 version: "1.0"
 unicode: "eb16"
+animation:
+  tracks:
+    - target: 0
+      preset: spin
+      angle: -360
+    - scale: [1, 0.96, 0.96, 0.96, 1]
+      duration: 710
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

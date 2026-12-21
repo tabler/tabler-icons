@@ -3,6 +3,14 @@ tags: [notification, alert, reminder, notify, alarm, notifications, ring, inbox,
 category: System
 version: "1.0"
 unicode: "ea35"
+animation:
+  tracks:
+    - origin: [12, 4]
+      rotate: [0, -14, 10, -4, 0]
+    - target: 1
+      origin: [12, 16]
+      rotate: [0, 22, -16, 5, 0]
+      delay: 62
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

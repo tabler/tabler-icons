@@ -3,6 +3,20 @@ tags: [vinyl, record, lp, music, disc, turntable, dj, album]
 category: Devices
 version: "1.53"
 unicode: "f00d"
+animation:
+  elements:
+    shine: "M6 12a6 6 0 0 1 4 -5.66"
+  tracks:
+    - target: 3
+      origin: [20, 4]
+      preset: swing
+      angle: 16
+    - target: shine
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: shine
+      preset: spin
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,17 @@ tags: [snow, snowy, snowfall, winter, blizzard, weather, forecast, cloud]
 category: Weather
 version: "1.0"
 unicode: "ea73"
+animation:
+  parts: [0, "M11 15v.01m0 3v.01m0 3v.01", "M15 17v.01m0 3v.01"]
+  tracks:
+    - target: [1, 2]
+      x: [0, 1, -0.7, 0]
+      y: [0, 2.6, -2, 0]
+      opacity: [1, 0, 0, 1]
+      duration: 620
+      easing: ease-in-out
+      times: [0, 0.4, 0.45, 1]
+      stagger: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

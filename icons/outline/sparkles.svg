@@ -3,6 +3,20 @@ category: System
 tags: [stars, shine, glitter, magic, ai, new, clean, sparkles]
 version: "2.1"
 unicode: "f6d7"
+animation:
+  parts: ["M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2", "M16 6a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2", "M9 18a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"]
+  tracks:
+    - target: 0
+      origin: [18, 18]
+      delay: 145
+      preset: twinkle
+    - target: 1
+      origin: [18, 6]
+      delay: 70
+      preset: twinkle
+    - target: 2
+      origin: [9, 12]
+      preset: twinkle
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

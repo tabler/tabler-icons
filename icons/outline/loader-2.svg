@@ -3,6 +3,15 @@ tags: [loading, loader, spinner, progress, wait, busy, pending, buffering, proce
 category: System
 version: "1.72"
 unicode: "f226"
+animation:
+  tracks:
+    - target: 0
+      preset: spin
+      angle: -360
+    - target: 0
+      strokeDasharray: ["44 48", "18 48", "44 48"]
+      duration: 710
+      easing: ease-in-out
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

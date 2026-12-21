@@ -3,6 +3,13 @@ tags: [film, video, cinema, movies, clapperboard, filmstrip, theater, media, mov
 category: Media
 version: "1.0"
 unicode: "eafa"
+animation:
+  parts: [0, 1, 2, {"d": "M4 -4h16M4 0h4m8 0h4M4 4h16M4 8h4m8 0h4M4 12h16M4 16h4m8 0h4M4 20h16", "clip": [0, 4, 24, 16]}]
+  tracks:
+    - target: 3
+      y: [0, -0.4, 8, 8]
+      duration: 660
+      easing: ease-in-out
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

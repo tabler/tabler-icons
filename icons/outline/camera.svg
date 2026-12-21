@@ -3,6 +3,17 @@ tags: [camera, photo, photography, picture, video, lens, image, snapshot]
 category: Media
 version: "1.0"
 unicode: "ea54"
+animation:
+  elements:
+    flash: "M17 6v-4m-2 2h4"
+  tracks:
+    - target: 1
+      origin: [12, 13]
+      scale: [1, 1.12, 0.24, 1.05, 1]
+    - target: flash
+      opacity: [0, 0, 1, 0, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

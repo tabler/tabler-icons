@@ -186,6 +186,25 @@ The API is identical, so only the package name changes:
 
 Internally this package uses `$props()` instead of `export let` and `$derived` for computed values, which makes it a better fit for Svelte 5's fine-grained reactivity.
 
+## Animation
+
+```svelte
+<script lang="ts">
+  import { IconBell, IconHeart } from '@tabler/icons-svelte-runes';
+</script>
+
+<IconBell motion />
+<IconHeart motion={{ trigger: 'click', preset: 'pulse' }} />
+```
+
+Set `motion` to true or `hover` for mouse entry and focus, `click` for
+click or tap, or `loop` to repeat. The options object accepts `trigger`,
+a positive `speed` multiplier, `delay` in milliseconds and an optional `preset`
+such as `spin`, `draw` or `pulse`. Omit the preset to use the icon's own motion.
+
+Icons without a motion definition remain static. With reduced motion enabled,
+hover and loops stay off and clicks use a brief opacity change.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons-svelte-runes/README.md).

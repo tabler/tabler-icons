@@ -3,6 +3,17 @@ tags: [alarm-clock, clock, time, wake-up, reminder, timer, ring, morning, alarm]
 category: System
 version: "1.1"
 unicode: "ea04"
+animation:
+  tracks:
+    - origin: [12, 13]
+      rotate: [0, -5, 5, -4, 4, -2, 2, 0]
+      duration: 590
+      easing: ease-in-out
+    - target: [2, 3]
+      y: [0, -1, 0, -1, 0, -0.6, 0]
+      duration: 530
+      easing: ease-in-out
+      stagger: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

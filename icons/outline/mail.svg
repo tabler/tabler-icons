@@ -3,6 +3,23 @@ tags: [mail, email, envelope, message, inbox, letter, e-mail, contact]
 category: Communication
 version: "1.0"
 unicode: "eae5"
+animation:
+  elements:
+    letter: "M7 11h10m-9 3h7"
+  tracks:
+    - target: 1
+      origin: [12, 7]
+      scaleY: [1, -0.74, -0.6, 1.07, 1]
+    - target: letter
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 30
+    - target: letter
+      preset: nudge
+      x: 0
+      y: -2
+      delay: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

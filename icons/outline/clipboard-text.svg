@@ -3,6 +3,15 @@ tags: [text, notes, document, report, content, lines, clipboard, paste, task]
 category: Document
 version: "1.60"
 unicode: "f089"
+animation:
+  tracks:
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -1
+    - target: [2, 3]
+      preset: draw
+      stagger: 100
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

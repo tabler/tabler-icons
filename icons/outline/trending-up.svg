@@ -3,6 +3,16 @@ tags: [trend, up, growth, increase, rise, chart, profit, rising, trending]
 category: Arrows
 version: "1.0"
 unicode: "eb43"
+animation:
+  tracks:
+    - target: 0
+      preset: draw
+      duration: 610
+    - target: 1
+      origin: [21, 7]
+      x: [0, -2, -1, 0.4, 0]
+      y: [0, 2, 1, -0.4, 0]
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,26 @@ tags: [power, energy, charge, level, phone, mobile, high, battery]
 category: Devices
 version: "1.0"
 unicode: "ea31"
+animation:
+  tracks:
+    - target: 1
+      scaleY: [1, 0.4, 0.4, 1.1, 1]
+      opacity: [1, 0.15, 0.15, 1, 1]
+      duration: 720
+      easing: ease-in-out
+      times: [0, 0.15, 0.22, 0.36, 1]
+    - target: 2
+      scaleY: [1, 0.4, 0.4, 1.1, 1]
+      opacity: [1, 0.15, 0.15, 1, 1]
+      duration: 720
+      easing: ease-in-out
+      times: [0, 0.15, 0.42000000000000004, 0.56, 1]
+    - target: 3
+      scaleY: [1, 0.4, 0.4, 1.1, 1]
+      opacity: [1, 0.15, 0.15, 1, 1]
+      duration: 720
+      easing: ease-in-out
+      times: [0, 0.15, 0.62, 0.76, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

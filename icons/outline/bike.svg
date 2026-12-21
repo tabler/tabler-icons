@@ -3,6 +3,17 @@ tags: [bicycle, cycling, cycle, ride, transport, vehicle, bike-lane, mountain-bi
 category: Vehicles
 version: "1.0"
 unicode: "ea36"
+animation:
+  tracks:
+    - x: [0, -0.8, 0.85, 0.45, 0]
+    - target: 2
+      origin: [12, 15]
+      preset: swing
+      angle: 5
+    - target: 3
+      origin: [15, 5]
+      y: [0, -0.85, 0.25, -0.55, 0]
+      delay: 30
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

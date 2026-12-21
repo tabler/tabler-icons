@@ -3,6 +3,18 @@ tags: [security, protection, protect, guard, safety, secure, defense, antivirus,
 category: System
 version: "1.0"
 unicode: "eb24"
+animation:
+  elements:
+    detail: "M12 7l5 2q-1 5 -5 8q-4 -3 -5 -8Z"
+  tracks:
+    - target: 0
+      scale: [1, 0.94, 1.06, 0.98, 1]
+    - target: detail
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: detail
+      scale: [0.25, 0.78, 0.78, 0.9, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

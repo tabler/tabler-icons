@@ -3,6 +3,22 @@ tags: [night, dark-mode, dark, theme, crescent, sleep, lunar, evening, moon]
 category: Weather
 version: "1.0"
 unicode: "eaf8"
+animation:
+  elements:
+    star: "M16 4v6m-3 -3h6"
+  tracks:
+    - target: 0
+      preset: swing
+      angle: -17
+    - target: star
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 45
+    - target: star
+      origin: [16, 7]
+      scale: [0.3, 1.15, 0.85, 1, 0.3]
+      delay: 45
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

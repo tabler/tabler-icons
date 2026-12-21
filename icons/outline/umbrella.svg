@@ -3,6 +3,15 @@ category: Weather
 tags: [umbrella, rain, weather, protection, insurance, parasol, shelter, rainy]
 version: "1.7"
 unicode: "ebf1"
+animation:
+  tracks:
+    - target: 0
+      scaleX: [1, 0.48, 1.07, 0.97, 1]
+      scaleY: [1, 0.84, 1.03, 1, 1]
+    - preset: nudge
+      x: 0
+      y: -1
+      delay: 150
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,15 @@ tags: [check, done, completed, approved, tick, todo, task-done, checklist, clipb
 category: Document
 version: "1.0"
 unicode: "ea6c"
+animation:
+  tracks:
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -1
+    - target: 2
+      preset: draw
+      delay: 95
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

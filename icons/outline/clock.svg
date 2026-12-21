@@ -3,6 +3,15 @@ tags: [time, watch, hour, schedule, timer, clock-face, history, pending, wall-cl
 category: System
 version: "1.0"
 unicode: "ea70"
+animation:
+  parts: [0, "M12 7v5", "M12 12l3 3"]
+  tracks:
+    - target: 1
+      preset: spin
+    - target: 2
+      preset: swing
+      angle: 16
+      delay: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,16 @@ tags: [power-button, power-off, on-off, shutdown, turn-off, turn-on, switch, sta
 category: Devices
 version: "1.0"
 unicode: "eb0d"
+animation:
+  tracks:
+    - target: 1
+      preset: nudge
+      x: 0
+      y: 1.8
+    - target: 0
+      preset: draw
+      duration: 560
+      delay: 100
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"
