@@ -82,6 +82,38 @@ jobs:
         run: pnpm run --silent generate-icons-comment > ./comment-icons.md || true
         continue-on-error: true
 
+      - name: Render motion previews
+        id: motion
+        if: steps.validate.outcome == 'success'
+        continue-on-error: true
+        run: pnpm run motion:report
+
+      - name: Upload motion previews
+        id: motion-artifact
+        if: hashFiles('motion-report/report.md') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: motion-preview
+          path: |
+            motion-report/*.gif
+            motion-report/report.md
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Append motion results to validation comment
+        if: steps.motion.outcome == 'failure' || steps.motion-artifact.outputs.artifact-url != ''
+        env:
+          REPORT_URL: ${{ steps.motion-artifact.outputs.artifact-url }}
+        run: |
+          echo >> comment-markup.md
+          if [ -n "$REPORT_URL" ]; then
+            head -n 3 motion-report/report.md >> comment-markup.md
+            echo >> comment-markup.md
+            echo "[Download GIF previews and full report]($REPORT_URL) (expires in 14 days)" >> comment-markup.md
+          else
+            echo "Motion preview failed. See the Validate PR logs." >> comment-markup.md
+          fi
+
       - name: Upload validation results
         uses: actions/upload-artifact@v7
         with:
