@@ -3,6 +3,16 @@ tags: [read, reading, library, education, study, literature, novel, ebook, book]
 category: Document
 version: "1.0"
 unicode: "ea39"
+animation:
+  elements:
+    page: "M12 6q4 -3 9 0v13q-4 -3 -9 0Z"
+  tracks:
+    - target: page
+      scaleX: [1, 0.55, -0.35, -0.94, -1]
+    - target: page
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

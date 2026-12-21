@@ -3,6 +3,25 @@ tags: [color, colour, palette-colors, paint, art, painter, theme, swatch, palett
 category: Design
 version: "1.1"
 unicode: "eb01"
+animation:
+  tracks:
+    - target: 0
+      preset: swing
+      angle: -5
+    - target: 1
+      origin: [8.5, 10.5]
+      scale: [1, 1.42, 1.273, 0.958, 1]
+      duration: 435
+    - target: 2
+      origin: [12.5, 7.5]
+      scale: [1, 1.42, 1.273, 0.958, 1]
+      duration: 435
+      delay: 95
+    - target: 3
+      origin: [16.5, 10.5]
+      scale: [1, 1.42, 1.273, 0.958, 1]
+      duration: 435
+      delay: 190
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

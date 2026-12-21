@@ -3,6 +3,17 @@ tags: [lock, padlock, locked, security, secure, password, private, protected]
 category: System
 version: "1.0"
 unicode: "eae2"
+animation:
+  tracks:
+    - target: 2
+      origin: [16, 11]
+      rotate: [0, 25, 22, -2, 0]
+    - target: 1
+      preset: nudge
+      x: 0
+      y: 0.75
+      duration: 330
+      delay: 275
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

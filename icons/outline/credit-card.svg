@@ -3,6 +3,18 @@ tags: [credit-card, card, payment, pay, debit-card, bank-card, checkout, purchas
 category: E-commerce
 version: "1.0"
 unicode: "ea84"
+animation:
+  tracks:
+    - preset: swing
+      angle: -6
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -1.35
+    - target: [2, 3]
+      preset: flash
+      delay: 65
+      stagger: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

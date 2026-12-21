@@ -3,6 +3,18 @@ category: Design
 tags: [bulb, lightbulb, light, idea, lamp, tip, hint, creativity, innovation]
 version: "1.0"
 unicode: "ea51"
+animation:
+  tracks:
+    - target: 0
+      scale: [1, 0.72, 1.14, 0.96, 1]
+    - target: 0
+      preset: flash
+    - target: 1
+      fill: ["transparent", "currentColor", "transparent"]
+      fillOpacity: [0, 0.36, 0]
+      duration: 520
+      easing: ease-in-out
+      delay: 90
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

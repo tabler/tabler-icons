@@ -3,6 +3,18 @@ tags: [warning, caution, danger, error, hazard, exclamation, attention, risk, no
 category: System
 version: "1.0"
 unicode: "ea06"
+animation:
+  tracks:
+    - target: 0
+      y: [0, -1.4, 1, -0.4, 0]
+    - target: 2
+      origin: [12, 16]
+      scale: [1, 0.8, 1.7, 0.9, 1]
+      delay: 55
+    - target: 1
+      origin: [12, 19]
+      preset: swing
+      angle: -4
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

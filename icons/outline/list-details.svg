@@ -3,6 +3,24 @@ tags: [list, details, list-view, items, rows, thumbnails, menu]
 category: Text
 version: "1.42"
 unicode: "ef40"
+animation:
+  tracks:
+    - target: 4
+      origin: [6, 7]
+      preset: swing
+      angle: 10
+    - target: [0, 1]
+      preset: draw
+      stagger: 65
+    - target: 5
+      origin: [6, 17]
+      preset: swing
+      angle: 10
+      delay: 95
+    - target: [2, 3]
+      preset: draw
+      delay: 95
+      stagger: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

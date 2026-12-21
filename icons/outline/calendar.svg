@@ -3,6 +3,22 @@ tags: [calendar, date, schedule, event, day, month, planner, agenda, appointment
 category: System
 version: "1.0"
 unicode: "ea53"
+animation:
+  elements:
+    detail: "M5 11h14v6l-3 3H5Z"
+  tracks:
+    - target: detail
+      origin: [12, 11]
+      scaleY: [0, 0.9, 0.6, 0.1, 0]
+    - target: detail
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: [1, 2]
+      preset: nudge
+      x: 0
+      y: -0.8
+      stagger: 50
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

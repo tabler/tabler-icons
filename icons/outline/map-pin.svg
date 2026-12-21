@@ -3,6 +3,22 @@ tags: [pin, marker, location, place, gps, map, point, poi, destination]
 category: Map
 version: "1.0"
 unicode: "eae8"
+animation:
+  elements:
+    ripple:
+      d: "M6 21a6 1.5 0 1 0 12 0a6 1.5 0 1 0 -12 0"
+      width: 1.2
+  tracks:
+    - origin: [12, 21]
+      scaleY: [1, 0.91, 1, 0.94, 1]
+      y: [0, 0, -1.8, 0, 0]
+    - target: ripple
+      origin: [12, 21]
+      scale: [0.3, 0.3, 0.75, 1.25]
+      opacity: [0, 0, 0.6, 0]
+      duration: 720
+      easing: ease-in-out
+      times: [0, 0.58, 0.72, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

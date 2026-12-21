@@ -3,6 +3,34 @@ tags: [checklist, todo, to-do, tasks, list, check, done, completed]
 category: Text
 version: "1.2"
 unicode: "eb6a"
+animation:
+  tracks:
+    - target: 0
+      preset: draw
+    - target: 3
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 410
+      delay: 90
+    - target: 1
+      preset: draw
+      delay: 95
+    - target: 4
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 410
+      delay: 185
+    - target: 2
+      preset: draw
+      delay: 190
+    - target: 5
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 410
+      delay: 280
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,14 @@ tags: [zoom-out, shrink, reduce, minus, magnifier, magnifying-glass, scale, zoom
 category: Map
 version: "1.0"
 unicode: "eb57"
+animation:
+  tracks:
+    - origin: [10, 10]
+      scale: [1, 0.8, 0.87, 1.02, 1]
+      duration: 570
+    - target: 1
+      preset: draw
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

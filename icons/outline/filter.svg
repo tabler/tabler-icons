@@ -3,6 +3,16 @@ tags: [filter, funnel, filtering, sort, refine, narrow, search-options, query, c
 category: System
 version: "1.0"
 unicode: "eaa5"
+animation:
+  elements:
+    line: "M8 7h8"
+  tracks:
+    - target: line
+      scaleX: [1, 0.84, 0.35, 0.2, 1]
+      y: [0, 0, 4, 9, 0]
+      opacity: [0, 1, 1, 0, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

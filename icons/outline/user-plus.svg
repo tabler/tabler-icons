@@ -3,6 +3,21 @@ tags: [person, account, profile, avatar, member, add, new, invite, follow, regis
 category: System
 version: "1.0"
 unicode: "eb4b"
+animation:
+  tracks:
+    - target: 0
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+    - target: 3
+      preset: nudge
+      x: 0
+      y: -0.5
+      duration: 480
+      delay: 60
+    - target: badge
+      origin: [19, 19]
+      rotate: [0, 40, 95, 88, 90]
+      delay: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,15 @@ category: Map
 tags: [graduation, education, student, mortarboard, university, college, academic, hat, learning]
 version: "1.22"
 unicode: "ecf7"
+animation:
+  parts: ["M22 9l-10 -4l-10 4l10 4l10 -4", 1, "M22 9v6"]
+  tracks:
+    - y: [0, -2, -1, 0, 0]
+      rotate: [0, -5, 3, -1, 0]
+    - target: 2
+      origin: [22, 9]
+      rotate: [0, 18, -7, 6, 0]
+      delay: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,16 @@ tags: [upload, import, send, arrow-up, cloud, file, transfer, arrow]
 category: Arrows
 version: "1.0"
 unicode: "eb47"
+animation:
+  tracks:
+    - target: [1, 2]
+      y: [0, 1.2, -2.6, 0.4, 0]
+    - target: 0
+      preset: nudge
+      x: 0
+      y: 0.9
+      duration: 380
+      delay: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

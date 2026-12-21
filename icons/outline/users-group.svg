@@ -3,6 +3,39 @@ tags: [people, group, team, persons, community, organization, members, crowd]
 version: "2.13"
 unicode: "fa21"
 category: System
+animation:
+  tracks:
+    - target: 0
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+    - target: 1
+      preset: nudge
+      x: 0
+      y: -0.5
+      duration: 480
+      delay: 60
+    - target: 2
+      x: [0, 1, 0.3, 0, 0]
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+      delay: 80
+    - target: 3
+      preset: nudge
+      x: 0.35
+      y: -0.5
+      duration: 480
+      delay: 140
+    - target: 4
+      x: [0, -1, -0.3, 0, 0]
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+      delay: 145
+    - target: 5
+      preset: nudge
+      x: -0.35
+      y: -0.5
+      duration: 480
+      delay: 205
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

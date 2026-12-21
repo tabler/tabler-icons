@@ -3,6 +3,16 @@ tags: [power-plug, electricity, power, socket, outlet, charger, connect, connect
 category: Devices
 version: "1.6"
 unicode: "ebd9"
+animation:
+  tracks:
+    - x: [0, -1.3, 1.2, -0.2, 0]
+      y: [0, 1.3, -1.2, 0.2, 0]
+    - target: [2, 3]
+      preset: nudge
+      x: -1
+      y: 1
+      duration: 420
+      delay: 190
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

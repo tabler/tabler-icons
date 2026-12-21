@@ -3,6 +3,24 @@ tags: [kebab, more, menu, options, ellipsis, vertical, three-dots, overflow, act
 category: System
 version: "1.0"
 unicode: "ea94"
+animation:
+  tracks:
+    - target: 2
+      origin: [12, 5]
+      x: [0, 1.6, 1.04, -0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+    - target: 0
+      x: [0, 1.6, 1.04, -0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+      delay: 85
+    - target: 1
+      origin: [12, 19]
+      x: [0, 1.6, 1.04, -0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+      delay: 170
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,19 @@ tags: [volume, sound, speaker, audio, loud, unmute, loudness, speaker-on]
 category: Media
 version: "1.0"
 unicode: "eb51"
+animation:
+  tracks:
+    - target: [0, 1]
+      x: [0, 1.6, -1, 0]
+      opacity: [1, 0, 0, 1]
+      duration: 490
+      easing: ease-in-out
+      times: [0, 0.45, 0.5, 1]
+      stagger: 110
+    - target: 2
+      preset: nudge
+      x: -0.8
+      y: 0
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

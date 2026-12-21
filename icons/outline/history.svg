@@ -3,6 +3,15 @@ tags: [history, recent, clock, time, past, undo, restore, revision, timeline, lo
 category: System
 version: "1.7"
 unicode: "ebea"
+animation:
+  tracks:
+    - target: 0
+      preset: spin
+      angle: -360
+    - target: [1, 2]
+      preset: draw
+      duration: 630
+      delay: 80
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

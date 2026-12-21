@@ -3,6 +3,26 @@ tags: [shrink, collapse, exit-fullscreen, reduce, smaller, corners, window, comp
 category: Media
 version: "1.0"
 unicode: "eaf1"
+animation:
+  tracks:
+    - target: 0
+      preset: nudge
+      x: -1.85
+      y: -1.85
+    - target: 1
+      preset: nudge
+      x: -1.85
+      y: 1.85
+      delay: 45
+    - target: 2
+      preset: nudge
+      x: 1.85
+      y: -1.85
+      delay: 45
+    - target: 3
+      preset: nudge
+      x: 1.85
+      y: 1.85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

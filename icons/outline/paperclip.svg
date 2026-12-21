@@ -3,6 +3,14 @@ category: Document
 tags: [attachment, attach, clip, file, link, paper-clip, document, paperclip]
 version: "1.0"
 unicode: "eb02"
+animation:
+  tracks:
+    - target: 0
+      preset: draw
+      duration: 720
+    - origin: [15, 7]
+      preset: swing
+      angle: 7
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

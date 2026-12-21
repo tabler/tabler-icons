@@ -3,6 +3,13 @@ tags: [direction, south, downward, bottom, download, descend, sort, pointer, arr
 category: Arrows
 version: "1.0"
 unicode: "ea16"
+animation:
+  tracks:
+    - target: 0
+      origin: [12, 5]
+      scaleY: [1, 0.94286, 1.19286, 0.98, 1]
+    - target: [1, 2]
+      y: [0, -0.8, 2.7, -0.28, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

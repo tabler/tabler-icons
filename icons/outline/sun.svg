@@ -3,6 +3,13 @@ tags: [light-mode, light, theme, day, brightness, weather, sunny, bright, sun]
 category: Weather
 version: "1.0"
 unicode: "eb30"
+animation:
+  tracks:
+    - target: 1
+      rotate: [0, 8, 39, 46, 45]
+      scale: [1, 0.86, 1.12, 1, 1]
+    - target: 0
+      scale: [1, 1.1, 0.9, 1.03, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

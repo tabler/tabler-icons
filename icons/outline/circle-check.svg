@@ -3,6 +3,13 @@ tags: [check, done, success, confirmed, approved, tick, ok, verified, complete, 
 category: Shapes
 version: "1.0"
 unicode: "ea67"
+animation:
+  tracks:
+    - target: 0
+      scale: [1, 0.94, 1.04, 0.99, 1]
+    - target: 1
+      preset: draw
+      delay: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

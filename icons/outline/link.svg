@@ -3,6 +3,18 @@ tags: [link, url, hyperlink, chain, anchor, connection, href, attach]
 category: Text
 version: "1.0"
 unicode: "eade"
+animation:
+  tracks:
+    - target: 1
+      preset: nudge
+      x: 1.25
+      y: -1.25
+    - target: 2
+      preset: nudge
+      x: -1.25
+      y: 1.25
+    - target: 0
+      scale: [1, 1.4, 1.25, 0.95, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

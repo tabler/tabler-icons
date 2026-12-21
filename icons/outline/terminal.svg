@@ -3,6 +3,17 @@ category: Development
 tags: [console, command-line, cli, shell, prompt, bash, cmd, command, code, terminal]
 version: "1.6"
 unicode: "ebdc"
+animation:
+  tracks:
+    - target: 0
+      preset: nudge
+      x: 1.5
+      y: 0
+    - target: 1
+      x: [0, 0, 2, 2, 2, 0, 0]
+      opacity: [1, 0, 0, 1, 1, 0, 1]
+      duration: 680
+      easing: ease-in-out
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

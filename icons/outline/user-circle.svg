@@ -3,6 +3,18 @@ tags: [avatar, profile, account, person, user-profile, circle, login, user-avata
 category: System
 version: "1.44"
 unicode: "ef68"
+animation:
+  tracks:
+    - target: 1
+      x: [0, 0.8, 0.24, 0, 0]
+      y: [0, -1.2, 0.55, -0.2, 0]
+      duration: 520
+    - target: 2
+      preset: nudge
+      x: 0.27999999999999997
+      y: -0.5
+      duration: 480
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

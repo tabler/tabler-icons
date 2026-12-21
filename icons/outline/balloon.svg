@@ -3,6 +3,16 @@ category: Nature
 tags: [party, birthday, celebration, festival, helium, decoration, balloons, party-decoration, balloon]
 version: "1.42"
 unicode: "ef3a"
+animation:
+  tracks:
+    - x: [0, 0.5, -1, 0, 0]
+      y: [0, -0.8, -0.65, 0, 0]
+      rotate: [0, 5, -4, 2, 0]
+    - target: 2
+      origin: [12, 17]
+      preset: swing
+      angle: 16
+      delay: 65
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

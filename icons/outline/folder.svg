@@ -3,6 +3,24 @@ tags: [folder, directory, dir, files, archive, project, category, organize, stor
 category: Document
 version: "1.0"
 unicode: "eaad"
+animation:
+  elements:
+    page: "M6 13h12"
+    flap:
+      d: "M3 11h18v6a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2Z"
+      fill: paper
+  tracks:
+    - target: page
+      origin: [12, 18]
+      y: [0, -3, -2, -2, 0]
+    - target: ["page", "flap"]
+      opacity: [0, 1, 1, 1, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: flap
+      origin: [12, 19]
+      scaleY: [1, 0.66, 0.74, 0.74, 1]
+      skewX: [0, -11, -8, -8, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

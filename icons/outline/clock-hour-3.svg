@@ -3,6 +3,14 @@ tags: [3, 3-oclock, hour, clock, time, watch, schedule, timer, clock-face]
 category: System
 version: "1.85"
 unicode: "f318"
+animation:
+  tracks:
+    - target: 2
+      preset: spin
+    - target: 1
+      preset: swing
+      angle: 16
+      delay: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

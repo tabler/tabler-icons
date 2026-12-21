@@ -3,6 +3,14 @@ tags: [warning, error, info, danger, caution, attention, exclamation, notice, ro
 category: System
 version: "1.0"
 unicode: "ea05"
+animation:
+  tracks:
+    - target: 1
+      y: [0, -1.4, 1, -0.4, 0]
+    - target: 2
+      origin: [12, 16]
+      scale: [1, 0.8, 1.7, 0.9, 1]
+      delay: 55
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

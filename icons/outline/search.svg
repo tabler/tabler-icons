@@ -3,6 +3,15 @@ category: System
 tags: [find, magnifier, magnifying-glass, lookup, zoom, explore, query, browse, search]
 version: "1.0"
 unicode: "eb1c"
+animation:
+  tracks:
+    - x: [0, -1.6, -0.5, 1.5, 0]
+      y: [0, 0.5, -1.8, -0.4, 0]
+    - target: 1
+      origin: [15, 15]
+      preset: swing
+      angle: -12
+      delay: 60
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

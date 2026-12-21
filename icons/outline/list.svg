@@ -3,6 +3,33 @@ tags: [list, bullet-list, unordered-list, bullets, items, menu, text-editor]
 category: Text
 version: "1.2"
 unicode: "eb6b"
+animation:
+  tracks:
+    - target: 0
+      preset: draw
+    - target: 3
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 435
+    - target: 1
+      preset: draw
+      delay: 80
+    - target: 4
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 435
+      delay: 80
+    - target: 2
+      preset: draw
+      delay: 160
+    - target: 5
+      preset: nudge
+      x: 1
+      y: 0
+      duration: 435
+      delay: 160
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

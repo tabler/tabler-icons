@@ -3,6 +3,19 @@ tags: [timer, time, chronometer, stop-watch, clock, race, lap, countdown, stopwa
 category: System
 version: "3.12"
 unicode: "ff9b"
+animation:
+  tracks:
+    - target: 3
+      preset: nudge
+      x: 0
+      y: 1.2
+      duration: 270
+    - target: 1
+      origin: [12, 13]
+      rotate: [0, 360]
+      duration: 580
+      easing: ease-in-out
+      delay: 95
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

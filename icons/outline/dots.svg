@@ -3,6 +3,24 @@ tags: [dots, more, ellipsis, meatballs, menu, options, overflow, three-dots, hor
 category: System
 version: "1.0"
 unicode: "ea95"
+animation:
+  tracks:
+    - target: 0
+      origin: [5, 12]
+      y: [0, -1.6, -1.04, 0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+    - target: 1
+      y: [0, -1.6, -1.04, 0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+      delay: 85
+    - target: 2
+      origin: [19, 12]
+      y: [0, -1.6, -1.04, 0.16, 0]
+      scale: [1, 1.24, 1.156, 0.976, 1]
+      duration: 420
+      delay: 170
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

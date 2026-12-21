@@ -3,6 +3,44 @@ tags: [chat, comment, speech-bubble, round, conversation, sms, reply, communicat
 category: Communication
 version: "1.0"
 unicode: "eaed"
+animation:
+  elements:
+    left: "M8 12h.01"
+    middle: "M12 12h.01"
+    right: "M16 12h.01"
+  tracks:
+    - target: left
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: left
+      preset: nudge
+      x: 0
+      y: -1.6
+      duration: 420
+      delay: 80
+    - target: middle
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 55
+    - target: middle
+      preset: nudge
+      x: 0
+      y: -1.6
+      duration: 420
+      delay: 150
+    - target: right
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 110
+    - target: right
+      preset: nudge
+      x: 0
+      y: -1.6
+      duration: 420
+      delay: 220
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

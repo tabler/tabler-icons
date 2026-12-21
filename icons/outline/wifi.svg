@@ -3,6 +3,38 @@ tags: [wifi, wi-fi, wireless, internet, network, signal, connection, hotspot]
 category: Devices
 version: "1.0"
 unicode: "eb52"
+animation:
+  tracks:
+    - target: 0
+      preset: flash
+    - target: 0
+      origin: [12, 18]
+      scale: [1, 1.09, 1.0585, 0.991, 1]
+      duration: 420
+    - target: 1
+      preset: flash
+      delay: 80
+    - target: 1
+      origin: [12, 18]
+      scale: [1, 1.09, 1.0585, 0.991, 1]
+      duration: 420
+      delay: 80
+    - target: 2
+      preset: flash
+      delay: 160
+    - target: 2
+      origin: [12, 18]
+      scale: [1, 1.09, 1.0585, 0.991, 1]
+      duration: 420
+      delay: 160
+    - target: 3
+      preset: flash
+      delay: 240
+    - target: 3
+      origin: [12, 18]
+      scale: [1, 1.09, 1.0585, 0.991, 1]
+      duration: 420
+      delay: 240
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

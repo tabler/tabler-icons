@@ -3,6 +3,18 @@ tags: [layers, stack, pile, layout, elements, components, levels, z-order, stack
 category: Design
 version: "1.39"
 unicode: "eef7"
+animation:
+  tracks:
+    - target: 0
+      origin: [12, 8]
+      y: [0, -2.5, -1.7, 0.3, 0]
+    - target: 1
+      y: [0, -1, -0.4, 0.2, 0]
+      delay: 50
+    - target: 2
+      origin: [12, 16]
+      y: [0, 1.8, 1, -0.25, 0]
+      delay: 90
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

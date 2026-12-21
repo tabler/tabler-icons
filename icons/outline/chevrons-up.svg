@@ -3,6 +3,11 @@ tags: [chevrons, double-chevron, up, collapse-all, scroll-top, back-to-top, doub
 category: Arrows
 version: "1.0"
 unicode: "ea66"
+animation:
+  target: [0, 1]
+  y: [0, 0.8, -2.7, 0.28, 0]
+  duration: 520
+  stagger: 80
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,13 @@ tags: [focus, target, bullseye, aim, center, camera, autofocus, precision, goal]
 category: Photography
 version: "1.3"
 unicode: "eb8d"
+animation:
+  tracks:
+    - target: 1
+      scale: [1, 0.62, 0.75, 1.04, 1]
+    - target: 0
+      scale: [1, 1.6, 1.35, 0.9, 1]
+      delay: 50
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -3,6 +3,14 @@ tags: [eraser, erase, rubber, delete, clear, remove, clean, wipe, clear-formatti
 category: Text
 version: "1.3"
 unicode: "eb8b"
+animation:
+  parts: ["M8.5 20l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3", 1, "M8.5 20H19"]
+  tracks:
+    - target: [0, 1]
+      x: [0, -2, 1.6, -1, 0]
+    - target: 2
+      origin: [19, 20]
+      scaleX: [1, 1.2, 0.45, 0.8, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

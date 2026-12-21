@@ -3,6 +3,27 @@ tags: [mic, record, voice, audio, sound, speak, podcast, recording, dictation, i
 category: Media
 version: "1.0"
 unicode: "eaf0"
+animation:
+  elements:
+    left: "M5 6v4"
+    right: "M19 6v4"
+  tracks:
+    - target: left
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+    - target: left
+      origin: [12, 8]
+      scaleY: [0.1, 1, 0.35, 0.9, 0.1]
+    - target: right
+      opacity: [0, 1, 1, 0.7, 0]
+      easing: ease-in-out
+      times: [0, 0.28, 0.54, 0.73, 1]
+      delay: 30
+    - target: right
+      origin: [12, 8]
+      scaleY: [0.1, 1, 0.35, 0.9, 0.1]
+      delay: 30
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

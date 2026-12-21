@@ -3,6 +3,17 @@ tags: [rain, rainy, showers, drizzle, weather, forecast, precipitation, cloud]
 category: Weather
 version: "1.0"
 unicode: "ea72"
+animation:
+  parts: [0, "M11 13v2m0 3v2", "M15 15v2m0 3v2"]
+  tracks:
+    - target: [1, 2]
+      x: [0, 0, 0, 0]
+      y: [0, 1.05, -2, 0]
+      opacity: [1, 0, 0, 1]
+      duration: 520
+      easing: ease-in-out
+      times: [0, 0.4, 0.45, 1]
+      stagger: 85
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

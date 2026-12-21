@@ -3,6 +3,14 @@ tags: [launch, startup, space, spaceship, deploy, boost, fast, release, rocket]
 category: Map
 version: "1.11"
 unicode: "ec45"
+animation:
+  tracks:
+    - x: [0, -1, 2.4, 0.5, 0]
+      y: [0, 1, -2.4, -0.5, 0]
+    - target: 1
+      origin: [9, 15]
+      scale: [1, 0.63, 1.42, 0.84, 1]
+      delay: 40
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"
