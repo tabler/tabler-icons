@@ -1,3 +1,4 @@
+import { compileMotion, sourcePaths, checkPathOrder } from './motion/compiler.mjs';
 import { globSync } from 'glob';
 import fs from 'fs';
 import { basename } from 'path';
@@ -11,9 +12,30 @@ import {
   categories,
 } from './helpers.mjs';
 import { join } from 'path';
-import { execSync } from 'child_process';
+import { execFileSync, execSync } from 'child_process';
 
 let error = false;
+
+// Only inspect changed path data in PRs. Metadata-only edits need no base blobs.
+const base = process.env.BASE_SHA;
+let mergeBase;
+const editedPaths = new Set();
+if (base && /^[a-f0-9]{40}$/.test(base)) {
+  mergeBase = execFileSync('git', ['merge-base', base, 'HEAD'], { encoding: 'utf8' }).trim();
+  const diff = execFileSync(
+    'git',
+    ['diff', '-U0', '--diff-filter=M', mergeBase, 'HEAD', '--', 'icons/outline'],
+    {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    },
+  );
+  let file;
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('+++ b/icons/')) file = line.slice('+++ b/icons/'.length);
+    else if (file && /^[-+]\s*<path /.test(line)) editedPaths.add(file);
+  }
+}
 
 const outlineIconsNames = globSync(join(ICONS_SRC_DIR, 'outline/*.svg'))
     .map((i) => basename(i, '.svg'))
@@ -184,7 +206,26 @@ types.forEach((type) => {
     }
 
     try {
-      const { data } = parseMatter(icon);
+      const { data, content } = parseMatter(icon);
+      if (Object.hasOwn(data, 'animation')) {
+        try {
+          if (type !== 'outline') throw new Error('animation requires an outline icon');
+          const paths = sourcePaths(content);
+          compileMotion(data.animation, paths, basename(icon, '.svg'));
+          if (editedPaths.has(iconName)) {
+            const previous = execFileSync('git', ['show', mergeBase + ':icons/' + iconName], {
+              encoding: 'utf8',
+            });
+            const definition = (svg) => svg.match(/^animation:.*(?:\n[ \t]+.*)*/m)?.[0];
+            if (definition(previous) && definition(previous) === definition(iconContent)) {
+              checkPathOrder(sourcePaths(previous.split('-->')[1]), paths, data.animation);
+            }
+          }
+        } catch (issue) {
+          error = true;
+          console.log('⛔️ ' + iconName + ': ' + issue.message);
+        }
+      }
 
       if (data.unicode) {
         if (unicodes.indexOf(data.unicode) !== -1) {

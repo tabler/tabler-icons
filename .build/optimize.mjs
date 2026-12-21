@@ -5,6 +5,9 @@ import { pathToFileURL } from 'url';
 import { optimizePath, removeClosePath, ICONS_SRC_DIR, iconTemplate, types } from './helpers.mjs';
 
 export const optimizeSvgContent = (svgFileContent, type) => {
+  // Geometry rewrites must not change motion keyframes or paths stored in YAML.
+  const comment = svgFileContent.match(/^<!--[\s\S]*?-->/)?.[0];
+  if (comment) svgFileContent = svgFileContent.slice(comment.length);
   // Optimize SVG
   svgFileContent = svgFileContent
     .replace(/><\/(polyline|line|rect|circle|path|ellipse)>/g, '/>')
@@ -146,12 +149,14 @@ export const optimizeSvgContent = (svgFileContent, type) => {
       .replace(/\s{2,}\//g, ' /');
   }
 
+  if (comment)
+    svgFileContent = comment + (svgFileContent.startsWith('\n') ? '' : '\n') + svgFileContent;
   // Add comment if not exists
   if (!svgFileContent.includes('<!--')) {
     svgFileContent = '<!--\n-->\n' + svgFileContent;
   }
 
-  svgFileContent = svgFileContent.replace(/tags: \[([^]+)\]/, (m, tags) => {
+  svgFileContent = svgFileContent.replace(/^tags: \[([^\n\]]*)\]/m, (m, tags) => {
     tags = [...new Set(tags.split(',').map((t) => t.trim()))].filter((t) => t).join(', ');
 
     return `tags: [${tags}]`;

@@ -1,0 +1,72 @@
+{
+  "name": "@tabler/icons-motion",
+  "version": "3.61.0",
+  "license": "MIT",
+  "author": "codecalm",
+  "description": "Animated Tabler SVG icons for the web, React and Vue.",
+  "homepage": "https://tabler.io/icons",
+  "bugs": {
+    "url": "https://github.com/tabler/tabler-icons/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/codecalm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tabler/tabler-icons.git",
+    "directory": "packages/icons-motion"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react-icons.d.ts",
+      "default": "./dist/react-icons.js"
+    },
+    "./vue": {
+      "types": "./dist/vue-icons.d.ts",
+      "default": "./dist/vue-icons.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc",
+    "test": "node --test test.mjs",
+    "typecheck": "node build.mjs && tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vue": "^3.5.46"
+  },
+  "private": true
+}
