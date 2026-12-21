@@ -1,0 +1,258 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!--
+  Release video for X, rendered frame by frame by .build/release-video.mjs
+  (`pnpm run release-video`). data.js is written by that script for one release.
+
+  Every style is set from t in window.render(t): no CSS transitions,
+  animations or timers, so each frame is exact. Scenes hard-cut via display.
+  The last frame equals frame 0 (the heading), so the post loops cleanly.
+-->
+<style>
+  :root { --text: #182433; --muted: #6b7a90; --accent: #066fd1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: #fff; }
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .head { position: absolute; top: 110px; left: 0; right: 0; text-align: center; }
+  .head h1 { font-size: 68px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+  .head p { margin-top: 22px; font-size: 26px; color: var(--muted); }
+  .grid { position: absolute; left: 50%; transform: translateX(-50%); display: grid; place-items: center; }
+  svg.icon { display: block; overflow: visible; }
+  svg.icon.outline * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.icon.filled * { fill: currentColor; stroke: none; }
+  .badge { color: var(--accent); }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .cell .name { margin-top: 26px; font-size: 21px; color: var(--muted); white-space: nowrap; }
+
+  /* End card: editorial, left-aligned. */
+  .ed { position: absolute; inset: 0; padding: 110px; display: flex; flex-direction: column; }
+  .ed .top { display: flex; justify-content: space-between; align-items: center; }
+  .ed .top img { height: 60px; display: block; }
+  .ed .top .ver { font-size: 30px; color: var(--muted); }
+  .ed .big { margin-top: auto; font-size: 150px; font-weight: 700; letter-spacing: -0.045em; line-height: .92; }
+  .ed .big div { will-change: transform; }
+  .ed .big .new { color: var(--accent); }
+  .ed .rule { height: 2px; background: rgba(24,36,51,.1); margin: 64px 0 44px; transform-origin: left; }
+  .ed .foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 34px; }
+  .ed .foot .cmd { color: var(--muted); }
+  .ed .foot .url { color: var(--accent); font-weight: 600; letter-spacing: -0.01em; }
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script>
+const R = window.RELEASE;
+
+// ---------- math ----------
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = (t) => ((ax * t + bx) * t + cx) * t;
+  const sy = (t) => ((ay * t + by) * t + cy) * t;
+  const dx = (t) => (3 * ax * t + 2 * bx) * t + cx;
+  return (x) => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-7) return sy(t); if (Math.abs(d) < 1e-6) break; t -= e / d; }
+    let lo = 0, hi = 1; t = x;
+    for (let i = 0; i < 40; i++) { const v = sx(t); if (Math.abs(v - x) < 1e-7) break; if (x > v) lo = t; else hi = t; t = (lo + hi) / 2; }
+    return sy(t);
+  };
+}
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const E = { inOut: bezier(0.65, 0, 0.35, 1), out: bezier(0.23, 1, 0.32, 1) };
+
+// ---------- dom helpers ----------
+const NS = "http://www.w3.org/2000/svg";
+function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+function makeIcon(type, inner, size) {
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", size); svg.setAttribute("height", size);
+  svg.setAttribute("class", `icon ${type}`);
+  svg.innerHTML = inner;
+  return svg;
+}
+function scene(id) { const s = el(`<section class="scene" id="${id}"></section>`); document.body.appendChild(s); return s; }
+function head(title, sub) { return el(`<div class="head"><h1>${title}</h1><p class="mono">${sub}</p></div>`); }
+
+/** Elements of root with their stroke lengths, dashed so they can be drawn on. */
+function measure(root) {
+  return [...root.querySelectorAll("path, circle, rect, line, polyline, polygon, ellipse")].map((e) => {
+    const len = e.getTotalLength();
+    if (len > 0.5) e.style.strokeDasharray = `${len + 1} ${len + 1}`;
+    return { el: e, len };
+  });
+}
+/** Draw the stroke on, p 0..1. Dots (v.01) pop in at the halfway point. */
+function draw(items, p) {
+  for (const { el: e, len } of items) {
+    if (len <= 0.5) { e.style.opacity = p > 0.5 ? 1 : 0; continue; }
+    e.style.strokeDashoffset = (len + 1) * (1 - p);
+    e.style.opacity = p > 0 ? 1 : 0;
+  }
+}
+/** An icon appears: outline draws on, filled fades and settles. */
+function reveal(ic, p) {
+  if (ic.type === "outline") { draw(ic.items, p); return; }
+  ic.svg.style.opacity = p;
+  ic.svg.style.transform = `scale(${0.85 + 0.15 * p})`;
+}
+
+// ---------- copy ----------
+const { outline: nOut, filled: nFill } = R.counts;
+const nNew = nOut + nFill;
+const SUB = nFill === 0 ? `${nOut} new icons` : nOut === 0 ? `${nFill} new filled icons` : `${nNew} new icons`;
+const TITLE = `Tabler Icons ${R.short}`;
+const F = R.family;
+const familyLabel = F ? (F.suffix.length <= 3 ? F.suffix.toUpperCase() : F.suffix[0].toUpperCase() + F.suffix.slice(1)) : "";
+
+// ---------- scenes ----------
+const SCENES = [];
+let clock = 0;
+function addScene(id, length, render) { SCENES.push({ id, start: clock, end: clock + length, render }); clock += length; }
+
+// 1. Hook: every new icon (up to 36), drawn in a diagonal wave.
+{
+  const s = scene("s1"); s.appendChild(head(TITLE, SUB));
+  const shown = R.icons.slice(0, 36);
+  const n = shown.length;
+  const cols = n <= 6 ? n : n <= 24 ? 6 : 9;
+  const rows = Math.ceil(n / cols);
+  const cell = Math.min(150, 900 / cols, 540 / rows);
+  const step = Math.min(0.07, 1.0 / (cols + rows));
+  const grid = el(`<div class="grid" style="top:390px; grid-template-columns: repeat(${cols}, ${cell}px); grid-auto-rows: ${cell}px;"></div>`);
+  s.appendChild(grid);
+  const icons = shown.map((icon, i) => {
+    const svg = makeIcon(icon.type, icon.elements.join(""), Math.round(cell * 0.61));
+    grid.appendChild(svg);
+    return { type: icon.type, svg, delay: ((i % cols) + Math.floor(i / cols)) * step };
+  });
+  addScene("s1", 4.0, (u) => { for (const ic of icons) reveal(ic, E.inOut(clamp((u - 0.3 - ic.delay) / 0.7))); });
+  s.measure = () => icons.forEach((ic) => ic.type === "outline" && (ic.items = measure(ic.svg)));
+}
+
+/** Base icon layered under its family member: base-only parts, the member's body, its badge. */
+function makeMorph(member, size) {
+  const body = member.elements.slice(0, -F.badgeSize), badge = member.elements.slice(-F.badgeSize);
+  const svg = makeIcon("outline", "", size);
+  svg.innerHTML = `<g class="base-only">${member.base.filter((p) => !body.includes(p)).join("")}</g>` +
+                  `<g>${body.join("")}</g><g class="badge">${badge.join("")}</g>`;
+  return { svg };
+}
+/** Badge morph at local time u: base-only parts fade, then the badge draws on piece by piece. */
+function morph(m, u) {
+  m.baseOnly.style.opacity = 1 - E.out(clamp(u / 0.3));
+  const total = m.badge.reduce((a, b) => a + Math.max(b.len, 1), 0);
+  let start = 0.1;
+  for (const part of m.badge) {
+    const d = 0.7 * Math.max(part.len, 1) / total;
+    draw([part], E.inOut(clamp((u - start) / Math.max(d, 0.15))));
+    start += d;
+  }
+}
+function measureMorph(m) { m.badge = measure(m.svg.querySelector(".badge")); m.baseOnly = m.svg.querySelector(".base-only"); }
+
+if (F) {
+  // 2. One family member, big: base icon → member.
+  const s = scene("s2");
+  const member = F.members.find((m) => m.name === F.spotlight);
+  const baseName = member.name.slice(0, -(F.suffix.length + 1));
+  s.appendChild(head(`${F.members.length} ${familyLabel} icons`, `${baseName} → ${member.name}`));
+  const big = makeMorph(member, 440);
+  const wrap = el(`<div style="position:absolute; left:50%; top:380px; transform:translateX(-50%);"></div>`);
+  wrap.appendChild(big.svg); s.appendChild(wrap);
+  addScene("s2", 3.2, (u) => morph(big, u - 0.6));
+  s.measure = () => measureMorph(big);
+
+  // 3. The whole family gets its badge, one after another.
+  const s3 = scene("s3");
+  s3.appendChild(head(`${F.members.length} ${familyLabel} icons`, `*-${F.suffix}`));
+  const members = F.members.slice(0, 24);
+  const m = members.length;
+  const cols = m <= 4 ? m : m <= 12 ? 4 : 6;
+  const w = cols <= 4 ? 200 : 150, h = cols <= 4 ? 190 : 150, size = cols <= 4 ? 108 : 84;
+  const grid = el(`<div class="grid" style="top:370px; grid-template-columns: repeat(${cols}, ${w}px); grid-auto-rows: ${h}px;"></div>`);
+  s3.appendChild(grid);
+  const step = Math.min(0.12, 1.6 / m);
+  const morphs = members.map((mem, i) => { const x = makeMorph(mem, size); grid.appendChild(x.svg); x.delay = i * step; return x; });
+  addScene("s3", 4.4, (u) => { for (const x of morphs) morph(x, u - 0.35 - x.delay); });
+  s3.measure = () => morphs.forEach(measureMorph);
+}
+
+// 4. The other new icons (up to 9), with their names.
+if (R.rest.length) {
+  const s = scene("s4");
+  const shown = R.rest.slice(0, 9);
+  const types = new Set(shown.map((i) => i.type));
+  const sub = types.size > 1 ? "outline and filled, 24×24" : `${[...types][0]}, 24×24`;
+  s.appendChild(head(F ? `And ${R.rest.length} more` : `New in ${R.short}`, sub));
+  const cols = Math.min(shown.length, 3);
+  const rows = Math.ceil(shown.length / cols);
+  const rowH = rows <= 2 ? 260 : 200, size = rows <= 2 ? 150 : 110;
+  const grid = el(`<div class="grid" style="top:${rows <= 2 ? 380 : 340}px; grid-template-columns: repeat(${cols}, 280px); grid-auto-rows: ${rowH}px;"></div>`);
+  s.appendChild(grid);
+  const icons = shown.map((icon, i) => {
+    const cell = el(`<div class="cell"></div>`);
+    const svg = makeIcon(icon.type, icon.elements.join(""), size); cell.appendChild(svg);
+    const name = el(`<div class="name mono">${icon.name}</div>`);
+    if (rows > 2) { name.style.marginTop = "18px"; name.style.fontSize = "19px"; }
+    cell.appendChild(name);
+    grid.appendChild(cell);
+    return { type: icon.type, svg, name, delay: i * 0.12 };
+  });
+  addScene("s4", 4.8, (u) => {
+    for (const ic of icons) {
+      reveal(ic, E.inOut(clamp((u - 0.35 - ic.delay) / 0.8)));
+      ic.name.style.opacity = E.out(clamp((u - 0.75 - ic.delay) / 0.3));
+    }
+  });
+  s.measure = () => icons.forEach((ic) => ic.type === "outline" && (ic.items = measure(ic.svg)));
+}
+
+// 5. End card, then back to the opening heading so the video loops.
+{
+  const s = scene("s5");
+  const h = head(TITLE, SUB); s.appendChild(h);
+  const ed = el(`<div class="ed">
+    <div class="top"><img src="tabler-logo.svg" alt="Tabler" /><span class="ver mono">v${R.version}</span></div>
+    <div class="big"><div>${R.total.toLocaleString("en-US")}</div><div>free icons.</div><div class="new">${nNew} new.</div></div>
+    <div class="rule"></div>
+    <div class="foot"><span class="cmd mono">npm i @tabler/icons</span><span class="url">tabler.io/icons</span></div>
+  </div>`);
+  s.appendChild(ed);
+  const lines = [...ed.querySelectorAll(".big div")];
+  addScene("s5", 4.4, (u) => {
+    ed.querySelector(".top").style.opacity = E.out(clamp((u - 0.3) / 0.3));
+    lines.forEach((line, i) => {
+      const p = E.out(clamp((u - 0.35 - i * 0.08) / 0.45));
+      line.style.opacity = p;
+      line.style.transform = `translateY(${(1 - p) * 28}px)`;
+    });
+    ed.querySelector(".rule").style.transform = `scaleX(${E.out(clamp((u - 0.6) / 0.5))})`;
+    ed.querySelector(".foot").style.opacity = E.out(clamp((u - 0.8) / 0.3));
+    ed.style.opacity = 1 - E.out(clamp((u - 3.4) / 0.275));
+    h.style.opacity = E.out(clamp((u - 3.55) / 0.3));
+  });
+}
+
+window.DURATION = clock;
+
+// getTotalLength needs rendered elements, so every scene is shown once while measuring.
+for (const s of SCENES) { const node = document.getElementById(s.id); node.style.display = "block"; node.measure?.(); }
+
+window.render = function (t) {
+  for (const s of SCENES) {
+    const on = t >= s.start && (t < s.end || s === SCENES.at(-1));
+    document.getElementById(s.id).style.display = on ? "block" : "none";
+    s.render(t - s.start);
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
