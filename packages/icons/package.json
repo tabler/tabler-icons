@@ -18,7 +18,11 @@
     "./icons.json": "./icons.json",
     "./tabler-nodes-outline.json": "./tabler-nodes-outline.json",
     "./tabler-nodes-filled.json": "./tabler-nodes-filled.json",
-    "./*": "./icons/*"
+    "./*": "./icons/*",
+    "./motion": {
+      "types": "./dist/motion/index.d.mts",
+      "default": "./dist/motion/index.mjs"
+    }
   },
   "sideEffects": false,
   "files": [
@@ -27,7 +31,8 @@
     "tabler-nodes-outline.json",
     "icons/*",
     "categories/*",
-    "docs/*"
+    "docs/*",
+    "dist/motion"
   ],
   "homepage": "https://tabler.io/icons",
   "bugs": {

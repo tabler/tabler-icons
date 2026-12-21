@@ -105,6 +105,39 @@ All files are available from [jsDelivr](https://cdn.jsdelivr.net/npm/@tabler/ico
 <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/home.svg" alt="Home" />
 ```
 
+## Animation
+
+Mark inline Tabler outline SVGs with `data-animate` and their icon name.
+Keep the original SVG paths for the resting state.
+
+```html
+<svg data-tabler-icon="check" data-animate="hover" viewBox="0 0 24 24"
+     width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12l5 5l10 -10" />
+</svg>
+```
+
+Call this once in your browser entry point.
+
+```js
+import { initMotion } from '@tabler/icons/motion';
+initMotion();
+```
+
+Use `data-animate="hover"` for mouse entry and focus, `click` for click or tap,
+or `loop` to repeat. Optional attributes are `data-motion-preset`,
+`data-motion-speed` and `data-motion-delay` (milliseconds). The client also
+recognizes `icon-tabler-check` and `tabler-icon-check` classes in place of
+`data-tabler-icon="check"`. External images and sprite references are unsupported.
+
+`initMotion()` watches for new icons, including after client-side navigation.
+Pass a container to limit its scope. The returned function disconnects the
+observer, removes listeners and restores the original SVGs.
+
+Icons without a motion definition remain static. With reduced motion enabled,
+hover and loops stay off and clicks use a brief opacity change.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons/README.md).

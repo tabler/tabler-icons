@@ -232,7 +232,12 @@ export const generateSources = (descriptor) => {
  *
  * @param {PackageDescriptor} descriptor
  */
-export const expectedExports = (descriptor) => layoutOf(descriptor).exports(entryName(descriptor));
+export const expectedExports = (descriptor) => {
+  const entries = layoutOf(descriptor).exports(entryName(descriptor));
+  if (['icons-astro', 'icons-hono'].includes(descriptor.name))
+    return { ...entries, './motion': both('./dist/motion/index.d.mts', './dist/motion/index.mjs') };
+  return entries;
+};
 
 /**
  * Rollup configuration of the package, for the layouts the recipe bundles:
@@ -313,7 +318,13 @@ function bundleDefault(descriptor, pkg, entry) {
   const inputs = [`./src/${entry}.ts`];
 
   const bundles = [
-    { format: 'cjs', extension: 'cjs', inputs, external },
+    {
+      format: 'cjs',
+      extension: 'cjs',
+      inputs,
+      external,
+      splitChunks: ['icons-react', 'icons-vue', 'icons-preact'].includes(descriptor.name),
+    },
     {
       format: 'esm',
       extension: 'mjs',

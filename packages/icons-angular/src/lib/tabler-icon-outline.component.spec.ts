@@ -1,3 +1,4 @@
+import IconAlarm from '../icons/IconAlarm';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import defaultAttributes from '../defaultAttributes';
@@ -22,6 +23,25 @@ describe('TablerIconComponent', () => {
 
     fixture = TestBed.createComponent(TestHostComponent);
     hostComponent = fixture.componentInstance;
+  });
+
+  it('plays an animated outline on click and cancels it on teardown', async () => {
+    const animated = TestBed.createComponent(TablerIconComponent);
+    const cloned = structuredClone(IconAlarm);
+    expect(Object.keys(cloned)).toEqual(['name', 'type', 'nodes']);
+    expect(cloned).toEqual(IconAlarm);
+    animated.componentRef.setInput('icon', cloned);
+    animated.componentRef.setInput('motion', { trigger: 'click', preset: 'spin', speed: 0.1 });
+    animated.detectChanges();
+    const svg: SVGSVGElement = animated.nativeElement.querySelector('svg');
+    svg.dispatchEvent(new MouseEvent('click'));
+    for (let i = 0; i < 100 && !svg.getAnimations({ subtree: true }).length; i++)
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    const [animation] = svg.getAnimations({ subtree: true });
+    expect(animation.playbackRate).toBe(0.1);
+    animated.destroy();
+    await Promise.resolve();
+    expect(animation.playState).toBe('idle');
   });
 
   it('should create', () => {

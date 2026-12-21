@@ -47,7 +47,11 @@
       "default": "./dist/esm/icons/*.mjs"
     },
     "./dist/*": "./dist/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./motion": {
+      "types": "./dist/motion/index.d.mts",
+      "default": "./dist/motion/index.mjs"
+    }
   },
   "amdName": "TablerIconsHono",
   "sideEffects": false,

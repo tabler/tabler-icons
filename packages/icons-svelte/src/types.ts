@@ -1,3 +1,5 @@
+import type { IconAnimation } from './icons/motion/bridge.js';
+export type { IconAnimation };
 import type { SvelteComponent } from 'svelte';
 import type { SVGAttributes, SvelteHTMLElements } from 'svelte/elements';
 
@@ -5,7 +7,8 @@ export type Attrs = SVGAttributes<SVGSVGElement>;
 
 export type IconNode = [elementName: keyof SvelteHTMLElements, attrs: Attrs][];
 
-export interface IconProps extends Attrs {
+export interface IconProps extends Omit<Attrs, 'stroke'> {
+  motion?: IconAnimation;
   color?: string;
   size?: number | string;
   stroke?: number | string;

@@ -1,3 +1,4 @@
+import type { MotionBinding } from './icons/motion/bridge';
 import { h, toChildArray } from 'preact';
 import defaultAttributes from './defaultAttributes';
 import type { Icon, IconNode, IconProps } from './types';
@@ -7,6 +8,7 @@ const createPreactComponent = (
   iconName: string,
   iconNamePascal: string,
   iconNode: IconNode,
+  binding?: MotionBinding,
 ): Icon => {
   const Component = ({
     color = 'currentColor',
@@ -17,9 +19,17 @@ const createPreactComponent = (
     className = '',
     class: classes = '',
     style,
+    motion,
     ...rest
-  }: IconProps) =>
-    h(
+  }: IconProps) => {
+    const paths = iconNode.map(([tag, attrs]) => h(tag, attrs));
+    let group: SVGGElement | null = null;
+    const ref = (node: SVGGElement | null) => {
+      if (group) binding?.release(group);
+      if (node && motion) binding?.mount(node, motion);
+      group = node;
+    };
+    return h(
       'svg',
       {
         ...defaultAttributes[type],
@@ -44,11 +54,11 @@ const createPreactComponent = (
       },
       [
         title && h('title', {}, title),
-        ...iconNode.map(([tag, attrs]) => h(tag, attrs)),
+        motion && binding ? h('g', { ref }, paths) : paths,
         ...toChildArray(children),
       ],
     );
-
+  };
   Component.displayName = `${iconNamePascal}`;
 
   return Component;

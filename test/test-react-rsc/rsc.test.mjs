@@ -84,6 +84,15 @@ for (const [label, specifier] of Object.entries(ENTRIES)) {
     assert.match(props.className, /(^|\s)tabler-icon(\s|$)/);
   });
 
+  test(`${label}: motion renders the resting SVG without client event handlers`, async (t) => {
+    const { IconAlarm } = await import(specifier);
+    if (!IconAlarm) return t.skip('IconAlarm excluded by ICONS_LIMIT');
+    const props = await renderInRSC(React.createElement(IconAlarm, { motion: 'loop' }));
+    assert.equal(props.motion, undefined);
+    assert.match(props.className, /tabler-icon-alarm/);
+    assert.ok(JSON.stringify(props.children).includes('"path"'));
+  });
+
   test(`${label}: an icon renders in a Server Component with props applied`, async () => {
     const icons = await import(specifier);
     const [, Icon] = anyIcon(icons);

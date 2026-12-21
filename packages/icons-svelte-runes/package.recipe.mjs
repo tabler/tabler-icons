@@ -3,10 +3,14 @@
  * (.build/package-recipe.mjs) needs to know about this framework package.
  */
 
+import { generateMotion } from '../../.build/motion/generate.mjs';
+let motion;
 const componentTemplate = ({ type, name, children }) => {
+  motion ??= generateMotion('icons-svelte-runes');
+  const { imports, binding } = motion(name);
   return `\
 <script lang="ts">
-import Icon from '../Icon.svelte';
+${imports}import Icon from '../Icon.svelte';
 import type { IconNode, IconProps } from '../types.js';
 import type { Snippet } from 'svelte';
 
@@ -16,9 +20,10 @@ interface Props extends IconProps {
 
 let { children, ...props }: Props = $props();
 
+${binding ? 'const motionBinding = ' + binding + ';' : ''}
 const iconNode: IconNode = ${JSON.stringify(children)};
 </script>
-<Icon type="${type}" name="${name}" {...props} iconNode={iconNode} {children} />
+<Icon type="${type}" name="${name}" {...props} iconNode={iconNode}${binding ? ' {motionBinding}' : ''} {children} />
 `;
 };
 

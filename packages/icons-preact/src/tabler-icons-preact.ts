@@ -8,3 +8,4 @@ export { default as createPreactComponent } from './createPreactComponent';
 export { default as createPeactComponent } from './createPreactComponent';
 
 export type { Icon, IconNode, IconProps } from './types';
+export type { IconAnimation } from './types';

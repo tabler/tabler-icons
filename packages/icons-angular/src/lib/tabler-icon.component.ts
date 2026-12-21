@@ -9,8 +9,9 @@ import {
   Renderer2,
   signal,
 } from '@angular/core';
+import { motionFor, type MotionBinding } from '../icons/motion/bridge';
 import defaultAttributes from '../defaultAttributes';
-import { TablerIcon, TablerIconNode } from '../types';
+import { TablerIcon, TablerIconNode, type IconAnimation } from '../types';
 import { TABLER_ICON_CONFIG } from './tabler-icon.config';
 import { ITablerIconProvider, TABLER_ICONS } from './tabler-icon.provider';
 
@@ -51,6 +52,9 @@ export class TablerIconComponent {
    */
   color = input<string>();
 
+  /** Bare motion and true both enable hover and keyboard focus. */
+  motion = input<IconAnimation | ''>(false);
+
   /**
    * Stroke width for outline icons. Defaults to 2.
    */
@@ -87,8 +91,14 @@ export class TablerIconComponent {
   /** Names of the attributes set on the SVG by the last render. */
   private appliedAttributes: string[] = [];
 
+  private active?: { group: SVGGElement; binding: MotionBinding };
+  private stop() {
+    if (this.active) this.active.binding.release(this.active.group);
+    this.active = undefined;
+  }
   constructor() {
     this.destroyRef.onDestroy(() => {
+      this.stop();
       this.svgElement = null;
     });
 
@@ -102,11 +112,31 @@ export class TablerIconComponent {
 
       const icon = this.resolveIcon(iconData);
 
-      if (!this.svgElement || this.shouldRecreateSvg(icon)) {
+      const value = this.motion();
+      const animate = value === '' ? true : value;
+      const enabled = !!animate && icon.type === 'outline' && typeof window !== 'undefined';
+      if (!this.svgElement || this.shouldRecreateSvg(icon) || !!this.active !== enabled) {
+        this.stop();
         this.renderNewSvg(icon, color, stroke, size, className, extraAttributes);
+        if (enabled) {
+          // Keep the public icon descriptor plain data, even after cloning.
+          const name = icon.name;
+          const binding = motionFor(async () => {
+            const { loaders } = await import('../icons/motion/loaders');
+            if (!Object.prototype.hasOwnProperty.call(loaders, name))
+              return { attach: () => () => {} };
+            return loaders[name as keyof typeof loaders]();
+          });
+          const svg = this.svgElement!;
+          const group: SVGGElement = this.renderer.createElement('g', 'http://www.w3.org/2000/svg');
+          while (svg.firstChild) this.renderer.appendChild(group, svg.firstChild);
+          this.renderer.appendChild(svg, group);
+          this.active = { group, binding };
+        }
       } else {
         this.updateExistingSvg(icon, color, stroke, size, className, extraAttributes);
       }
+      if (animate && this.active) this.active.binding.mount(this.active.group, animate);
     });
   }
 

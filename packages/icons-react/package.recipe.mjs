@@ -3,10 +3,15 @@
  * (.build/package-recipe.mjs) needs to know about this framework package.
  */
 
+import { generateMotion } from '../../.build/motion/generate.mjs';
+let motion;
+
 const componentTemplate = ({ type, name, namePascal, children, svg }) => {
+  motion ??= generateMotion('icons-react');
   const svgBase64 = Buffer.from(svg).toString('base64');
+  const { imports, argument } = motion(name);
   return `\
-import createReactComponent from '../createReactComponent';
+${imports}import createReactComponent from '../createReactComponent';
 import { IconNode } from '../types';
 
 export const __iconNode: IconNode = ${JSON.stringify(children)}
@@ -17,7 +22,7 @@ export const __iconNode: IconNode = ${JSON.stringify(children)}
  * @see https://docs.tabler.io/icons/libraries/react - Documentation
  *
  */
-const Icon${namePascal} = /* @__PURE__ */ createReactComponent('${type}', '${name}', '${namePascal}', __iconNode);
+const Icon${namePascal} = /* @__PURE__ */ createReactComponent('${type}', '${name}', '${namePascal}', __iconNode${argument});
 
 export default Icon${namePascal};`;
 };

@@ -118,6 +118,41 @@ import dynamicImports from '@tabler/icons-hono/dynamic-imports';
 import iconsList from '@tabler/icons-hono/icons-list';
 ```
 
+## Animation
+
+Mark the icons in your server-rendered JSX.
+
+```tsx
+import { IconBell, IconHeart } from '@tabler/icons-hono';
+
+const Example = () => (
+  <div>
+    <IconBell motion />
+    <IconHeart motion={{ trigger: 'click', preset: 'pulse' }} />
+  </div>
+);
+```
+
+Call this once in your browser entry point on pages that use animations.
+Pages without that entry display ordinary SVG.
+
+```ts
+import { initMotion } from '@tabler/icons-hono/motion';
+initMotion();
+```
+
+Set `motion` to true or `hover` for mouse entry and focus, `click` for
+click or tap, or `loop` to repeat. The options object accepts `trigger`,
+a positive `speed` multiplier, `delay` in milliseconds and an optional `preset`
+such as `spin`, `draw` or `pulse`. Omit the preset to use the icon's own motion.
+
+`initMotion()` watches for new icons, including after client-side navigation.
+Pass a container to limit its scope. The returned function disconnects the
+observer, removes listeners and restores the original SVGs.
+
+Icons without a motion definition remain static. With reduced motion enabled,
+hover and loops stay off and clicks use a brief opacity change.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons-hono/README.md).

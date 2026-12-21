@@ -1,3 +1,5 @@
+import type { IconAnimation } from './icons/motion/bridge';
+export type { IconAnimation };
 import type { Child, FC } from 'hono/jsx';
 
 export type IconNode = [elementName: string, attrs: Record<string, string>][];
@@ -7,6 +9,7 @@ export interface IconProps {
   size?: string | number;
   stroke?: string | number;
   title?: string;
+  motion?: IconAnimation;
   /** A class name, or one made with `css` from `hono/css`. */
   class?: string | Promise<string>;
   className?: string | Promise<string>;

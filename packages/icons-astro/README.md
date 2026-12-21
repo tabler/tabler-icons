@@ -71,6 +71,36 @@ Pass props to adjust the icon:
 
 Any other attribute is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.
 
+## Animation
+
+The component renders SVG on the server. Add this script once in a layout
+that uses motion. Static layouts can omit the script entirely.
+
+```astro
+---
+import { IconBell, IconHeart } from '@tabler/icons-astro';
+---
+<IconBell motion />
+<IconHeart motion={{ trigger: 'click', preset: 'pulse' }} />
+
+<script>
+  import { initMotion } from '@tabler/icons-astro/motion';
+  initMotion();
+</script>
+```
+
+Set `motion` to true or `hover` for mouse entry and focus, `click` for
+click or tap, or `loop` to repeat. The options object accepts `trigger`,
+a positive `speed` multiplier, `delay` in milliseconds and an optional `preset`
+such as `spin`, `draw` or `pulse`. Omit the preset to use the icon's own motion.
+
+`initMotion()` watches for new icons, including after client-side navigation.
+Pass a container to limit its scope. The returned function disconnects the
+observer, removes listeners and restores the original SVGs.
+
+Icons without a motion definition remain static. With reduced motion enabled,
+hover and loops stay off and clicks use a brief opacity change.
+
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). Caught a mistake in this page? [Edit it on GitHub](https://github.com/tabler/tabler-icons/blob/main/packages/icons-astro/README.md).

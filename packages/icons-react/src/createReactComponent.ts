@@ -1,3 +1,4 @@
+import type { MotionBinding } from './icons/motion/bridge';
 import { forwardRef, createElement } from 'react';
 import defaultAttributes from './defaultAttributes';
 import type { IconNode, IconProps } from './types';
@@ -7,6 +8,7 @@ const createReactComponent = (
   iconName: string,
   iconNamePascal: string,
   iconNode: IconNode,
+  binding?: MotionBinding,
 ) => {
   const Component = forwardRef<SVGSVGElement, IconProps>(
     (
@@ -17,11 +19,25 @@ const createReactComponent = (
         title,
         className,
         children,
+        motion,
         ...rest
       }: IconProps,
       ref,
-    ) =>
-      createElement(
+    ) => {
+      let paths = iconNode.map(([tag, attrs]) => createElement(tag, attrs));
+      if (motion && binding) {
+        let current: SVGGElement | null = null;
+        const groupRef =
+          typeof window === 'undefined'
+            ? undefined
+            : (group: SVGGElement | null) => {
+                if (current) binding.release(current);
+                if (group) binding.mount(group, motion);
+                current = group;
+              };
+        paths = [createElement('g', { key: 'motion', ref: groupRef }, paths)];
+      }
+      return createElement(
         'svg',
         {
           ref,
@@ -46,10 +62,11 @@ const createReactComponent = (
         },
         [
           title && createElement('title', { key: 'svg-title' }, title),
-          ...iconNode.map(([tag, attrs]) => createElement(tag, attrs)),
+          ...paths,
           ...(Array.isArray(children) ? children : [children]),
         ],
-      ),
+      );
+    },
   );
 
   Component.displayName = `${iconNamePascal}`;
