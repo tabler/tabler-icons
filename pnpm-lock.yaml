@@ -316,27 +316,6 @@ importers:
         specifier: ^4.13.23
         version: 4.13.23
 
-  packages/icons-motion:
-    devDependencies:
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.0)
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      vue:
-        specifier: ^3.5.46
-        version: 3.5.46(typescript@6.0.3)
-
   packages/icons-pdf:
     dependencies:
       '@tabler/icons':

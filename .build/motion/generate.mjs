@@ -32,11 +32,8 @@ export function generateMotion(
   mkdirSync(join(dir, 'data'), { recursive: true });
   generatePresets(dir);
   for (const file of ['player', 'render', 'index', 'component', 'bridge', 'attach']) {
-    const src = join(PACKAGES_DIR, 'icons-motion/src', file + '.ts');
-    writeFileSync(
-      join(dir, file + '.ts'),
-      readFileSync(src, 'utf8').replaceAll(".js'", extension + "'"),
-    );
+    const source = readFileSync(new URL('runtime/' + file + '.ts', import.meta.url), 'utf8');
+    writeFileSync(join(dir, file + '.ts'), source.replaceAll(".js'", extension + "'"));
   }
   for (const [name, { paths, tracks }] of Object.entries(icons)) {
     writeFileSync(

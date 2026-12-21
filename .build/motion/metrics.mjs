@@ -49,7 +49,6 @@ export function changedIcons(files) {
     files.some(
       (file) =>
         file.startsWith('.build/motion/') ||
-        file.startsWith('packages/icons-motion/') ||
         ['.build/add-variants-addons.mjs', '.build/helpers.mjs'].includes(file),
     )
   )

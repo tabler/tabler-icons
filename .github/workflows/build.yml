@@ -84,7 +84,9 @@ jobs:
         run: pnpm run test:build
 
       - name: Test animated SVGs in Chrome
-        run: pnpm run motion:test
+        run: |
+          pnpm run motion:test
+          node --test .build/motion/runtime.test.mjs
 
       - name: Build
         env:

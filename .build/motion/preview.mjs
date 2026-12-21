@@ -30,9 +30,7 @@ export function readMotion(selected = null) {
 let runtime;
 export function renderPreview(icons) {
   runtime ??= buildSync({
-    entryPoints: [
-      fileURLToPath(new URL('../../packages/icons-motion/src/index.ts', import.meta.url)),
-    ],
+    entryPoints: [fileURLToPath(new URL('runtime/index.ts', import.meta.url))],
     bundle: true,
     write: false,
     format: 'iife',

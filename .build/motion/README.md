@@ -1,6 +1,6 @@
 # Tabler Motion
 
-See [React](../../packages/icons-react/README.md#animation) and [Vue](../../packages/icons-vue/README.md#animation) for the public motion prop. The shared [motion runtime](../../packages/icons-motion/README.md) is private.
+See [React](../../packages/icons-react/README.md#animation) and [Vue](../../packages/icons-vue/README.md#animation) for the public motion prop. The packages copy the shared player from [runtime](runtime) at build time.
 
 Preact, SolidJS, Angular and both Svelte packages also support `motion`.
 For server-rendered pages, see the client setup in [Astro](../../packages/icons-astro/README.md#animation),
