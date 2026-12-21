@@ -54,7 +54,7 @@ export const findFamily = (newIcons, baseElements, minSize = 3) => {
     // A badge has to leave a body behind, or the members are just the same icon.
     if (!badge.length || members.some((m) => m.elements.length === badge.length)) continue;
     if (!best || members.length > best.members.length) {
-      best = { suffix, badgeSize: badge.length, members };
+      best = { suffix, badgeSize: badge.length, members, spotlight: members[0].name };
     }
   }
   return best;

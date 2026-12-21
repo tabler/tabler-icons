@@ -62,11 +62,17 @@ await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(300);
 if (errors.length) throw new Error(errors.join('\n'));
 
-const duration = await page.evaluate(() => window.DURATION);
+// The page exposes render(t) and DURATION on window (see index.html).
+/** @type {() => number} */
+const getDuration = () => /** @type {any} */ (window).DURATION;
+/** @type {(t: number) => void} */
+const renderAt = (t) => /** @type {any} */ (window).render(t);
+
+const duration = await page.evaluate(getDuration);
 
 if (argv.stills) {
   for (const t of argv.stills.split(',').map(Number)) {
-    await page.evaluate((t) => window.render(t), t);
+    await page.evaluate(renderAt, t);
     const file = path.join(OUT, `still-${t}.png`);
     await page.screenshot({ path: file });
     console.log(file);
@@ -118,7 +124,7 @@ if (argv.stills) {
   );
   const frames = Math.round(duration * FPS);
   for (let i = 0; i < frames; i++) {
-    await page.evaluate((t) => window.render(t), i / FPS);
+    await page.evaluate(renderAt, i / FPS);
     const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (i % 120 === 0) console.log(`frame ${i}/${frames}`);
