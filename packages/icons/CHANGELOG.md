@@ -1,5 +1,34 @@
 # @tabler/icons
 
+## 3.61.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/brush-paint`
+  - `outline/creditcard-numbers`
+  - `outline/loader-dense`
+  - `outline/loader-slow`
+  - `outline/moon-first-quarter`
+  - `outline/moon-full`
+  - `outline/moon-last-quarter`
+  - `outline/moon-new`
+  - `outline/moon-waning-crescent`
+  - `outline/moon-waning-gibbous`
+  - `outline/moon-waxing-crescent`
+  - `outline/moon-waxing-gibbous`
+  - `outline/person-mind-body`
+  - `outline/starburst`
+  - `outline/tray-arrow-down`
+  - `outline/tray-arrow-up`
+  - `outline/tray-empty`
+  - `outline/tray-filled`
+
+### Patch Changes
+
+- [#1704](https://github.com/tabler/tabler-icons/pull/1704) [`cea4b41`](https://github.com/tabler/tabler-icons/commit/cea4b41971ac4f5734b9304f9d9bd7ffd0750b32) - Updated `history` and `history-off` icons with a counterclockwise arrow and `clock` hands.
+
 ## 3.60.0
 
 ### Minor Changes
