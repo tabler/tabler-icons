@@ -15,12 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://tabler.io/icons"><strong>Browse all icons at tabler.io &rarr;</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/@tabler/icons-svelte-runes"><img src="https://img.shields.io/npm/v/@tabler/icons-svelte-runes" alt="Latest release"></a>
-  <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@tabler/icons-svelte-runes.svg" alt="License"></a>
+  <a href="https://tabler.io/icons">Browse icons</a> ·
+  <a href="https://tabler.io/docs/icons">Documentation</a> ·
+  <a href="https://www.npmjs.com/package/@tabler/icons-svelte-runes">npm</a> ·
+  <a href="https://github.com/tabler/tabler-icons/releases">Releases</a>
 </p>
 
 ## Sponsors
