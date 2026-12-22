@@ -411,13 +411,26 @@ export const isRsvgConvertAvailable = () => {
   }
 };
 
-export const createScreenshot = (filePath, retina = true) => {
+// librsvg cannot render images larger than this on either side
+const MAX_IMAGE_SIZE = 32767;
+
+/**
+ * Render an SVG file to PNG at 2x (and 4x when `retina` is set)
+ *
+ * @param filePath path of the SVG file
+ * @param retina
+ * @param height height of the SVG; when given, the zoom is lowered as needed to
+ *   keep the image within the librsvg size limit
+ */
+export const createScreenshot = (filePath, retina = true, height = 0) => {
   if (!isRsvgConvertAvailable()) {
     console.log(`\nWarning: rsvg-convert not found. Skipping screenshot of ${filePath}.`);
     return;
   }
 
-  const convert = (zoom, suffix) =>
+  const convert = (maxZoom, suffix) => {
+    const zoom = String(height ? Math.min(maxZoom, (MAX_IMAGE_SIZE - 1) / height) : maxZoom);
+
     execFileSync('rsvg-convert', [
       '-x',
       zoom,
@@ -427,11 +440,12 @@ export const createScreenshot = (filePath, retina = true) => {
       '-o',
       filePath.replace('.svg', `${suffix}.png`),
     ]);
+  };
 
-  convert('2', '');
+  convert(2, '');
 
   if (retina) {
-    convert('4', '@2x');
+    convert(4, '@2x');
   }
 };
 
@@ -446,6 +460,16 @@ export const createSvgSymbol = (svg, name, stroke) => {
     .trim();
 };
 
+const escapeXml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Render icons into a single SVG (and PNG) grid
+ *
+ * @param files paths of the icons, in the order they are drawn
+ * @param destFile path of the SVG file
+ * @param options `getGroup` returns the group name of a file; when set, icons
+ *   are split into alphabetical groups, each under its own heading
+ */
 export const generateIconsPreview = async function (
   files,
   destFile,
@@ -457,39 +481,49 @@ export const generateIconsPreview = async function (
     png = true,
     stroke = 2,
     retina = true,
+    getGroup = undefined,
   } = {},
 ) {
   const padding = 20,
-    iconSize = 24;
+    iconSize = 24,
+    step = iconSize + padding,
+    headingHeight = 40,
+    groupGap = 24;
 
-  const iconsCount = files.length,
-    rowsCount = Math.ceil(iconsCount / columnsCount),
-    width = columnsCount * (iconSize + padding) + 2 * paddingOuter - padding,
-    height = rowsCount * (iconSize + padding) + 2 * paddingOuter - padding;
+  const groups = new Map();
+  files.forEach((file) => {
+    const group = getGroup ? getGroup(file) : '';
+    groups.set(group, [...(groups.get(group) ?? []), file]);
+  });
+
+  const width = columnsCount * step + 2 * paddingOuter - padding;
 
   let svgContentSymbols = '',
     svgContentIcons = '',
-    x = paddingOuter,
     y = paddingOuter;
 
-  files.forEach(function (file, i) {
-    const name = file.replace(/^(.*)\/([^/]+)\/([^.]+).svg$/g, '$2-$3');
+  [...groups]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([group, groupFiles], groupIndex) => {
+      if (getGroup) {
+        y += groupIndex > 0 ? groupGap : 0;
+        svgContentIcons += `\t<text x="${paddingOuter}" y="${y + 18}" fill="currentColor" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">${escapeXml(group)}<tspan dx="8" font-size="14" font-weight="400" fill-opacity=".6">${groupFiles.length}</tspan></text>\n`;
+        y += headingHeight;
+      }
 
-    let svgFile = readFileSync(file),
-      svgFileContent = svgFile.toString();
+      groupFiles.forEach((file, i) => {
+        const name = file.replace(/^(.*)\/([^/]+)\/([^.]+).svg$/g, '$2-$3');
+        const x = paddingOuter + (i % columnsCount) * step;
+        const iconY = y + Math.floor(i / columnsCount) * step;
 
-    svgFileContent = createSvgSymbol(svgFileContent, name, stroke);
+        svgContentSymbols += `\t${createSvgSymbol(readFileSync(file, 'utf-8'), name, stroke)}\n`;
+        svgContentIcons += `\t<use xlink:href="#${name}" x="${x}" y="${iconY}" width="${iconSize}" height="${iconSize}" />\n`;
+      });
 
-    svgContentSymbols += `\t${svgFileContent}\n`;
-    svgContentIcons += `\t<use xlink:href="#${name}" x="${x}" y="${y}" width="${iconSize}" height="${iconSize}" />\n`;
+      y += Math.ceil(groupFiles.length / columnsCount) * step - padding;
+    });
 
-    x += padding + iconSize;
-
-    if (i % columnsCount === columnsCount - 1) {
-      x = paddingOuter;
-      y += padding + iconSize;
-    }
-  });
+  const height = y + paddingOuter;
 
   const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="color: ${color}"><rect x="0" y="0" width="${width}" height="${height}" fill="${background}"></rect>\n${svgContentSymbols}\n${svgContentIcons}\n</svg>`;
 
@@ -498,7 +532,7 @@ export const generateIconsPreview = async function (
   writeFileSync(destFile, svgContent);
 
   if (png) {
-    await createScreenshot(destFile, retina);
+    await createScreenshot(destFile, retina, height);
   }
 };
 
