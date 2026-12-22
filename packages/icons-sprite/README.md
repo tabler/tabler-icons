@@ -53,9 +53,11 @@ Reference an icon from the sprite by its name prefixed with `tabler-`. Replace `
 
 ```html
 <svg width="24" height="24">
-  <use xlink:href="path/to/tabler-sprite.svg#tabler-activity" />
+  <use href="path/to/tabler-sprite.svg#tabler-activity" />
 </svg>
 ```
+
+Serve the sprite from the same origin as your page. Browsers do not load `<use>` references from another origin.
 
 The package ships three sprites in the `dist` directory:
 
@@ -67,9 +69,22 @@ The package ships three sprites in the `dist` directory:
 
 ## CDN
 
+Browsers do not load `<use>` references from another origin, so you cannot link to the sprite on a CDN directly. Fetch the file, add it to the page, and reference icons by their id:
+
 ```html
+<script>
+  fetch('https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@latest/dist/tabler-sprite.svg')
+    .then((response) => response.text())
+    .then((svg) => {
+      const sprite = document.createElement('div');
+      sprite.hidden = true;
+      sprite.innerHTML = svg;
+      document.body.prepend(sprite);
+    });
+</script>
+
 <svg width="24" height="24">
-  <use xlink:href="https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@latest/dist/tabler-sprite.svg#tabler-activity" />
+  <use href="#tabler-activity" />
 </svg>
 ```
 

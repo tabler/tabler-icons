@@ -73,9 +73,9 @@ Pass props to adjust the icon:
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | _number | string_ | 24 | Width and height of the icon |
+| `size` | _number \| string_ | 24 | Width and height of the icon |
 | `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
-| `stroke` | _number | string_ | 2 | Stroke width, outline icons only |
+| `stroke` | _number \| string_ | 2 | Stroke width, outline icons only |
 | `class` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}` |
 
 Any other attribute is forwarded to the rendered `<svg>` element.

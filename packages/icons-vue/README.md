@@ -87,9 +87,9 @@ export default {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | _number | string_ | 24 | Width and height of the icon |
+| `size` | _number \| string_ | 24 | Width and height of the icon |
 | `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
-| `stroke` | _number | string_ | 2 | Stroke width, outline icons only |
+| `stroke` | _number \| string_ | 2 | Stroke width, outline icons only |
 | `title` | _string_ | – | Adds a `<title>` element for accessibility |
 
 Any other attribute, such as `class` or `style`, is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.

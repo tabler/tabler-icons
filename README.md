@@ -29,7 +29,7 @@
 If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
-  <img src="https://raw.githubusercontent.com/tabler/sponsors/main/sponsors.svg" alt="Tabler sponsors">
+  <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
 </a>
 
 ## Preview
@@ -68,7 +68,7 @@ Tabler Icons is distributed as a set of official packages, one for each format a
 | [`@tabler/icons-preact`](https://www.npmjs.com/package/@tabler/icons-preact) | Preact components | [Preact](https://github.com/tabler/tabler-icons/tree/main/packages/icons-preact) |
 | [`@tabler/icons-hono`](https://www.npmjs.com/package/@tabler/icons-hono) | Hono JSX components | [Hono](https://github.com/tabler/tabler-icons/tree/main/packages/icons-hono) |
 | [`@tabler/icons-vue`](https://www.npmjs.com/package/@tabler/icons-vue) | Vue 3 components | [Vue](https://github.com/tabler/tabler-icons/tree/main/packages/icons-vue) |
-| [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte) | Svelte 4 components | [Svelte](https://github.com/tabler/tabler-icons/tree/main/packages/icons-svelte) |
+| [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte) | Svelte 3 and 4 components | [Svelte](https://github.com/tabler/tabler-icons/tree/main/packages/icons-svelte) |
 | [`@tabler/icons-svelte-runes`](https://www.npmjs.com/package/@tabler/icons-svelte-runes) | Svelte 5 components (runes) | [Svelte 5](https://github.com/tabler/tabler-icons/tree/main/packages/icons-svelte-runes) |
 | [`@tabler/icons-solidjs`](https://www.npmjs.com/package/@tabler/icons-solidjs) | SolidJS components | [SolidJS](https://github.com/tabler/tabler-icons/tree/main/packages/icons-solidjs) |
 | [`@tabler/icons-astro`](https://www.npmjs.com/package/@tabler/icons-astro) | Astro components | [Astro](https://github.com/tabler/tabler-icons/tree/main/packages/icons-astro) |
@@ -150,9 +150,11 @@ Install [`@tabler/icons-sprite`](https://www.npmjs.com/package/@tabler/icons-spr
 
 ```html
 <svg width="24" height="24">
-  <use xlink:href="path/to/tabler-sprite.svg#tabler-activity" />
+  <use href="path/to/tabler-sprite.svg#tabler-activity" />
 </svg>
 ```
+
+Serve the sprite from the same origin as your page. Browsers do not load `<use>` references from another origin.
 
 The package also ships `tabler-sprite-filled.svg` for filled icons and `tabler-sprite-nostroke.svg` for outline icons without a fixed stroke width.
 
@@ -266,7 +268,7 @@ export default {
 
 ### Svelte
 
-For Svelte 4 and earlier, use [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte):
+For Svelte 3 and 4, use [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte):
 
 ```svelte
 <script lang="ts">
@@ -335,9 +337,22 @@ All published packages are available from [jsDelivr](https://www.jsdelivr.com/pa
 
 ### SVG sprite
 
+Browsers do not load `<use>` references from another origin, so you cannot link to the sprite on a CDN directly. Fetch the file, add it to the page, and reference icons by their id:
+
 ```html
+<script>
+  fetch('https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@latest/dist/tabler-sprite.svg')
+    .then((response) => response.text())
+    .then((svg) => {
+      const sprite = document.createElement('div');
+      sprite.hidden = true;
+      sprite.innerHTML = svg;
+      document.body.prepend(sprite);
+    });
+</script>
+
 <svg width="24" height="24">
-  <use xlink:href="https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@latest/dist/tabler-sprite.svg#tabler-activity" />
+  <use href="#tabler-activity" />
 </svg>
 ```
 
