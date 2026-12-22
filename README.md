@@ -218,13 +218,49 @@ const MyComponent = () => {
 
 `@tabler/icons-react` ships its own TypeScript declarations.
 
-The same API is available for [Preact](https://www.npmjs.com/package/@tabler/icons-preact), [Hono](https://www.npmjs.com/package/@tabler/icons-hono), [SolidJS](https://www.npmjs.com/package/@tabler/icons-solidjs), and [React Native](https://www.npmjs.com/package/@tabler/icons-react-native):
+### React Native
+
+Components are available through the [`@tabler/icons-react-native`](https://www.npmjs.com/package/@tabler/icons-react-native) package and render with [`react-native-svg`](https://github.com/software-mansion/react-native-svg), which you need to install as well. The stroke width prop is `strokeWidth`.
+
+```jsx
+import { IconArrowLeft } from '@tabler/icons-react-native';
+
+const MyComponent = () => {
+  return <IconArrowLeft color="red" size={48} strokeWidth={1.5} />;
+};
+```
+
+Metro does not remove unused exports by default. See the [package documentation](https://github.com/tabler/tabler-icons/tree/main/packages/icons-react-native) for importing icons one by one.
+
+### Preact
+
+Components are available through the [`@tabler/icons-preact`](https://www.npmjs.com/package/@tabler/icons-preact) package, with the same props as the React components.
 
 ```jsx
 import { IconArrowDown } from '@tabler/icons-preact';
-import { IconArrowUp } from '@tabler/icons-hono';
-import { IconArrowRight } from '@tabler/icons-solidjs';
-import { IconArrowLeft } from '@tabler/icons-react-native';
+
+const MyComponent = () => {
+  return <IconArrowDown color="red" size={48} stroke={1.5} />;
+};
+```
+
+### Hono
+
+Components for [Hono JSX](https://hono.dev/docs/guides/jsx) are available through the [`@tabler/icons-hono`](https://www.npmjs.com/package/@tabler/icons-hono) package. On the server they render to an inline `<svg>` in the HTML response, and they also work with `hono/jsx/dom` in the browser.
+
+```tsx
+import { Hono } from 'hono';
+import { IconArrowDown } from '@tabler/icons-hono';
+
+const app = new Hono();
+
+app.get('/', (c) =>
+  c.html(
+    <button type="button">
+      <IconArrowDown /> Download
+    </button>,
+  ),
+);
 ```
 
 ### Vue
@@ -287,6 +323,18 @@ For Svelte 5, use [`@tabler/icons-svelte-runes`](https://www.npmjs.com/package/@
 <IconHeart color="crimson" class="p-1" size={96} stroke={2} />
 ```
 
+### SolidJS
+
+Components are available through the [`@tabler/icons-solidjs`](https://www.npmjs.com/package/@tabler/icons-solidjs) package.
+
+```jsx
+import { IconArrowRight } from '@tabler/icons-solidjs';
+
+const MyComponent = () => {
+  return <IconArrowRight color="red" size={48} stroke={1.5} />;
+};
+```
+
 ### Astro
 
 Components are available through the [`@tabler/icons-astro`](https://www.npmjs.com/package/@tabler/icons-astro) package.
@@ -320,6 +368,14 @@ Import `TablerIconComponent` in any component that renders icons, then reference
 ```
 
 See the [package documentation](https://github.com/tabler/tabler-icons/tree/main/packages/icons-angular) for `NgModule` usage and global configuration.
+
+### PNG, PDF and EPS
+
+The icons are also published as image files in [`@tabler/icons-png`](https://www.npmjs.com/package/@tabler/icons-png), [`@tabler/icons-pdf`](https://www.npmjs.com/package/@tabler/icons-pdf) and [`@tabler/icons-eps`](https://www.npmjs.com/package/@tabler/icons-eps). Each package keeps its files in `icons/outline` and `icons/filled`. PNG icons are rendered at 240x240 pixels with a transparent background.
+
+```html
+<img src="node_modules/@tabler/icons-png/icons/outline/home.png" alt="Home" width="24" height="24" />
+```
 
 ## CDN
 
@@ -358,6 +414,14 @@ Browsers do not load `<use>` references from another origin, so you cannot link 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 ```
+
+### PNG, PDF and EPS
+
+```html
+<img src="https://cdn.jsdelivr.net/npm/@tabler/icons-png@latest/icons/outline/home.png" alt="Home" width="24" height="24" />
+```
+
+PDF and EPS files follow the same pattern, for example `https://cdn.jsdelivr.net/npm/@tabler/icons-pdf@latest/icons/outline/home.pdf`.
 
 ## Stroke width
 
