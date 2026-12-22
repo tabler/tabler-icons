@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Implementation of the Tabler Icons library for Svelte applications.
+  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as Svelte components.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
   <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
@@ -78,7 +78,7 @@ Any other attribute is forwarded to the rendered `<svg>` element. The package sh
 
 ## Importing individual icons
 
-Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component (more than 6,000) before it can drop them, though, which slows down builds. To avoid that, import each icon from its own file:
+Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component before it can drop the unused ones, though, and with thousands of icons that slows down builds. To avoid that, import each icon from its own file:
 
 ```svelte
 <script lang="ts">

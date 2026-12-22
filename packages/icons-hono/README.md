@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Implementation of the Tabler Icons library for <a href="https://hono.dev">Hono</a> JSX, on the server and in the browser.
+  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as <a href="https://hono.dev">Hono</a> JSX components, on the server and in the browser.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
   <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">

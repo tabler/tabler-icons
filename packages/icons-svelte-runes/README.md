@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Implementation of the Tabler Icons library for Svelte 5 applications using runes.
+  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as Svelte 5 components, built with runes.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
   <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
@@ -82,7 +82,7 @@ Any other attribute is forwarded to the rendered `<svg>` element.
 
 ## Importing individual icons
 
-Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component (more than 6,000) before it can drop them, though, which slows down builds. To avoid that, import each icon from its own file:
+Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component before it can drop the unused ones, though, and with thousands of icons that slows down builds. To avoid that, import each icon from its own file:
 
 ```svelte
 <script lang="ts">
@@ -113,7 +113,7 @@ export default defineConfig({
 
 ## TypeScript
 
-The package includes full TypeScript definitions. Icons are typed as Svelte 5 `Component<IconProps>`:
+The package includes TypeScript definitions. Icons are typed as Svelte 5 `Component<IconProps>`:
 
 ```ts
 import type { Icon } from '@tabler/icons-svelte-runes';
@@ -190,7 +190,7 @@ The API is identical, so only the package name changes:
 + import { IconHeart } from '@tabler/icons-svelte-runes';
 ```
 
-Internally this package uses `$props()` instead of `export let` and `$derived` for computed values, which makes it a better fit for Svelte 5's fine-grained reactivity.
+Internally this package uses `$props()` instead of `export let` and `$derived` for computed values.
 
 ## Contributing
 

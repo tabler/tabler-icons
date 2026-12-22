@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  Implementation of the Tabler Icons library for Angular applications.
+  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons for Angular, rendered with one <code>&lt;tabler-icon&gt;</code> component.
 </p>
 
 <p align="center">
@@ -25,15 +25,15 @@
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
   <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
 </a>
 
-## Prerequisites
+## Requirements
 
-- **Angular:** `>=21.0.0` (`@angular/core` and `@angular/common`).
+This package needs Angular 21 or later (`@angular/core` and `@angular/common` `>=21.0.0`).
 
 ## Installation
 
@@ -53,17 +53,17 @@ You can also [download the latest release from GitHub](https://github.com/tabler
 
 ## Usage
 
-The package is built with ES modules and is tree-shakable. You choose which icons to include.
+The package is built with ES modules, so only the icons you import end up in your bundle.
 
-You can provide icons via `provideTablerIcons()`, or pass `TablerIcon` objects directly to the component.
+There are two ways to render an icon. Register icons with `provideTablerIcons()` and refer to them by name in templates, or pass a `TablerIcon` object straight to the component.
 
-Icons are exported as `Icon…` named symbols from `@tabler/icons-angular`. Legacy/alternate names are re-exported from the same package as additional `Icon…` symbols (e.g. `Icon123`).
+Every icon is a named export of `@tabler/icons-angular` that starts with `Icon`, for example `IconHome`. Old icon names are exported the same way.
 
-### I. Using the provider (icon names in templates)
+### Registering icons by name
 
-#### 1a. Standalone applications (recommended)
+#### Standalone applications
 
-In `main.ts`:
+This is the recommended setup. Register the icons in `main.ts`:
 
 ```ts
 import { provideTablerIcons, IconBrandAngular, IconHome } from '@tabler/icons-angular';
@@ -75,9 +75,9 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-Add any number of icons by including more `Icon*` imports in the object passed to `provideTablerIcons()`.
+Add more icons by passing more `Icon*` imports to `provideTablerIcons()`.
 
-Or in a route configuration:
+You can also register icons for a single route:
 
 ```ts
 import { IconBrandAngular, provideTablerIcons } from '@tabler/icons-angular';
@@ -91,7 +91,7 @@ export const routes: Routes = [
 ];
 ```
 
-In any component that uses icons, import `TablerIconComponent` into that component’s `imports` array (standalone-style components, including the root app component):
+Then add `TablerIconComponent` to the `imports` array of every component that renders icons, including the root component:
 
 ```ts
 import { TablerIconComponent } from '@tabler/icons-angular';
@@ -103,9 +103,9 @@ import { TablerIconComponent } from '@tabler/icons-angular';
 export class DemoComponent {}
 ```
 
-#### 1b. NgModule-based applications
+#### NgModule applications
 
-Angular 21 still supports `NgModule`. Import `TablerIconComponent` into the module’s `imports` and register `provideTablerIcons()` / `provideTablerIconConfig()` in the module’s `providers` the same way as with `bootstrapApplication`.
+Angular 21 still supports `NgModule`. Add `TablerIconComponent` to the module's `imports`, and pass `provideTablerIcons()` and `provideTablerIconConfig()` to its `providers`, as you would with `bootstrapApplication`.
 
 ```ts
 import { TablerIconComponent, provideTablerIcons, IconBrandAngular, IconHome } from '@tabler/icons-angular';
@@ -118,16 +118,18 @@ import { TablerIconComponent, provideTablerIcons, IconBrandAngular, IconHome } f
 export class AppModule {}
 ```
 
-#### 2. Use the icon in a template (by name)
+#### Using an icon in a template
+
+Refer to a registered icon by its name, with or without the `icon-` prefix:
 
 ```html
 <tabler-icon icon="brand-angular" />
 <tabler-icon icon="icon-brand-angular" />
 ```
 
-### II. Passing an icon object (no provider)
+### Passing an icon object
 
-#### 1. Import `TablerIconComponent` (standalone component or `NgModule`)
+Without a provider, import the icon and keep it in a component property:
 
 ```ts
 import { TablerIconComponent, IconBrandAngular } from '@tabler/icons-angular';
@@ -141,15 +143,15 @@ export class AppComponent {
 }
 ```
 
-If you use `NgModule`, import `TablerIconComponent` in the module’s `imports` instead. You do not need `provideTablerIcons()` when you only bind `[icon]` to imported `TablerIcon` objects.
-
-#### 2. Use the icon in a template (by reference)
+Then bind the property to the `icon` input:
 
 ```html
 <tabler-icon [icon]="iconBrandAngular" />
 ```
 
-### III. Importing individual icons
+If you use `NgModule`, add `TablerIconComponent` to the module's `imports` instead. You do not need `provideTablerIcons()` when you only bind `[icon]` to imported `TablerIcon` objects.
+
+### Importing individual icons
 
 Every icon is also available from its own path, so a single icon can be loaded without the rest of the package:
 
@@ -171,21 +173,16 @@ const { default: icon } = await dynamicImports['brand-angular']();
 
 The component uses Angular `input()` APIs (signal inputs) and supports both outline and filled icon types.
 
-| name            | type                              | default      |
-| --------------- | --------------------------------- | ------------ |
-| `icon`          | _TablerIcon \| string_            | _(required)_ |
-| `size`          | _number_                          | 24           |
-| `color`         | _string_                          | currentColor |
-| `stroke`        | _number_                          | 2            |
-| `svgClass`      | _string_                          | —            |
-| `svgAttributes` | _Record<string, string \| number \| undefined>_ | —            |
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | _TablerIcon \| string_ | required | A `TablerIcon` object, or the name of an icon registered with `provideTablerIcons()` |
+| `size` | _number_ | 24 | Width and height of the icon in pixels |
+| `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
+| `stroke` | _number_ | 2 | Stroke width, outline icons only |
+| `svgClass` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{name}` |
+| `svgAttributes` | _Record<string, string \| number \| undefined>_ | – | Extra attributes for the `<svg>` element, such as `aria-label` or `role` |
 
-- **`icon`** — Icon to display. Pass a `TablerIcon` object (e.g. from an import) or a string name when using `provideTablerIcons()`.
-- **`size`** — Width and height of the icon in pixels.
-- **`color`** — For outline icons this sets the stroke color; for filled icons it sets the fill color.
-- **`stroke`** — Stroke width for outline icons. Has no effect on filled icons.
-- **`svgClass`** — Extra CSS classes to apply to the SVG element (in addition to `tabler-icon` and `tabler-icon-{name}`).
-- **`svgAttributes`** — Extra attributes to apply to the SVG element (e.g. `aria-label`, `role`) for accessibility. Component-managed attributes (`size`, `color`, `stroke`, etc.) always take precedence and cannot be overridden.
+`svgAttributes` cannot override the attributes the component sets from `size`, `color` and `stroke`.
 
 ```html
 <tabler-icon icon="brand-angular" [size]="48" color="blue" [stroke]="1.75" svgClass="my-icon" />

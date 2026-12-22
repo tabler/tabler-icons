@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  A set of <!--icons-count-->7027<!--/icons-count--> free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+  A set of <!--icons-count-->7027<!--/icons-count--> free, MIT-licensed SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
   <img src="https://raw.githubusercontent.com/tabler/sponsors/main/sponsors.svg" alt="Tabler sponsors">
@@ -324,7 +324,7 @@ See the [package documentation](https://github.com/tabler/tabler-icons/tree/main
 
 ## CDN
 
-All published packages are available from [jsDelivr](https://www.jsdelivr.com/package/npm/@tabler/icons). Replace `latest` with a specific version number (for example `3.46.0`) to pin a release.
+All published packages are available from [jsDelivr](https://www.jsdelivr.com/package/npm/@tabler/icons). Replace `latest` with a specific version number (for example `3.61.0`) to pin a release.
 
 ### SVG
 
