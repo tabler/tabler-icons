@@ -369,13 +369,6 @@ All outline icons are designed with a 2px stroke, but every path is drawn so tha
   <img src="https://raw.githubusercontent.com/tabler/tabler-icons/main/.github/icons-stroke.png" alt="Tabler Icons at different stroke widths" width="838">
 </picture>
 
-## Community packages
-
-The following packages are maintained by the community and are not part of this repository:
-
-- [`angular-tabler-icons`](https://github.com/pierreavn/angular-tabler-icons) provides an alternative Angular integration.
-- [`compose-icons`](https://github.com/DevSrSouza/compose-icons) brings Tabler Icons to Jetpack Compose for Android and Desktop. See its [documentation](https://github.com/DevSrSouza/compose-icons/blob/master/tabler-icons/DOCUMENTATION.md).
-
 ## Contributing
 
 Bug reports and icon requests are welcome in the [issue tracker](https://github.com/tabler/tabler-icons/issues). To add an icon or change a package, read the [contributing guide](https://github.com/tabler/tabler-icons/blob/main/CONTRIBUTING.md). Every release is listed in the [changelog](https://tabler.io/icons/changelog). Please follow the [Code of Conduct](https://github.com/tabler/tabler-icons/blob/main/.github/CODE_OF_CONDUCT.md) in all project spaces.
