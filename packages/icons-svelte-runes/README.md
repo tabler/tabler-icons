@@ -43,11 +43,7 @@ yarn add @tabler/icons-svelte-runes
 pnpm add @tabler/icons-svelte-runes
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
-## Requirements
-
-This package is built for **Svelte 5** and uses the runes reactivity system (`$props()`, `$derived`). For Svelte 3 and 4 projects, use [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte) instead.
+The package requires Svelte 5 as a peer dependency and uses the runes reactivity system (`$props()`, `$derived`). For Svelte 3 and 4 projects, use [`@tabler/icons-svelte`](https://www.npmjs.com/package/@tabler/icons-svelte) instead.
 
 ## Usage
 
@@ -80,7 +76,7 @@ Pass props to adjust the icon:
 
 Any other attribute is forwarded to the rendered `<svg>` element.
 
-## Importing individual icons
+### Importing individual icons
 
 Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component before it can drop the unused ones, though, and with thousands of icons that slows down builds. To avoid that, import each icon from its own file:
 
@@ -111,7 +107,7 @@ export default defineConfig({
 });
 ```
 
-## Accessibility
+### Accessibility
 
 Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
 

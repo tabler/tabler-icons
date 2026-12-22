@@ -45,8 +45,6 @@ pnpm add @tabler/icons-vue
 
 The package requires Vue 3.0.1 or later as a peer dependency.
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
 Every icon is a Vue component that renders an SVG element. Import only the icons you use, so the rest is tree-shaken from your bundle.
@@ -91,7 +89,7 @@ export default {
 | --- | --- | --- | --- |
 | `size` | _number \| string_ | 24 | Width and height of the icon |
 | `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
-| `stroke` | _number \| string_ | 2 | Stroke width, outline icons only |
+| `stroke` | _number \| string_ | 2 | Stroke width, outline icons only. `strokeWidth` is accepted as well |
 | `title` | _string_ | – | Adds a `<title>` element for accessibility |
 
 Any other attribute, such as `class` or `style`, is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.
@@ -120,13 +118,15 @@ const { default: IconHome } = await dynamicImports['home']();
 Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
 
 ```vue
-<button type="button">
-  <IconDownload aria-hidden="true" /> Download
-</button>
+<template>
+  <button type="button">
+    <IconDownload aria-hidden="true" /> Download
+  </button>
 
-<button type="button" aria-label="Download">
-  <IconDownload aria-hidden="true" />
-</button>
+  <button type="button" aria-label="Download">
+    <IconDownload aria-hidden="true" />
+  </button>
+</template>
 ```
 
 For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.

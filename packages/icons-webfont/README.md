@@ -43,8 +43,6 @@ yarn add @tabler/icons-webfont
 pnpm add @tabler/icons-webfont
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
 Include one of the stylesheets from the `dist` directory:
@@ -59,7 +57,7 @@ Include one of the stylesheets from the `dist` directory:
 | `tabler-icons-200-outline.css` | Outline | 1 |
 | `tabler-icons-filled.css` | Filled | – |
 
-Minified variants with the `.min.css` suffix and SCSS sources are included as well. Font files are located in `dist/fonts`.
+Minified files with the `.min.css` suffix and SCSS sources are included as well. Font files are located in `dist/fonts`.
 
 ```html
 <link rel="stylesheet" href="path/to/tabler-icons.min.css">
@@ -109,7 +107,7 @@ content: $ti-icon-brand-tabler;
 
 ### Font loading
 
-The font is split into chunks: one with the most popular icons and one per icon category (`dist/fonts/tabler-icons.<chunk>.woff2`). The filled font, which is much smaller, has only two: the popular icons and the rest. The font with both variants (`tabler-icons.css`) has the chunks of both, the filled ones prefixed with `filled-`. Each chunk has its own `unicode-range`, so the browser downloads only the chunks with icons shown on the page.
+The font is split into chunks: one with the most popular icons and one per icon category (`dist/fonts/tabler-icons.<chunk>.woff2`). The filled font, which is much smaller, has only two: the popular icons and the rest. The font with both icon types (`tabler-icons.css`) has the chunks of both, the filled ones prefixed with `filled-`. Each chunk has its own `unicode-range`, so the browser downloads only the chunks with icons shown on the page.
 
 To load the whole font from a single file instead, set `$ti-font-split` before importing the SCSS source:
 

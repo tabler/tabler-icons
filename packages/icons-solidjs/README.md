@@ -43,9 +43,7 @@ yarn add @tabler/icons-solidjs
 pnpm add @tabler/icons-solidjs
 ```
 
-The package requires SolidJS 1.4.7 or later as a peer dependency.
-
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
+The package requires SolidJS 1, version 1.4.7 or later, as a peer dependency.
 
 ## Usage
 

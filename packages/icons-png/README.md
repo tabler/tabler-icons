@@ -43,8 +43,6 @@ yarn add @tabler/icons-png
 pnpm add @tabler/icons-png
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Package contents
 
 All PNG files are stored in the `icons` directory, split by style:

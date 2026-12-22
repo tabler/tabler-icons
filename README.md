@@ -92,8 +92,6 @@ pnpm add @tabler/icons
 
 Replace `@tabler/icons` with any package from the table above to install a framework-specific version.
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
 ### SVG
@@ -169,7 +167,7 @@ Install [`@tabler/icons-webfont`](https://www.npmjs.com/package/@tabler/icons-we
 | `tabler-icons-200-outline.css` | Outline | 1 |
 | `tabler-icons-filled.css` | Filled | – |
 
-Minified variants with the `.min.css` suffix and SCSS sources are included as well.
+Minified files with the `.min.css` suffix and SCSS sources are included as well.
 
 ```html
 <link rel="stylesheet" href="path/to/tabler-icons.min.css">
@@ -425,7 +423,7 @@ PDF and EPS files follow the same pattern, for example `https://cdn.jsdelivr.net
 
 ## Stroke width
 
-All outline icons are designed with a 2px stroke, but every path is drawn so that it also renders well at other stroke widths. Change the `stroke-width` value to get lighter or bolder variants that match your design.
+All outline icons are designed with a 2px stroke, but every path is drawn so that it also renders well at other stroke widths. Change the `stroke-width` value to get lighter or bolder icons that match your design.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tabler/tabler-icons/main/.github/icons-stroke-dark.png">

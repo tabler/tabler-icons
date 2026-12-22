@@ -43,9 +43,7 @@ yarn add @tabler/icons-svelte
 pnpm add @tabler/icons-svelte
 ```
 
-The package requires Svelte 3 or later as a peer dependency.
-
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
+The package requires Svelte 3 or 4 as a peer dependency. For Svelte 5, see [Svelte 5](#svelte-5) below.
 
 ## Usage
 
@@ -78,7 +76,7 @@ Pass props to adjust the icon:
 
 Any other attribute is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.
 
-## Importing individual icons
+### Importing individual icons
 
 Importing from the package root keeps your bundle small, because unused icons are removed. The bundler still has to compile every icon component before it can drop the unused ones, though, and with thousands of icons that slows down builds. To avoid that, import each icon from its own file:
 
@@ -109,7 +107,7 @@ export default defineConfig({
 });
 ```
 
-## Accessibility
+### Accessibility
 
 Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
 

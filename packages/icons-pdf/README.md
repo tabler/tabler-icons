@@ -43,8 +43,6 @@ yarn add @tabler/icons-pdf
 pnpm add @tabler/icons-pdf
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Package contents
 
 All PDF files are stored in the `icons` directory, split by style:

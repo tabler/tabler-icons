@@ -45,11 +45,9 @@ pnpm add @tabler/icons-react-native
 
 The package requires [`react-native-svg`](https://github.com/software-mansion/react-native-svg) 13 or newer as a peer dependency.
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
-The package is built with ES modules, so unused icons are tree-shaken from your bundle. Each icon is exported as a component that renders with `react-native-svg`.
+Each icon is exported as a component that renders with `react-native-svg`.
 
 ```jsx
 import { IconArrowLeft } from '@tabler/icons-react-native';

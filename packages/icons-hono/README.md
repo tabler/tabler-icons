@@ -43,11 +43,11 @@ yarn add @tabler/icons-hono
 pnpm add @tabler/icons-hono
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
+The package requires Hono 4 or 5 as a peer dependency.
 
 ## Usage
 
-Each icon is exported as a [Hono JSX](https://hono.dev/docs/guides/jsx) component. The package requires Hono 4 or 5 and is built with ES modules, so unused icons are tree-shaken from your bundle.
+Each icon is exported as a [Hono JSX](https://hono.dev/docs/guides/jsx) component. The package is built with ES modules, so unused icons are tree-shaken from your bundle.
 
 Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-down` is `IconArrowDown`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
 
@@ -114,6 +114,16 @@ Pass props to adjust the icon:
 
 Any other attribute is forwarded to the rendered `<svg>` element. SVG attributes can be written the way they appear in markup, for example `stroke-linejoin`. The package ships with TypeScript declarations.
 
+### Importing individual icons
+
+Every icon is also available on its own, and by name through lazy loaders:
+
+```tsx
+import IconArrowDown from '@tabler/icons-hono/icons/IconArrowDown';
+import dynamicImports from '@tabler/icons-hono/dynamic-imports';
+import iconsList from '@tabler/icons-hono/icons-list';
+```
+
 ### Accessibility
 
 Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
@@ -129,16 +139,6 @@ Icons render without ARIA attributes. Hide an icon that sits next to a text labe
 ```
 
 For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
-
-### Importing a single icon
-
-Every icon is also available on its own, and by name through lazy loaders:
-
-```tsx
-import IconArrowDown from '@tabler/icons-hono/icons/IconArrowDown';
-import dynamicImports from '@tabler/icons-hono/dynamic-imports';
-import iconsList from '@tabler/icons-hono/icons-list';
-```
 
 ## Contributing
 

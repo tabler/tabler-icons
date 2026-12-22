@@ -43,8 +43,6 @@ yarn add @tabler/icons-sprite
 pnpm add @tabler/icons-sprite
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
 Reference an icon from the sprite by its name prefixed with `tabler-`. Replace `activity` in the example below with any valid icon name.

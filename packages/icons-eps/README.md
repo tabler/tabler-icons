@@ -43,8 +43,6 @@ yarn add @tabler/icons-eps
 pnpm add @tabler/icons-eps
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Package contents
 
 All EPS files are stored in the `icons` directory, split by style:

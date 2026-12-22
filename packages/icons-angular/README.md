@@ -29,10 +29,6 @@ If you want to support our project and help us grow it, you can [become a sponso
   <img src="https://raw.githubusercontent.com/tabler/sponsors/main/sponsors.svg" alt="Tabler sponsors">
 </a>
 
-## Requirements
-
-This package needs Angular 21 or later (`@angular/core` and `@angular/common` `>=21.0.0`).
-
 ## Installation
 
 ```sh
@@ -47,7 +43,7 @@ yarn add @tabler/icons-angular
 pnpm add @tabler/icons-angular
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
+The package requires Angular 21 or later as a peer dependency.
 
 ## Usage
 
@@ -167,7 +163,7 @@ import dynamicImports from '@tabler/icons-angular/dynamic-imports';
 const { default: icon } = await dynamicImports['brand-angular']();
 ```
 
-## Props
+### Props
 
 The component uses Angular `input()` APIs (signal inputs) and supports both outline and filled icon types.
 
@@ -177,10 +173,10 @@ The component uses Angular `input()` APIs (signal inputs) and supports both outl
 | `size` | _number_ | 24 | Width and height of the icon in pixels |
 | `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
 | `stroke` | _number_ | 2 | Stroke width, outline icons only |
-| `svgClass` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{name}` |
+| `svgClass` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}` |
 | `svgAttributes` | _Record<string, string \| number \| undefined>_ | – | Extra attributes for the `<svg>` element, such as `aria-label` or `role` |
 
-`svgAttributes` cannot override the attributes the component sets from `size`, `color` and `stroke`.
+`svgAttributes` cannot override the attributes the component sets itself: `width`, `height`, `viewBox`, `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin` and `xmlns`. To add classes, use `svgClass`.
 
 ```html
 <tabler-icon icon="brand-angular" [size]="48" color="blue" [stroke]="1.75" svgClass="my-icon" />
@@ -188,7 +184,7 @@ The component uses Angular `input()` APIs (signal inputs) and supports both outl
 <tabler-icon [icon]="alarmIcon" [svgAttributes]="{ 'aria-label': 'Alarm', 'role': 'img' }" />
 ```
 
-## Accessibility
+### Accessibility
 
 Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
 

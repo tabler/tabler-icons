@@ -45,8 +45,6 @@ pnpm add @tabler/icons-astro
 
 The package requires Astro 4 or later as a peer dependency.
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
-
 ## Usage
 
 The package is built with ES modules, so unused icons are tree-shaken from your bundle. Each icon is exported as an Astro component.
