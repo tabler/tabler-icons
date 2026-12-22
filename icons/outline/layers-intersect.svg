@@ -6,11 +6,13 @@ unicode: "eac9"
 animation:
   tracks:
     - target: 0
-      x: [0, 1, -2, 0.3, 0]
-      y: [0, -1, 2, -0.3, 0]
+      preset: nudge
+      x: 1
+      y: -1
     - target: 1
-      x: [0, -1, 2, -0.3, 0]
-      y: [0, 1, -2, 0.3, 0]
+      preset: nudge
+      x: -1
+      y: 1
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

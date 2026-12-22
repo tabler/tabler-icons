@@ -5,12 +5,14 @@ version: "1.0"
 unicode: "ea7a"
 animation:
   tracks:
-    - target: 1
-      x: [0, 1, -1, 0, 0]
-      y: [0, 1, -1, 0, 0]
     - target: 0
-      x: [0, -2, 1.5, -0.25, 0]
-      y: [0, -2, 1.5, -0.25, 0]
+      preset: nudge
+      x: 1
+      y: 1
+    - target: 1
+      preset: nudge
+      x: -1
+      y: -1
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

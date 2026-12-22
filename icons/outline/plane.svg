@@ -4,22 +4,9 @@ category: Vehicles
 version: "1.2"
 unicode: "eb6f"
 animation:
-  elements:
-    detail: "M4 9h3m-2 6h3"
-  tracks:
-    - x: [0, -0.8, 0.85, 0.6, 0]
-      y: [0, 1, -0.8, -0.5, 0]
-      rotate: [0, 0, -9, -3, 0]
-    - target: detail
-      opacity: [0, 1, 1, 0.7, 0]
-      easing: ease-in-out
-      times: [0, 0.28, 0.54, 0.73, 1]
-      delay: 45
-    - target: detail
-      preset: nudge
-      x: -1.35
-      y: 1
-      delay: 75
+  x: [0, -0.8, 0.85, 0.6, 0]
+  y: [0, 1, -0.8, -0.5, 0]
+  rotate: [0, 0, -9, -3, 0]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

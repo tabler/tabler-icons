@@ -6,23 +6,24 @@ unicode: "f02c"
 animation:
   tracks:
     - target: 0
-      origin: [12, 4]
-      scaleY: [1, 0.56, 0.714, 1.044, 1]
+      origin: [7, 8]
+      scale: [1, 0.85, 1.06, 0.99, 1]
       duration: 570
-    - target: 1
-      origin: [12, 20]
-      scaleY: [1, 1.88, 1.572, 0.912, 1]
-      duration: 570
-    - target: 2
-      origin: [12, 20]
-      scaleY: [1, 0.56, 0.714, 1.044, 1]
-      duration: 570
-      delay: 80
     - target: 3
-      origin: [12, 4]
-      scaleY: [1, 1.88, 1.572, 0.912, 1]
+      origin: [17, 6]
+      scale: [1, 0.85, 1.06, 0.99, 1]
       duration: 570
-      delay: 80
+      delay: 60
+    - target: 2
+      origin: [17, 16]
+      scale: [1, 0.85, 1.06, 0.99, 1]
+      duration: 570
+      delay: 120
+    - target: 1
+      origin: [7, 18]
+      scale: [1, 0.85, 1.06, 0.99, 1]
+      duration: 570
+      delay: 180
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

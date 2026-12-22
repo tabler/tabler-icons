@@ -5,7 +5,7 @@ version: "1.43"
 unicode: "ef4e"
 animation:
   elements:
-    panel: "M6 3l12 0v18H6Z"
+    panel: "M6 21v-16a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v16"
   tracks:
     - target: panel
       opacity: [0, 1, 1, 0.7, 0]
@@ -13,8 +13,7 @@ animation:
       times: [0, 0.28, 0.54, 0.73, 1]
     - target: ["panel", 0]
       origin: [6, 12]
-      scaleX: [1, 0.39, 0.47, 1.02, 1]
-      skewY: [0, 9, 7, 0, 0]
+      scaleX: [1, 0.45, 0.52, 1.02, 1]
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"
