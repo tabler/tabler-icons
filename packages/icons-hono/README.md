@@ -11,24 +11,22 @@
 </p>
 
 <p align="center">
-  Implementation of the Tabler Icons library for <a href="https://hono.dev">Hono</a> JSX, on the server and in the browser.
+  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as <a href="https://hono.dev">Hono</a> JSX components, on the server and in the browser.
 </p>
 
 <p align="center">
-  <a href="https://tabler.io/icons"><strong>Browse all icons at tabler.io &rarr;</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/@tabler/icons-hono"><img src="https://img.shields.io/npm/v/@tabler/icons-hono" alt="Latest release"></a>
-  <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@tabler/icons-hono.svg" alt="License"></a>
+  <a href="https://tabler.io/icons">Browse icons</a> ·
+  <a href="https://tabler.io/docs/icons">Documentation</a> ·
+  <a href="https://www.npmjs.com/package/@tabler/icons-hono">npm</a> ·
+  <a href="https://github.com/tabler/tabler-icons/releases">Releases</a>
 </p>
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
-  <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
+  <img src="https://raw.githubusercontent.com/tabler/sponsors/main/sponsors.svg" alt="Tabler sponsors">
 </a>
 
 ## Installation
@@ -45,11 +43,13 @@ yarn add @tabler/icons-hono
 pnpm add @tabler/icons-hono
 ```
 
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
+The package requires Hono 4 or 5 as a peer dependency.
 
 ## Usage
 
-Each icon is exported as a [Hono JSX](https://hono.dev/docs/guides/jsx) component. The package requires Hono 4 or 5 and is built with ES modules, so unused icons are tree-shaken from your bundle.
+Each icon is exported as a [Hono JSX](https://hono.dev/docs/guides/jsx) component. The package is built with ES modules, so unused icons are tree-shaken from your bundle.
+
+Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-down` is `IconArrowDown`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
 
 ### Server rendering
 
@@ -104,17 +104,17 @@ Pass props to adjust the icon:
 <IconArrowDown color="red" size={48} stroke={1.5} />
 ```
 
-| Name     | Type     | Default      | Description                                                                                                                                                                       |
-| -------- | -------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`   | _number  | string_      | 24                                                                                                                                                                                | Width and height of the icon     |
-| `color`  | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons                                                                                                                       |
-| `stroke` | _number  | string_      | 2                                                                                                                                                                                 | Stroke width, outline icons only |
-| `title`  | _string_ | –            | Adds a `<title>` element for accessibility                                                                                                                                        |
-| `class`  | _string_ | –            | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well. Classes made with `css` from [`hono/css`](https://hono.dev/docs/helpers/css) work too |
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | _number \| string_ | 24 | Width and height of the icon |
+| `color` | _string_ | currentColor | Stroke color for outline icons, fill color for filled icons |
+| `stroke` | _number \| string_ | 2 | Stroke width, outline icons only |
+| `title` | _string_ | – | Adds a `<title>` element for accessibility |
+| `class` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well. Classes made with `css` from [`hono/css`](https://hono.dev/docs/helpers/css) work too |
 
 Any other attribute is forwarded to the rendered `<svg>` element. SVG attributes can be written the way they appear in markup, for example `stroke-linejoin`. The package ships with TypeScript declarations.
 
-### Importing a single icon
+### Importing individual icons
 
 Every icon is also available on its own, and by name through lazy loaders:
 
@@ -123,6 +123,22 @@ import IconArrowDown from '@tabler/icons-hono/icons/IconArrowDown';
 import dynamicImports from '@tabler/icons-hono/dynamic-imports';
 import iconsList from '@tabler/icons-hono/icons-list';
 ```
+
+### Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```tsx
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
 
 ## Contributing
 

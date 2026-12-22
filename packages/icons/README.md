@@ -11,24 +11,22 @@
 </p>
 
 <p align="center">
-  A set of <!--icons-count-->7027<!--/icons-count--> free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+  A set of <!--icons-count-->7027<!--/icons-count--> free, MIT-licensed SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 </p>
 
 <p align="center">
-  <a href="https://tabler.io/icons"><strong>Browse all icons at tabler.io &rarr;</strong></a>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/@tabler/icons"><img src="https://img.shields.io/npm/v/@tabler/icons" alt="Latest release"></a>
-  <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@tabler/icons.svg" alt="License"></a>
+  <a href="https://tabler.io/icons">Browse icons</a> ·
+  <a href="https://tabler.io/docs/icons">Documentation</a> ·
+  <a href="https://www.npmjs.com/package/@tabler/icons">npm</a> ·
+  <a href="https://github.com/tabler/tabler-icons/releases">Releases</a>
 </p>
 
 ## Sponsors
 
-**If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).**
+If you want to support our project and help us grow it, you can [become a sponsor on GitHub](https://github.com/sponsors/codecalm) or [donate on PayPal](https://paypal.me/codecalm).
 
 <a href="https://github.com/sponsors/codecalm">
-  <img src="https://cdn.jsdelivr.net/gh/tabler/sponsors@latest/sponsors.svg" alt="Tabler sponsors">
+  <img src="https://raw.githubusercontent.com/tabler/sponsors/main/sponsors.svg" alt="Tabler sponsors">
 </a>
 
 ## Installation
@@ -44,8 +42,6 @@ yarn add @tabler/icons
 ```sh
 pnpm add @tabler/icons
 ```
-
-You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
 
 ## Usage
 
