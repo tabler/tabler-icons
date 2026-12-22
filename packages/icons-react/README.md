@@ -45,6 +45,8 @@ yarn add @tabler/icons-react
 pnpm add @tabler/icons-react
 ```
 
+The package requires React 16 or later as a peer dependency.
+
 You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
 
 ## Usage
@@ -60,6 +62,8 @@ const App = () => {
 
 export default App;
 ```
+
+Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-left` is `IconArrowLeft`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
 
 Pass props to adjust the icon:
 
@@ -78,6 +82,41 @@ Pass props to adjust the icon:
 | `className` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}` |
 
 Any other attribute is forwarded to the rendered `<svg>` element. Components forward refs to the `<svg>` element and ship with TypeScript declarations.
+
+### Importing individual icons
+
+Every icon is also available from its own path, so you can load one icon without the rest of the package:
+
+```jsx
+import IconArrowLeft from '@tabler/icons-react/icons/IconArrowLeft';
+```
+
+The path is the component name.
+
+To load icons by name at runtime, use the lazy loaders from `@tabler/icons-react/dynamic-imports`. The names are listed in `@tabler/icons-react/icons-list`, an array of icon names in kebab-case where filled icons end with `-filled`:
+
+```js
+import dynamicImports from '@tabler/icons-react/dynamic-imports';
+import iconsList from '@tabler/icons-react/icons-list';
+
+const { default: IconArrowLeft } = await dynamicImports['arrow-left']();
+```
+
+### Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```jsx
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
 
 ## Contributing
 

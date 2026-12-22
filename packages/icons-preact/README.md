@@ -45,6 +45,8 @@ yarn add @tabler/icons-preact
 pnpm add @tabler/icons-preact
 ```
 
+The package requires Preact 10.5.13 or later as a peer dependency.
+
 You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
 
 ## Usage
@@ -60,6 +62,8 @@ const App = () => {
 
 export default App;
 ```
+
+Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-down` is `IconArrowDown`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
 
 Pass props to adjust the icon:
 
@@ -78,6 +82,41 @@ Pass props to adjust the icon:
 | `class` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well |
 
 Any other attribute is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.
+
+### Importing individual icons
+
+Every icon is also available from its own path, so you can load one icon without the rest of the package:
+
+```jsx
+import IconArrowDown from '@tabler/icons-preact/icons/IconArrowDown';
+```
+
+The path is the component name.
+
+To load icons by name at runtime, use the lazy loaders from `@tabler/icons-preact/dynamic-imports`. The names are listed in `@tabler/icons-preact/icons-list`, an array of icon names in kebab-case where filled icons end with `-filled`:
+
+```js
+import dynamicImports from '@tabler/icons-preact/dynamic-imports';
+import iconsList from '@tabler/icons-preact/icons-list';
+
+const { default: IconArrowDown } = await dynamicImports['arrow-down']();
+```
+
+### Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```jsx
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
 
 ## Contributing
 

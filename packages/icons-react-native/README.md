@@ -63,6 +63,8 @@ const App = () => {
 export default App;
 ```
 
+Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-left` is `IconArrowLeft`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
+
 Pass props to adjust the icon:
 
 ```jsx

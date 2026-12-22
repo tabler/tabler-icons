@@ -45,6 +45,8 @@ yarn add @tabler/icons-vue
 pnpm add @tabler/icons-vue
 ```
 
+The package requires Vue 3.0.1 or later as a peer dependency.
+
 You can also [download the latest release from GitHub](https://github.com/tabler/tabler-icons/releases).
 
 ## Usage
@@ -71,6 +73,8 @@ import { IconHome } from '@tabler/icons-vue';
 </template>
 ```
 
+Component names are the icon name in PascalCase with the `Icon` prefix, so `home` is `IconHome`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
+
 With the Options API, register the icon in `components`:
 
 ```vue
@@ -93,6 +97,41 @@ export default {
 | `title` | _string_ | – | Adds a `<title>` element for accessibility |
 
 Any other attribute, such as `class` or `style`, is forwarded to the rendered `<svg>` element. The package ships with TypeScript declarations.
+
+### Importing individual icons
+
+Every icon is also available from its own path, so you can load one icon without the rest of the package:
+
+```js
+import IconHome from '@tabler/icons-vue/icons/IconHome';
+```
+
+The path is the component name.
+
+To load icons by name at runtime, use the lazy loaders from `@tabler/icons-vue/dynamic-imports`. The names are listed in `@tabler/icons-vue/icons-list`, an array of icon names in kebab-case where filled icons end with `-filled`:
+
+```js
+import dynamicImports from '@tabler/icons-vue/dynamic-imports';
+import iconsList from '@tabler/icons-vue/icons-list';
+
+const { default: IconHome } = await dynamicImports['home']();
+```
+
+### Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```vue
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
 
 ## Contributing
 

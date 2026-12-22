@@ -51,6 +51,8 @@ You can also [download the latest release from GitHub](https://github.com/tabler
 
 Each icon is exported as a [Hono JSX](https://hono.dev/docs/guides/jsx) component. The package requires Hono 4 or 5 and is built with ES modules, so unused icons are tree-shaken from your bundle.
 
+Component names are the icon name in PascalCase with the `Icon` prefix, so `arrow-down` is `IconArrowDown`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
+
 ### Server rendering
 
 Set `jsxImportSource` to `hono/jsx` in your `tsconfig.json`, as for any Hono JSX code, and use the icons in the markup your routes return:
@@ -113,6 +115,22 @@ Pass props to adjust the icon:
 | `class` | _string_ | – | Extra classes added to `tabler-icon tabler-icon-{{name}}`, `className` is accepted as well. Classes made with `css` from [`hono/css`](https://hono.dev/docs/helpers/css) work too |
 
 Any other attribute is forwarded to the rendered `<svg>` element. SVG attributes can be written the way they appear in markup, for example `stroke-linejoin`. The package ships with TypeScript declarations.
+
+### Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```tsx
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `title`, or `role="img"` with `aria-label`.
 
 ### Importing a single icon
 

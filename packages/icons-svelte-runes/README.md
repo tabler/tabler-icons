@@ -63,6 +63,8 @@ The package is built with ES modules, so unused icons are tree-shaken from your 
 <IconHeart />
 ```
 
+Component names are the icon name in PascalCase with the `Icon` prefix, so `heart` is `IconHeart`. Filled icons end with `Filled`, for example `IconHeartFilled`. Renamed icons keep their old names as aliases. You can look up icon names on [tabler.io/icons](https://tabler.io/icons).
+
 Pass props to adjust the icon:
 
 ```svelte
@@ -110,6 +112,22 @@ export default defineConfig({
   },
 });
 ```
+
+## Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```svelte
+<button type="button">
+  <IconDownload aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <IconDownload aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `role="img"` and `aria-label`.
 
 ## TypeScript
 

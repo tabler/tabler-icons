@@ -57,7 +57,7 @@ The package is built with ES modules, so only the icons you import end up in you
 
 There are two ways to render an icon. Register icons with `provideTablerIcons()` and refer to them by name in templates, or pass a `TablerIcon` object straight to the component.
 
-Every icon is a named export of `@tabler/icons-angular` that starts with `Icon`, for example `IconHome`. Old icon names are exported the same way.
+Every icon is a named export of `@tabler/icons-angular` that starts with `Icon`, for example `IconHome`. Filled icons end with `Filled`, for example `IconHeartFilled`. Old icon names are exported the same way.
 
 ### Registering icons by name
 
@@ -189,6 +189,22 @@ The component uses Angular `input()` APIs (signal inputs) and supports both outl
 <!-- When using a TablerIcon object, bind a component property (e.g. alarmIcon = IconAlarm in the class): -->
 <tabler-icon [icon]="alarmIcon" [svgAttributes]="{ 'aria-label': 'Alarm', 'role': 'img' }" />
 ```
+
+## Accessibility
+
+Icons render without ARIA attributes. Hide an icon that sits next to a text label, and label the button when the icon is its only content:
+
+```html
+<button type="button">
+  <tabler-icon icon="download" aria-hidden="true" /> Download
+</button>
+
+<button type="button" aria-label="Download">
+  <tabler-icon icon="download" aria-hidden="true" />
+</button>
+```
+
+For an icon that carries meaning on its own, pass `role` and `aria-label` through `svgAttributes`, as in the example above.
 
 ## Global configuration
 
