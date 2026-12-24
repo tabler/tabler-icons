@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as PDF files.
+  All <!--icons-count-->7056<!--/icons-count--> Tabler Icons as PDF files.
 </p>
 
 <p align="center">
