@@ -1,6 +1,7 @@
 import { visualizer } from 'rollup-plugin-visualizer';
 import license from 'rollup-plugin-license';
 import esbuild from 'rollup-plugin-esbuild';
+import { transform } from 'esbuild';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import path from 'path';
 import { getAliases, toPascalCase } from './helpers.mjs';
@@ -134,6 +135,42 @@ export const aliasModules = ({ moduleNaming = 'pascal', format = 'esm' } = {}) =
     },
   };
 };
+
+/**
+ * For per-module builds: print the generated icon modules without whitespace
+ * and with a one-line license banner. There are thousands of them, so the
+ * full banner alone would add about 1 MB to the package. Must be placed after
+ * `license()`, whose banner it replaces.
+ *
+ * esbuild drops `@__PURE__` annotations along with the whitespace, so they are
+ * put back: bundlers need them to drop unused icons.
+ *
+ * @param {object} pkg the package's `package.json`
+ */
+export const compactIconModules = (pkg) => ({
+  name: 'compact-icon-modules',
+  async renderChunk(code, chunk) {
+    if (!chunk.fileName.startsWith('icons/')) {
+      return null;
+    }
+    const result = await transform(code, {
+      minifyWhitespace: true,
+      minifySyntax: true,
+      legalComments: 'none',
+    });
+    const [, factory] = code.match(/\/\* @__PURE__ \*\/ (\w+(?:\.\w+)*)\(/) ?? [];
+    const compact = factory
+      ? result.code.replace(`=${factory}(`, `=/* @__PURE__ */${factory}(`)
+      : result.code;
+    if (factory && compact === result.code) {
+      this.error(`Lost the @__PURE__ annotation of ${chunk.fileName}`);
+    }
+    return {
+      code: `/** @license ${pkg.name} v${pkg.version} - ${pkg.license} */\n${compact}`,
+      map: null,
+    };
+  },
+});
 
 const getRollupPlugins = (pkg, minify, plugins = []) => {
   return [

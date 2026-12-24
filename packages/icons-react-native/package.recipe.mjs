@@ -13,4 +13,5 @@ export default {
   layout: 'react-native',
   componentTemplate,
   external: ['react', 'react-native-svg'],
+  compactIcons: true,
 };
