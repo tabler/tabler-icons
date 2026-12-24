@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as Svelte 5 components, built with runes.
+  All <!--icons-count-->7056<!--/icons-count--> Tabler Icons as Svelte 5 components, built with runes.
 </p>
 
 <p align="center">

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  A set of <!--icons-count-->7027<!--/icons-count--> free, MIT-licensed SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+  A set of <!--icons-count-->7056<!--/icons-count--> free, MIT-licensed SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 </p>
 
 <p align="center">

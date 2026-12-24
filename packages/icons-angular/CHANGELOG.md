@@ -1,5 +1,15 @@
 # @tabler/icons-angular
 
+## 3.62.0
+
+### Patch Changes
+
+- [#1933](https://github.com/tabler/tabler-icons/pull/1933) [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c) - Updated the `description` in the `package.json` of every package to say what the package contains.
+
+- [#1933](https://github.com/tabler/tabler-icons/pull/1933) [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c) - Updated the `README.md` of every package with a new header, clearer wording and notes on requirements and accessibility.
+- Updated dependencies [[`e0b3366`](https://github.com/tabler/tabler-icons/commit/e0b3366c31e26549c3c66017c3cbf54fe3bb6030), [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c), [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c)]:
+  - @tabler/icons@3.62.0
+
 ## 3.61.0
 
 ### Patch Changes

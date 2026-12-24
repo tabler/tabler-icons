@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as EPS files.
+  All <!--icons-count-->7056<!--/icons-count--> Tabler Icons as EPS files.
 </p>
 
 <p align="center">

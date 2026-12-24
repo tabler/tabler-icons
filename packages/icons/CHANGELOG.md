@@ -1,5 +1,49 @@
 # @tabler/icons
 
+## 3.62.0
+
+### Minor Changes
+
+- 29 new icons
+  
+  - `outline/chart-bar-ascending`
+  - `outline/chart-bar-descending`
+  - `outline/chart-bar-x-axis`
+  - `outline/chart-bar-y-axis`
+  - `outline/chart-line-dots`
+  - `outline/chart-trend-down`
+  - `outline/chart-trend-flat`
+  - `outline/chart-trend-up`
+  - `outline/clipboard-chart-line`
+  - `outline/crosshair-circle`
+  - `outline/cube-glass`
+  - `outline/current-direct`
+  - `outline/keyboard-alt`
+  - `outline/keyboard-backspace-right`
+  - `outline/keyboard-caps-lock`
+  - `outline/keyboard-enter`
+  - `outline/keyboard-escape`
+  - `outline/keyboard-keypad-enter`
+  - `outline/keyboard-shift`
+  - `outline/list-numbers-increment`
+  - `outline/person-walk-arrival`
+  - `outline/person-walk-departure`
+  - `outline/scan-exclamation`
+  - `outline/waves-3-down`
+  - `outline/waves-3-left`
+  - `outline/waves-3-right`
+  - `outline/waves-3-up`
+  - `filled/keyboard-caps-lock`
+  - `filled/keyboard-shift`
+
+### Patch Changes
+
+- [#1938](https://github.com/tabler/tabler-icons/pull/1938) [`e0b3366`](https://github.com/tabler/tabler-icons/commit/e0b3366c31e26549c3c66017c3cbf54fe3bb6030) - Updated `backspace`, `command`, `command-off` and `option` icons to use the `keyboard-` name prefix.
+
+- [#1933](https://github.com/tabler/tabler-icons/pull/1933) [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c) - Updated the `description` in the `package.json` of every package to say what the package contains.
+
+- [#1933](https://github.com/tabler/tabler-icons/pull/1933) [`8274fc6`](https://github.com/tabler/tabler-icons/commit/8274fc637765c4219ff3c33bbba3a316d6fd7a3c) - Updated the `README.md` of every package with a new header, clearer wording and notes on requirements and accessibility.
+
 ## 3.61.0
 
 ### Minor Changes

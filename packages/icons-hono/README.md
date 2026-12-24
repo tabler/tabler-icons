@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7027<!--/icons-count--> Tabler Icons as <a href="https://hono.dev">Hono</a> JSX components, on the server and in the browser.
+  All <!--icons-count-->7056<!--/icons-count--> Tabler Icons as <a href="https://hono.dev">Hono</a> JSX components, on the server and in the browser.
 </p>
 
 <p align="center">
