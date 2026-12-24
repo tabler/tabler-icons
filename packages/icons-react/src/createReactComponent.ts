@@ -1,13 +1,13 @@
 import { forwardRef, createElement } from 'react';
 import defaultAttributes from './defaultAttributes';
-import type { IconNode, IconProps } from './types';
+import type { IconNode, IconProps, TablerIcon } from './types';
 
 const createReactComponent = (
   type: 'outline' | 'filled',
   iconName: string,
   iconNamePascal: string,
   iconNode: IconNode,
-) => {
+): TablerIcon => {
   const Component = forwardRef<SVGSVGElement, IconProps>(
     (
       {

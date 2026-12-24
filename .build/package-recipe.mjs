@@ -22,6 +22,8 @@
  *   icon nodes
  * @property {Array<string | RegExp>} [external] layouts bundled by
  *   `rollupConfig`: imports left to the consumer, e.g. the framework itself
+ * @property {boolean} [compactIcons] layouts bundled by `rollupConfig`: publish
+ *   the icon modules without whitespace and with a one-line license banner
  * @property {string} [iconDts] default, hono and angular layouts: declarations of
  *   a single icon module, behind `icons/*`, written next to the subpath
  *   entries
@@ -32,6 +34,7 @@ import dts from 'rollup-plugin-dts';
 import { buildJsIcons } from './build-icons.mjs';
 import {
   aliasModules,
+  compactIconModules,
   getRollupConfig,
   iconsDts,
   iconsListDts,
@@ -309,7 +312,7 @@ const defaultSubpaths = ({ name, moduleNaming = 'pascal', iconDts }) => {
  * @param {string} entry
  */
 function bundleDefault(descriptor, pkg, entry) {
-  const { external = [], moduleNaming } = descriptor;
+  const { external = [], moduleNaming, compactIcons } = descriptor;
   const inputs = [`./src/${entry}.ts`];
 
   const bundles = [
@@ -320,7 +323,7 @@ function bundleDefault(descriptor, pkg, entry) {
       preserveModules: true,
       inputs,
       external,
-      plugins: [aliasModules({ moduleNaming })],
+      plugins: [compactIcons && compactIconModules(pkg), aliasModules({ moduleNaming })],
     },
     dynamicImportsBundle(external),
   ];
@@ -360,6 +363,7 @@ function bundleAngular(descriptor, pkg, entry) {
         extension: 'mjs',
         preserveModules: true,
         inputs: ['./src/icons/index.ts', './src/icons-list.ts'],
+        plugins: [descriptor.compactIcons && compactIconModules(pkg)],
       },
       dynamicImportsBundle(),
     ],
@@ -403,7 +407,7 @@ const copyDtsAsCts = (from, to) => {
  * @param {string} entry
  */
 function bundleReactNative(descriptor, pkg, entry) {
-  const { name, external = [] } = descriptor;
+  const { name, external = [], compactIcons } = descriptor;
   const pkgName = `@tabler/${name}`;
   const inputs = [`./src/${entry}.ts`];
 
@@ -476,14 +480,14 @@ function bundleReactNative(descriptor, pkg, entry) {
           inputs,
           extension: 'cjs',
           preserveModules: true,
-          plugins: [aliasModules({ format: 'cjs' })],
+          plugins: [compactIcons && compactIconModules(pkg), aliasModules({ format: 'cjs' })],
         },
         {
           format: 'esm',
           inputs,
           extension: 'mjs',
           preserveModules: true,
-          plugins: [aliasModules({ format: 'esm' })],
+          plugins: [compactIcons && compactIconModules(pkg), aliasModules({ format: 'esm' })],
         },
       ],
       Object.fromEntries(external.map((id) => [id, id])),
