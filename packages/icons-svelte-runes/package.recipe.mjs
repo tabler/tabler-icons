@@ -8,13 +8,8 @@ const componentTemplate = ({ type, name, children }) => {
 <script lang="ts">
 import Icon from '../Icon.svelte';
 import type { IconNode, IconProps } from '../types.js';
-import type { Snippet } from 'svelte';
 
-interface Props extends IconProps {
-  children?: Snippet;
-}
-
-let { children, ...props }: Props = $props();
+let { children, ...props }: IconProps = $props();
 
 const iconNode: IconNode = ${JSON.stringify(children)};
 </script>

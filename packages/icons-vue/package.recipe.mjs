@@ -13,6 +13,7 @@ export default {
   layout: 'default',
   componentTemplate,
   external: ['vue'],
+  compactIcons: true,
   iconDts: `\
 import type { Icon as TablerIcon } from './tabler-icons-vue.js';
 

@@ -3,8 +3,22 @@
  * (.build/package-recipe.mjs) needs to know about this framework package.
  */
 
+/**
+ * The icon as a data URI for the editor preview: the same picture, without
+ * the parts that do not show (whitespace, classes, the empty bounding box).
+ * Every byte counts here, the previews are most of the declaration file.
+ */
+const previewUri = (svg) => {
+  const compact = svg
+    .replace(/\s+/g, ' ')
+    .replace(/ class="[^"]*"/, '')
+    .replace(/<path stroke="none" d="M0 0h24v24H0z" fill="none" ?\/>/, '')
+    .replace(/ *(\/?>) */g, '$1')
+    .trim();
+  return `data:image/svg+xml;base64,${Buffer.from(compact).toString('base64')}`;
+};
+
 const componentTemplate = ({ type, name, namePascal, children, svg }) => {
-  const svgBase64 = Buffer.from(svg).toString('base64');
   return `\
 import createReactComponent from '../createReactComponent';
 import { IconNode } from '../types';
@@ -12,10 +26,7 @@ import { IconNode } from '../types';
 export const __iconNode: IconNode = ${JSON.stringify(children)}
 
 /**
- * Icon${namePascal}
- * @preview ![img](data:image/svg+xml;base64,${svgBase64}) - https://tabler.io/icons/icon/${name}
- * @see https://docs.tabler.io/icons/libraries/react - Documentation
- *
+ * @preview ![img](${previewUri(svg)}) - https://tabler.io/icons/icon/${name}
  */
 const Icon${namePascal} = /* @__PURE__ */ createReactComponent('${type}', '${name}', '${namePascal}', __iconNode);
 
@@ -29,6 +40,7 @@ export default {
   componentTemplate,
   pascalCase: true,
   external: ['react'],
+  compactIcons: true,
   iconDts: `\
 import type { IconNode, TablerIcon } from './tabler-icons-react.js';
 

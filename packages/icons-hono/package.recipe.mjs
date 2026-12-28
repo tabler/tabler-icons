@@ -13,6 +13,7 @@ export default {
   layout: 'hono',
   componentTemplate,
   external: [/^hono(\/|$)/],
+  compactIcons: true,
   iconDts: `\
 import type { Icon as TablerIcon } from './tabler-icons-hono.js';
 

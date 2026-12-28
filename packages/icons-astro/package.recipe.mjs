@@ -7,13 +7,6 @@ const componentTemplate = ({ type, name, namePascal, children }) => `\
 import createTablerIcon from '../createTablerIcon';
 import type { AstroComponent } from '../types';
 
-/**
- * @component @name Icon${namePascal}
- * @description Tabler SVG icon component, renders SVG Element with children.
- *
- * @param {import('../types').IconProps} props - Tabler icons props and any valid SVG attribute
- * @returns {any} Astro Component
- */
 const Icon${namePascal} = /* @__PURE__ */ createTablerIcon('${name}', ${JSON.stringify(children)}, '${type}') as AstroComponent;
 
 export default Icon${namePascal};`;
@@ -28,6 +21,7 @@ export default {
   // Astro's runtime helpers are resolved by the consumer's Astro/Vite
   // pipeline via the `astro` peer dependency.
   external: [/^astro(\/|$)/],
+  compactIcons: true,
   iconDts: `\
 import type { AstroComponent } from './tabler-icons-astro.js';
 

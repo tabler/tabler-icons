@@ -14,6 +14,7 @@ export default {
   componentTemplate,
   pascalCase: true,
   external: ['preact'],
+  compactIcons: true,
   iconDts: `\
 import type { Icon as TablerIcon } from './tabler-icons-preact.js';
 
