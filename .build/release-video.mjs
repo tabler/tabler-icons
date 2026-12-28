@@ -119,6 +119,7 @@ if (argv.stills) {
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
   );
+  /** @type {Promise<void>} */
   const done = new Promise((resolve, reject) =>
     ff.on('close', (code) => (code ? reject(new Error(`ffmpeg exited with ${code}`)) : resolve())),
   );

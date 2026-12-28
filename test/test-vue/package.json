@@ -10,13 +10,14 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "vue": "^3.5.46",
+    "vue": "^3.5.48",
     "@tabler/icons-vue": "workspace:*"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "catalog:",
     "vite": "catalog:",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.4"
   },
   "peerDependencies": {},
   "optionalDependencies": {}

@@ -18,4 +18,9 @@ config.output = config.output.map((output) => ({
     : {}),
 }));
 
+// rollup-preset-solid 3 appends `.jsx` to every relative import of a `.tsx` file,
+// which breaks imports of plain `.ts` modules (`./defaultAttributes`). Rollup
+// resolves the extensionless imports on its own, so drop that plugin.
+config.plugins = config.plugins.filter((plugin) => plugin?.name !== 'fix-import-extensions');
+
 export default config;

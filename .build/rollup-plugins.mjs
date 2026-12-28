@@ -145,7 +145,7 @@ export const aliasModules = ({ moduleNaming = 'pascal', format = 'esm' } = {}) =
  * esbuild drops `@__PURE__` annotations along with the whitespace, so they are
  * put back: bundlers need them to drop unused icons.
  *
- * @param {object} pkg the package's `package.json`
+ * @param {Record<string, any>} pkg the package's `package.json`
  */
 export const compactIconModules = (pkg) => ({
   name: 'compact-icon-modules',
