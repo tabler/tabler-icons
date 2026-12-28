@@ -1,5 +1,12 @@
 # @tabler/icons-pdf
 
+## 3.63.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.63.0
+
 ## 3.62.0
 
 ### Patch Changes
