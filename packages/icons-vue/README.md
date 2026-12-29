@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7074<!--/icons-count--> Tabler Icons as Vue 3 components.
+  All <!--icons-count-->7096<!--/icons-count--> Tabler Icons as Vue 3 components.
 </p>
 
 <p align="center">

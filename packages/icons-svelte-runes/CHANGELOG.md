@@ -1,5 +1,13 @@
 # @tabler/icons-svelte-runes
 
+## 3.64.0
+
+### Patch Changes
+
+- [#1939](https://github.com/tabler/tabler-icons/pull/1939) [`b40cd5a`](https://github.com/tabler/tabler-icons/commit/b40cd5acdbb2a2de801519244f4223441d65e099) - Updated `@tabler/icons-svelte-runes` icon components and their type declarations to be smaller.
+- Updated dependencies [[`64fc30c`](https://github.com/tabler/tabler-icons/commit/64fc30c886998bd5b8509c8e5274085cf5575343)]:
+  - @tabler/icons@3.64.0
+
 ## 3.63.0
 
 ### Patch Changes

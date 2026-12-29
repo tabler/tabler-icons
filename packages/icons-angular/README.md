@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7074<!--/icons-count--> Tabler Icons for Angular, rendered with one <code>&lt;tabler-icon&gt;</code> component.
+  All <!--icons-count-->7096<!--/icons-count--> Tabler Icons for Angular, rendered with one <code>&lt;tabler-icon&gt;</code> component.
 </p>
 
 <p align="center">

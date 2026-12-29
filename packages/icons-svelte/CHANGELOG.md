@@ -1,5 +1,12 @@
 # @tabler/icons-svelte
 
+## 3.64.0
+
+### Patch Changes
+
+- Updated dependencies [[`64fc30c`](https://github.com/tabler/tabler-icons/commit/64fc30c886998bd5b8509c8e5274085cf5575343)]:
+  - @tabler/icons@3.64.0
+
 ## 3.63.0
 
 ### Patch Changes
