@@ -1,5 +1,38 @@
 # @tabler/icons
 
+## 3.64.0
+
+### Minor Changes
+
+- 22 new icons
+  
+  - `outline/cloud-bolt-rain`
+  - `outline/cloud-drizzle`
+  - `outline/cloud-hail`
+  - `outline/cloud-moon-bolt`
+  - `outline/cloud-moon-rain`
+  - `outline/cloud-moon`
+  - `outline/cloud-rain-heavy`
+  - `outline/cloud-rainbow`
+  - `outline/cloud-sleet`
+  - `outline/cloud-sun-bolt`
+  - `outline/cloud-sun-rain`
+  - `outline/cloud-sun`
+  - `outline/moon-dust`
+  - `outline/moon-peak`
+  - `outline/moon-zzz`
+  - `outline/parasol`
+  - `outline/reply-all`
+  - `outline/reply`
+  - `outline/sun-dust`
+  - `outline/sun-rain`
+  - `outline/sun-snow`
+  - `outline/wind-snow`
+
+### Patch Changes
+
+- [#1922](https://github.com/tabler/tabler-icons/pull/1922) [`64fc30c`](https://github.com/tabler/tabler-icons/commit/64fc30c886998bd5b8509c8e5274085cf5575343) - Removed `reply-all` tag from the `share-3` icon.
+
 ## 3.63.0
 
 ### Minor Changes

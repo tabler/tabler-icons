@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7074<!--/icons-count--> Tabler Icons as React Native components.
+  All <!--icons-count-->7096<!--/icons-count--> Tabler Icons as React Native components.
 </p>
 
 <p align="center">
