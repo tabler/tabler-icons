@@ -1,5 +1,9 @@
 # @tabler/icons
 
+## 3.65.1
+
+No changes in this release.
+
 ## 3.65.0
 
 ### Minor Changes
