@@ -67,6 +67,26 @@ jobs:
       - name: Add changeset for new icons
         run: node ./.build/release-changeset.mjs
 
+      # Without pending changesets the publish command would build every package
+      # just to find out that there is nothing to publish. The last step of this
+      # job leaves a marker (a cache entry) for the version it released, and while
+      # the marker is there the steps below are skipped. A missing marker (a new
+      # version, a failed release, an evicted cache) means a full run. So does a
+      # manual rerun, use it to release something again, for example after
+      # deleting the zip on tabler.io.
+      - name: Read the version
+        id: version
+        run: echo "version=$(node -p "require('./packages/icons/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@v6
+        name: Check if the version is already released
+        id: released
+        if: github.run_attempt == 1 && hashFiles('.changeset/*.md', '!.changeset/README.md') == ''
+        with:
+          path: packages/icons/package.json
+          key: released-${{ steps.version.outputs.version }}
+          lookup-only: true
+
       # Turbo's local cache for a rerun of a failed release: the packages built by
       # the earlier attempt are restored instead of being rebuilt. Only attempts
       # of the same commit are restored, the version bump of a new release
@@ -83,8 +103,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-release-turbo-${{ github.sha }}-
 
+      # When this step is skipped its outputs are empty, which skips all the
+      # release steps below as well
       - name: Create release pull request or publish
         id: changesets
+        if: steps.released.outputs.cache-hit != 'true'
         uses: changesets/action@v2
         with:
           version-script: pnpm run version-packages
@@ -158,11 +181,11 @@ jobs:
           pnpm run zip
           gh release create "v${VERSION}" "packages-zip/tabler-icons-${VERSION}.zip" --target "$GITHUB_SHA" --title "Release ${VERSION}" --notes-file notes.md
 
-      # tabler.io serves the same zip from its downloads page. The step runs on
-      # every push without pending changesets, not only on the one that creates
-      # the release: a version the site already has is not sent again, and one
-      # that an earlier run failed to deliver is. The zip is built here when the
-      # release step above did not need it.
+      # tabler.io serves the same zip from its downloads page. The step does not
+      # depend on the release being created in this run: a version the site
+      # already has is not sent again, and one that an earlier run failed to
+      # deliver is. The zip is built here when the release step above did not
+      # need it.
       - name: Build the zip for tabler.io
         id: zip
         if: ${{ !cancelled() && steps.changesets.outputs.has-changesets == 'false' }}
@@ -189,10 +212,20 @@ jobs:
       # them again and fails with "Cannot publish over previously staged
       # version". Runs of this workflow are queued (see `concurrency`), so the
       # next one starts only after every package can be read from the registry.
-      # Last step on purpose: the GitHub release does not wait for it.
+      # After the other release steps on purpose: they do not wait for it.
       - name: Wait for the packages on npm
         if: ${{ !cancelled() && steps.changesets.outputs.has-changesets == 'false' }}
         run: node ./.build/release-wait.mjs
+
+      # Read by "Check if the version is already released". Only the key matters,
+      # the path is any file that exists. Runs only when every step above
+      # succeeded, so a release that failed halfway is picked up by the next run.
+      - uses: actions/cache/save@v6
+        name: Mark the version as released
+        if: steps.changesets.outputs.has-changesets == 'false'
+        with:
+          path: packages/icons/package.json
+          key: released-${{ steps.version.outputs.version }}
 
   # The release pull request is pushed with GITHUB_TOKEN, and pushes made with
   # that token do not start `pull_request` workflows: the runs wait for a manual
