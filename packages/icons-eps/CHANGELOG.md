@@ -1,5 +1,12 @@
 # @tabler/icons-eps
 
+## 3.65.0
+
+### Patch Changes
+
+- Updated dependencies [[`59afe5b`](https://github.com/tabler/tabler-icons/commit/59afe5bd3e6b075454db1b1d65eea95f7418e043)]:
+  - @tabler/icons@3.65.0
+
 ## 3.64.0
 
 ### Patch Changes
