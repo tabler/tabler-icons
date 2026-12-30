@@ -1,5 +1,13 @@
 # @tabler/icons-react
 
+## 3.65.1
+
+### Patch Changes
+
+- [#1957](https://github.com/tabler/tabler-icons/pull/1957) [`c85b1d2`](https://github.com/tabler/tabler-icons/commit/c85b1d2a4cb0ec82b50c72473d04876f6dcffe42) - Added a README note to `@tabler/icons-react` on the cost of loading icons by name at runtime.
+- Updated dependencies []:
+  - @tabler/icons@3.65.1
+
 ## 3.65.0
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @tabler/icons-svelte-runes
 
+## 3.65.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tabler/icons@3.65.1
+
 ## 3.65.0
 
 ### Patch Changes
