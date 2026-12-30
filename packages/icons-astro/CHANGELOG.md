@@ -1,5 +1,13 @@
 # @tabler/icons-astro
 
+## 3.65.0
+
+### Patch Changes
+
+- [#1952](https://github.com/tabler/tabler-icons/pull/1952) [`a6e88fc`](https://github.com/tabler/tabler-icons/commit/a6e88fcd5fc13a8377aa67e1d13baf9af15a69c9) - Added `keywords` to the `@tabler/icons-astro` `package.json` and pointed `homepage` to the Astro docs.
+- Updated dependencies [[`59afe5b`](https://github.com/tabler/tabler-icons/commit/59afe5bd3e6b075454db1b1d65eea95f7418e043)]:
+  - @tabler/icons@3.65.0
+
 ## 3.64.0
 
 ### Patch Changes

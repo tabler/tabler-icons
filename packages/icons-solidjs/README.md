@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  All <!--icons-count-->7096<!--/icons-count--> Tabler Icons as SolidJS components.
+  All <!--icons-count-->7114<!--/icons-count--> Tabler Icons as SolidJS components.
 </p>
 
 <p align="center">

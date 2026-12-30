@@ -1,5 +1,34 @@
 # @tabler/icons
 
+## 3.65.0
+
+### Minor Changes
+
+- 18 new icons
+  
+  - `outline/ai-off`
+  - `outline/device-projector-off`
+  - `outline/face-id-off`
+  - `outline/focus-auto-off`
+  - `outline/gps-off`
+  - `outline/hdr-off`
+  - `outline/live-view-off`
+  - `outline/message-chatbot-off`
+  - `outline/robot-face-off`
+  - `outline/rss-off`
+  - `outline/screenshot-off`
+  - `outline/sparkles-off`
+  - `outline/speakerphone-off`
+  - `outline/terminal-off`
+  - `outline/usb-off`
+  - `outline/users-off`
+  - `outline/voice-off`
+  - `outline/waveform-off`
+
+### Patch Changes
+
+- [#1951](https://github.com/tabler/tabler-icons/pull/1951) [`59afe5b`](https://github.com/tabler/tabler-icons/commit/59afe5bd3e6b075454db1b1d65eea95f7418e043) - Updated `user`, `users` and their badge variants to have a closed body with rounded bottom corners.
+
 ## 3.64.0
 
 ### Minor Changes
