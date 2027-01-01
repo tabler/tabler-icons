@@ -324,8 +324,8 @@ importers:
         version: link:../icons
     devDependencies:
       hono:
-        specifier: ^5.0.3
-        version: 5.0.4
+        specifier: ^5.0.5
+        version: 5.0.5
 
   packages/icons-pdf:
     dependencies:
@@ -636,8 +636,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/icons-hono
       hono:
-        specifier: ^5.0.3
-        version: 5.0.4
+        specifier: ^5.0.5
+        version: 5.0.5
     devDependencies:
       vite:
         specifier: 'catalog:'
@@ -6658,8 +6658,8 @@ packages:
   hermes-compiler@260318099.0.9:
     resolution: {integrity: sha512-nr70mKlNGwd88hfoo8tto9tGI6eqkFwX2Jx14q4+zfWCgbEX9wjHcGh1LnCtcg+KxDdctBfkJ8aSjuZ8Micmug==}
 
-  hono@5.0.4:
-    resolution: {integrity: sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==}
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
     engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
@@ -16186,7 +16186,7 @@ snapshots:
 
   hermes-compiler@260318099.0.9: {}
 
-  hono@5.0.4: {}
+  hono@5.0.5: {}
 
   hookified@1.15.1: {}
 
